@@ -44,3 +44,9 @@ jobs:
           { echo "次の省庁・局は、データを前回のままにしています。ほかは更新しています。理由："; echo; cat auto/stop.txt 2>/dev/null || echo "- 実行の記録を見てください"; echo; echo "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > /tmp/body.md
           N=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$T in:title" --json number -q '.[0].number')
           if [ -n "$N" ]; then gh issue comment "$N" -R "$GITHUB_REPOSITORY" -F /tmp/body.md; else gh issue create -R "$GITHUB_REPOSITORY" -t "$T" -F /tmp/body.md; fi
+      - name: スマホに知らせる（ntfy）
+        if: always()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          JOB_STATUS: ${{ job.status }}
+        run: python auto/notify.py || true
