@@ -146,7 +146,7 @@ a:hover { text-decoration: underline; }
 .en-source-card .src-key { background: #15293a; padding: 12px 16px; border-radius: 4px; margin-bottom: 16px; color: #fff; font-size: 14px; line-height: 1.6; }
 .en-source-card .src-key strong { color: #ffd700; }
 .en-source-card .src-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.btn-original, .btn-ai-summary {
+.btn-original {
   display: inline-block;
   padding: 8px 16px;
   border-radius: 4px;
@@ -160,9 +160,6 @@ a:hover { text-decoration: underline; }
 }
 .btn-original { background: #2a3548; color: #4a8aff; border: 1px solid #4a8aff; }
 .btn-original:hover { background: #4a8aff; color: #fff; text-decoration: none; }
-.btn-ai-summary { background: #1a4a2a; color: #4ade80; border: 1px solid #4ade80; }
-.btn-ai-summary:hover { background: #4ade80; color: #0a0e1a; }
-.btn-ai-summary:disabled { opacity: 0.6; cursor: wait; }
 
 .ai-modal-bg {
   display: none;
@@ -222,7 +219,7 @@ footer p { margin-bottom: 6px; }
   .nav .container { flex-wrap: wrap; gap: 8px; }
   .flow-diagram { padding: 18px 14px; }
   .en-source-card .src-actions { flex-direction: column; }
-  .btn-original, .btn-ai-summary { width: 100%; text-align: center; }
+  .btn-original { width: 100%; text-align: center; }
 }
 </style>
 
@@ -613,7 +610,7 @@ footer p { margin-bottom: 6px; }
 
       <p>日本側だけでなく、米国側でも同じ問題は認識されてきた。<strong>米国会計検査院（GAO：Government Accountability Office）</strong> は、米国議会の調査機関であり、日本の会計検査院に相当する立場で連邦政府の支出を監査する。GAOは <strong>1979年</strong> 時点で、海軍のFMS信託基金について「正確な残高が不明」と議会に報告していた。</p>
 
-      <p>以下は、米国側の英語公的資料を、AI（Groq Llama3.3）で日本語要約できる機能を本サイトに実装した。海外資料へのアクセス障壁を下げ、一次資料に基づく検証を読者自身が行えるようにする試みである。</p>
+      <p>以下は、米国側の英語の公的資料である。要点と原典へのリンクを示す。</p>
 
       <div class="en-source-card">
         <div class="src-header">
@@ -629,7 +626,6 @@ footer p { margin-bottom: 6px; }
         </div>
         <div class="src-actions">
           <a href="https://media.defense.gov/2025/Jul/01/2003746467/-1/-1/1/FY_2024_HISTORICAL_SALES_BOOK_COMPLETE.PDF" target="_blank" class="btn-original">🔗 原典PDF</a>
-          <button id="ai-btn-dsca_fy2024" onclick="summarizeEnglishSource('dsca_fy2024')" class="btn-ai-summary">🤖 AI日本語要約</button>
         </div>
       </div>
 
@@ -647,7 +643,6 @@ footer p { margin-bottom: 6px; }
         </div>
         <div class="src-actions">
           <a href="https://www.gao.gov/products/fgmsd-79-2" target="_blank" class="btn-original">🔗 原典 (GAO)</a>
-          <button id="ai-btn-gao_1979" onclick="summarizeEnglishSource('gao_1979')" class="btn-ai-summary">🤖 AI日本語要約</button>
         </div>
       </div>
 
@@ -665,7 +660,6 @@ footer p { margin-bottom: 6px; }
         </div>
         <div class="src-actions">
           <a href="https://fiscaldata.treasury.gov/datasets/treasury-bulletin-trust-funds/" target="_blank" class="btn-original">🔗 原典 (Treasury)</a>
-          <button id="ai-btn-treasury_bulletin" onclick="summarizeEnglishSource('treasury_bulletin')" class="btn-ai-summary">🤖 AI日本語要約</button>
         </div>
       </div>
 
@@ -758,7 +752,6 @@ footer p { margin-bottom: 6px; }
           <li>公開情報のみを使用（情報公開請求による非公開資料は本記事では未使用）</li>
           <li>事実と推論を厳密に分離（<span class="marker marker-warn">⚠️ 注</span>または<span class="marker marker-warn">⚠️ 推察</span>マーカーで明示）</li>
           <li>一次資料リンクには可能な限り Text Fragments による該当箇所ハイライトを付与</li>
-          <li>米国側英語資料には AI日本語要約（Groq Llama3.3）を併設、原典確認を促す</li>
           <li>発見した誤りは即時訂正し、本記事の更新履歴に明示</li>
         </ul>
         
@@ -767,7 +760,6 @@ footer p { margin-bottom: 6px; }
           <li>本サイトの記事は AI（Claude）と人間編集者の共著</li>
           <li>事実確認は複数のAI（Claude / GPT / DeepSeek / Gemini）でクロスチェック</li>
           <li>AI分析による訂正は更新履歴に明示</li>
-          <li>米国側英語資料の AI日本語要約は Groq Llama3.3 によるもので、編集部の検証を経たうえで原典確認を促す位置づけ</li>
           <li>最終的な編集判断と責任は人間編集者にある</li>
         </ul>
       </div>
@@ -791,14 +783,7 @@ footer p { margin-bottom: 6px; }
 
 </div>
 
-<div class="ai-modal-bg" id="aiModalBg">
-  <div class="ai-modal">
-    <h3 id="aiModalTitle">🤖 AI日本語要約</h3>
-    <div class="ai-body" id="aiModalBody">読み込み中...</div>
-    <div class="ai-footer" id="aiModalFooter"></div>
-    <button class="ai-close" onclick="closeAiModal()">閉じる</button>
-  </div>
-</div>
+
 
 <footer>
   <p>Fiscal OSINT Japan © 2026 · operated by SN0W8ALL LLC</p>
@@ -818,131 +803,7 @@ footer p { margin-bottom: 6px; }
   <p style="margin-top:12px; font-size:12px;">本記事は2026年5月25日時点の公開情報に基づく。誤り・追加情報のご指摘歓迎。</p>
 </footer>
 
-<script>
-const englishSources = {
-  'dsca_fy2024': {
-    title: 'DSCA Historical Sales Book FY2024',
-    url: 'https://media.defense.gov/2025/Jul/01/2003746467/-1/-1/1/FY_2024_HISTORICAL_SALES_BOOK_COMPLETE.PDF',
-    excerpt: `Fiscal Year 2024 Edition - Historical Sales Book Fiscal Years 1950 – 2024
 
-The fiscal year (FY) 2024 edition of the Historical Sales Book (HSB) provides a by-country and international organization summarization of the authorized value of implemented transfers of defense articles and services. This includes Foreign Military Sales (FMS) and FMS cases funded with Foreign Military Financing (FMF) implemented through the FMS system from FY 1950 through FY 2024.
-
-FMS, authorized by the Arms Export Control Act, is the system through which eligible foreign governments and international organizations may purchase defense articles, services, and training from the U.S. Government.
-
-【日本 Japan INDOPACOM EAP Asia の累計データ】
-- Fiscal Years 1950 to 2019: $47,168,383,579
-- Fiscal Year 2020: $1,982,589,385
-- Fiscal Year 2021: $3,903,517,656
-- Fiscal Year 2022: $2,803,481,408
-- Fiscal Year 2023: $5,883,608,149
-- Fiscal Year 2024: $7,897,096,428
-- Total FY 1950-2024: $69,638,676,605`
-  },
-  'gao_1979': {
-    title: 'GAO Report FGMSD-79-2',
-    url: 'https://www.gao.gov/products/fgmsd-79-2',
-    excerpt: `GAO Report FGMSD-79-2: "Correct Balance of Navy's Foreign Military Sales Trust Fund Unknown" (1979)
-
-The Navy's foreign military sales (FMS) trust fund account is used to hold and account for cash collected from foreign countries until it is disbursed. The Department of the Treasury maintains trust fund records, but balances on those records result from data reported to it by the services.
-
-Cash collections and disbursements are accounted for in detailed sales case accounting records which are maintained by the Defense Department's Security Assistance Accounting Center. The Center is also responsible for managing the trust fund.
-
-This report identified that the correct balance of the Navy's FMS Trust Fund was unknown due to discrepancies between Treasury records, service-reported data, and the actual case-level accounting maintained by the Security Assistance Accounting Center.`
-  },
-  'treasury_bulletin': {
-    title: 'US Treasury Bulletin Trust Fund Reports',
-    url: 'https://fiscaldata.treasury.gov/datasets/treasury-bulletin-trust-funds/',
-    excerpt: `Treasury Bulletin Trust Fund Reports - U.S. Treasury Fiscal Data
-
-The Treasury Bulletin dataset contains a mix of narrative, charts, and tables regarding U.S. Treasury financial operations and special reports. A portion of which is the Trust Fund Reports.
-
-This dataset contains the receipts, taxes, offsets, expenses, refunds, transfers, outlays, and balances for the Trust Fund Reports contained in the Treasury Bulletin.
-
-Each trust fund's data includes:
-- Receipts (collections from foreign countries via FMS)
-- Outlays (disbursements to defense contractors)
-- Transfers (between accounts)
-- Balances (remaining funds at period end)
-
-The dataset is updated quarterly and available in CSV, JSON, and XML formats.`
-  }
-};
-
-async function summarizeEnglishSource(sourceId) {
-  const source = englishSources[sourceId];
-  if (!source) return;
-
-  const button = document.getElementById('ai-btn-' + sourceId);
-  const originalText = button.textContent;
-  button.textContent = '🤖 分析中...';
-  button.disabled = true;
-
-  showAiModal({
-    title: '🤖 AI日本語要約：' + source.title,
-    body: '読み込み中... Groq Llama3.3で日本語要約を生成しています。',
-    footer: '原典：' + source.url
-  });
-
-  try {
-    const prompt = '以下は米国側の英語公的資料です。\n\n' +
-      'タイトル：' + source.title + '\n' +
-      'URL：' + source.url + '\n\n' +
-      '【英語原文抜粋】\n' + source.excerpt + '\n\n' +
-      '【依頼】\n' +
-      'この資料を、日本人ジャーナリスト向けに日本語で要約してください。\n' +
-      '- 400〜600字程度\n' +
-      '- 重要な数字は【】で囲んで強調\n' +
-      '- 構造的な問題点があれば指摘\n' +
-      '- 客観的なトーンで（推測は「と考えられる」「とみられる」で明示）\n' +
-      '- 結論を冒頭に置く';
-
-    const response = await fetch('https://133-18-167-199.nip.io/analyze', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: prompt })
-    });
-
-    if (!response.ok) throw new Error('API応答エラー: ' + response.status);
-
-    const data = await response.json();
-    const summary = data.response || data.result || data.text || JSON.stringify(data);
-
-    showAiModal({
-      title: '🤖 AI日本語要約：' + source.title,
-      body: summary,
-      footer: '分析：Groq Llama3.3 ｜ 原典：<a href="' + source.url + '" target="_blank" style="color:#4a8aff;">' + source.url + '</a>'
-    });
-  } catch (error) {
-    showAiModal({
-      title: '⚠️ AI要約に失敗しました',
-      body: 'AI分析サービスへの接続に失敗しました。原典をご確認ください。\n\nエラー：' + error.message,
-      footer: '原典：<a href="' + source.url + '" target="_blank" style="color:#4a8aff;">' + source.url + '</a>'
-    });
-  } finally {
-    button.textContent = originalText;
-    button.disabled = false;
-  }
-}
-
-function showAiModal({ title, body, footer }) {
-  document.getElementById('aiModalTitle').textContent = title;
-  document.getElementById('aiModalBody').textContent = body;
-  document.getElementById('aiModalFooter').innerHTML = footer;
-  document.getElementById('aiModalBg').classList.add('show');
-}
-
-function closeAiModal() {
-  document.getElementById('aiModalBg').classList.remove('show');
-}
-
-document.getElementById('aiModalBg').addEventListener('click', function(e) {
-  if (e.target === this) closeAiModal();
-});
-
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeAiModal();
-});
-</script>
 
 </body>
 </html>
