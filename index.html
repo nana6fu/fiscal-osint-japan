@@ -1082,7 +1082,7 @@ function toggleCrossBot(){
     <a href="articles/" style="color:#4a8aff;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;transition:all .15s;">📝 記事</a>
     <a href="articles/en/index.html" style="color:#86efac;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#0d3a1f;border:1px solid #4ade80;white-space:nowrap;transition:all .15s;">🌐 EN</a>
     <span style="flex:1"></span>
-    <span style="color:#8b949e;font-size:11px;">v26 / 2026.12.27</span>
+    <span style="color:#8b949e;font-size:11px;">v27 / 2026.12.27</span>
     </div>
     <!-- 3段目：年度切替＋機能ボタン群（スティッキー） -->
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:8px;border-top:1px solid #1f2937;">
@@ -1595,7 +1595,8 @@ function closeWelcomeCard(){
     var rows=[];
     [["R5(2023)", typeof MINISTRIES_2023!=='undefined'?MINISTRIES_2023:[]],
      ["R6(2024)", typeof MINISTRIES_2024!=='undefined'?MINISTRIES_2024:[]],
-     ["R7(2025)", typeof MINISTRIES_2025!=='undefined'?MINISTRIES_2025:[]]
+     ["R7(2025)", typeof MINISTRIES_2025!=='undefined'?MINISTRIES_2025:[]],
+    ["R8(2026途中)", typeof MINISTRIES_2026!=='undefined'?MINISTRIES_2026:[]]
     ].forEach(function(s){(s[1]||[]).forEach(function(m){(m.houjin||[]).forEach(function(h){
       if(h.amount_oku&&h.name&&h.name.indexOf(kw)!==-1)rows.push({co:h.name,y:s[0],min:m.name,oku:h.amount_oku||0});
     });});});
@@ -1646,7 +1647,7 @@ function closeWelcomeCard(){
     var cos=Object.keys(r.companies).sort(function(a,b){return r.companies[b].oku-r.companies[a].oku;});
     var html='<div style="padding:14px 16px;background:#0d1729;border:1px solid #1a3a2a;border-radius:8px;">';
     html+='<div style="font-size:13px;color:#4ade80;font-weight:700;margin-bottom:4px;">「'+escHtml(kw)+'」の検索結果：'+r.coCount+'社 / 単純合計 ¥'+r1(r.grand)+'億</div>';
-    html+='<div style="font-size:11px;color:#4fb3d9;margin-bottom:10px;">📅 R5〜R7（2023〜2025年度）の合算値です</div>';
+    html+='<div style="font-size:11px;color:#4fb3d9;margin-bottom:10px;">📅 R5〜R7（2023〜2025年度）と、R8（2026年度）の4〜10月分の上位の会社を足した値です</div>';
     cos.forEach(function(co){
       var c=r.companies[co];
       var minStr=Object.keys(c.mins).sort(function(a,b){return c.mins[b]-c.mins[a];}).map(function(m){
@@ -2018,6 +2019,8 @@ var API_KEY = "YOUR_API_KEY_HERE";
 
 var SOURCES = {
   fukko_r7_proc: {label:"📄 復興庁 予算執行等に係る情報の公表（公共調達・補助金）", url:"https://www.reconstruction.go.jp/topics/post_39.html"},
+  daj_r8: {label:"📄 デジタル庁 公共調達適正化情報公表（令和8年度）", url:"https://www.digital.go.jp/procurement/proper-public-procurement"},
+  mof_r8: {label:"📄 財務省 公共調達の適正化に係る情報の公表（令和8年度）", url:"https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm"},
   fukko_r8_haibun: {label:"📄 復興庁 令和8年度予算の事業実施箇所（福島県）", url:"https://www.reconstruction.go.jp/topics/cat-55/cat-57/cat-215/202604071057379531/"},
   mlit_r8: {label:"📄 国土交通省R8道路関係予算", url:"https://www.mlit.go.jp/page/kanbo05_hy_003397.html"},
   mlit_kanto_r7: {label:"📄 国交省 各地方整備局R7入札結果Excel", url:"https://www.ktr.mlit.go.jp/"},
@@ -3893,12 +3896,272 @@ var MINISTRIES_2025 = [
 ];
 
 var MINISTRIES_2026 = [
+/*R8AUTO*/
+  {
+    "id": "daj",
+    "name": "デジタル庁",
+    "alert": false,
+    "tag": "2026年4〜10月分・途中経過",
+    "note": "デジタル庁が毎月公表している契約の一覧（2026年4〜10月分）を、このサイトで1件ずつ集計した。金額は公表資料の「契約金額」のとおりで、複数年の契約は全期間の額が入る。この期間に支払った額ではない。随意契約は競争入札によらない契約で、それだけで問題があることを意味しない。2027年3月までの年度の途中なので、2025年度の合計とは比べられない。",
+    "primary_facts": [
+      {
+        "text": "<strong>令和8年度（2026年4〜10月分）：355件、1,140.28億円</strong>。まだ年度の途中の数字。契約金額の欄が「法定金額」「従量課金」となっている契約が11件あり、合計には入れていない。",
+        "src": "daj_r8"
+      },
+      {
+        "text": "<strong>契約の方法</strong>：競争入札163件（399.76億円）、随意契約192件（740.52億円）。公共工事は、全月「該当なし」と公表されている。",
+        "src": "daj_r8"
+      },
+      {
+        "text": "<strong>4月分が860.13億円</strong>（212件。うち4月1日付の契約が168件）。月ごとの差が大きいため、残りの月を同じ割合で予想することはできない。",
+        "src": "daj_r8"
+      },
+      {
+        "text": "<strong>金額の大きい契約</strong>：日本マイクロソフト株式会社「令和8年度ガバメントソリューションサービスにおけるMicrosoft365等の購入(単価)」159.23億円（随意契約）、日本電気株式会社「最高裁判所等のガバメントソリューションサービスへの移行に係る端末の借入等」75.68億円（随意契約）、株式会社NTTデータ「マイナンバーカード機能等のスマートフォンへの搭載に係る実証事業(SMPテスト・運用・保守業務)」60.50億円（随意契約）、一般社団法人行政情報システム研究所「政府認証基盤の機器等の借入」45.70億円（競争入札）、日本電気株式会社「出入国在留管理庁等のガバメントソリューションサービスへの移行に係る端末の借入等」44.61億円（競争入札）。",
+        "src": "daj_r8"
+      }
+    ],
+    "houjin": [
+      {
+        "name": "株式会社NTTデータ",
+        "region": "30件（競争9・随意21）",
+        "gyomu": "マイナンバーカード機能等のスマートフォンへの搭載に係る実証事業(SMPテスト・運用・保守業務)（60.50億円）・令和8年度行政機関向け申請管理サービスの運用・保守及び追加開発業務等（12.60億円）ほか",
+        "amount_oku": 179.97
+      },
+      {
+        "name": "日本マイクロソフト株式会社",
+        "region": "3件（競争0・随意3）",
+        "gyomu": "令和8年度ガバメントソリューションサービスにおけるMicrosoft365等の購入(単価)（159.23億円）・令和8年度ガバメント・ソリューションサービスにおけるMicrosoftユニファイドサポートの購入（4.40億円）ほか",
+        "amount_oku": 163.72
+      },
+      {
+        "name": "日本電気株式会社",
+        "region": "10件（競争4・随意6）",
+        "gyomu": "最高裁判所等のガバメントソリューションサービスへの移行に係る端末の借入等（75.68億円）・出入国在留管理庁等のガバメントソリューションサービスへの移行に係る端末の借入等（44.61億円）ほか",
+        "amount_oku": 159.26
+      },
+      {
+        "name": "NTT東日本株式会社",
+        "region": "6件（競争3・随意3）",
+        "gyomu": "法務省保護局が所管する更生保護官署のガバメントソリューションサービスへの移行に係るネットワーク環境構築及び保守（30.80億円）・防災庁のガバメントソリューションサービスへの移行に係るネットワーク環境構築及び保守（11.33億円）ほか",
+        "amount_oku": 64.87
+      },
+      {
+        "name": "一般社団法人行政情報システム研究所",
+        "region": "5件（競争4・随意1）",
+        "gyomu": "政府認証基盤の機器等の借入（45.70億円）・政府認証基盤の運用・保守の請負（8.98億円）ほか",
+        "amount_oku": 62.65
+      },
+      {
+        "name": "富士通株式会社",
+        "region": "3件（競争0・随意3）",
+        "gyomu": "令和8年度 自治体・医療機関等をつなぐ情報連携システム(Public Medical Hub)に関する運用・保守及び改修等業務（37.30億円）・e-Gov審査支援サービスのガバメントクラウド移行及び2026年度機能拡充等（16.50億円）ほか",
+        "amount_oku": 55.38
+      },
+      {
+        "name": "NTTドコモビジネス株式会社",
+        "region": "6件（競争3・随意3）",
+        "gyomu": "令和8年度~令和11年度GビズID運用・保守業務（39.05億円）・令和8年度上半期GビズID基盤保守運用業務（5.29億円）ほか",
+        "amount_oku": 51.38
+      },
+      {
+        "name": "NECフィールディング株式会社",
+        "region": "2件（競争1・随意1）",
+        "gyomu": "財務省のガバメントソリューションサービスへの移行に係るネットワーク環境構築及び保守（20.07億円）・令和8年度消費者庁のガバメントソリューションサービスに係るネットワーク環境保守等（5.04億円）",
+        "amount_oku": 25.11
+      },
+      {
+        "name": "アクセンチュア株式会社",
+        "region": "7件（競争5・随意2）",
+        "gyomu": "国家資格等情報連携・活用システムの改修等に係る設計・開発等業務(令和8年度)（8.74億円）・国家資格等情報連携・活用システムの情報提供サーバの更改に係る基盤更改業務（6.00億円）ほか",
+        "amount_oku": 24.42
+      },
+      {
+        "name": "PwCコンサルティング合同会社",
+        "region": "13件（競争7・随意6）",
+        "gyomu": "令和8年度デジタル庁ガバメントソリューションサービスの府省LAN統合に係る作業支援（4.84億円）・ガバメントクラウドにおけるシステム情報評価支援業務(令和8年度)（4.07億円）ほか",
+        "amount_oku": 21.32
+      },
+      {
+        "name": "日本コムシス株式会社",
+        "region": "1件（競争0・随意1）",
+        "gyomu": "令和8年度農林水産省のガバメントソリューションサービスに係るネットワーク環境保守等（21.30億円）",
+        "amount_oku": 21.3
+      },
+      {
+        "name": "シンプレクス株式会社",
+        "region": "4件（競争1・随意3）",
+        "gyomu": "令和8年度マイナポータルフロントの改善及び運用（17.40億円）・令和8年度デジタルマーケットプレイスカタログサイト開発及び運用等業務（1.55億円）ほか",
+        "amount_oku": 21.17
+      },
+      {
+        "name": "株式会社日立製作所",
+        "region": "4件（競争2・随意2）",
+        "gyomu": "令和8年度デジタル認証アプリサービスの更改に係る設計・開発及び運用・保守（12.33億円）・令和8年度マイキープラットフォームに関する運用保守等の請負（7.43億円）ほか",
+        "amount_oku": 19.99
+      },
+      {
+        "name": "フューチャーアーキテクト株式会社",
+        "region": "3件（競争0・随意3）",
+        "gyomu": "令和8年度 標準型電子カルテ導入版の設計・開発業務（14.01億円）・病院情報システム等の刷新に向けた標準仕様策定業務（2.99億円）ほか",
+        "amount_oku": 19.0
+      },
+      {
+        "name": "ソフトバンク株式会社",
+        "region": "7件（競争4・随意3）",
+        "gyomu": "令和8年度 補助金申請システムの運用及び保守等業務（4.84億円）・令和8年度 補助金申請システムの改修等業務（3.79億円）ほか",
+        "amount_oku": 17.38
+      }
+    ],
+    "houjin_note": "金額の大きい15社・団体だけを表示。出典：デジタル庁の公表資料（2026年4〜10月分）。会社は法人番号でまとめた。共同で受けた契約は会社別に分けず「共同」とした。",
+    "accounts": [
+      {
+        "name": "競争入札（2026年4〜10月分）",
+        "amount_oku": 399.76,
+        "alert": false,
+        "note": "163件。うち金額が数字で書かれているのは163件。",
+        "contract": "競争入札",
+        "src_key": "daj_r8",
+        "src_url": "https://www.digital.go.jp/procurement/proper-public-procurement"
+      },
+      {
+        "name": "随意契約（2026年4〜10月分）",
+        "amount_oku": 740.52,
+        "alert": false,
+        "note": "192件。うち金額が数字で書かれているのは181件。",
+        "contract": "随意契約",
+        "src_key": "daj_r8",
+        "src_url": "https://www.digital.go.jp/procurement/proper-public-procurement"
+      }
+    ]
+  },
+  {
+    "id": "mof",
+    "name": "財務省",
+    "alert": false,
+    "tag": "2026年4〜10月分・途中経過",
+    "note": "財務省が毎月公表している契約の一覧（2026年4〜10月分）を、このサイトで1件ずつ集計した。金額は公表資料の「契約金額」のとおりで、複数年の契約は全期間の額が入る。この期間に支払った額ではない。随意契約は競争入札によらない契約で、それだけで問題があることを意味しない。2027年3月までの年度の途中なので、2025年度の合計とは比べられない。",
+    "primary_facts": [
+      {
+        "text": "<strong>令和8年度（2026年4〜10月分）：313件、383.53億円</strong>。まだ年度の途中の数字。契約金額の欄に単価や料金だけが書かれている契約が142件あり、合計には入れていない。備考に予定の総額があるが、同じ総額が何行にも重ねて書かれているものがあるため、足していない。",
+        "src": "mof_r8"
+      },
+      {
+        "text": "<strong>契約の方法</strong>：競争入札180件（187.70億円）、随意契約133件（195.83億円）。公共工事18件を含む。",
+        "src": "mof_r8"
+      },
+      {
+        "text": "<strong>4月分が313.19億円</strong>（229件。うち4月1日付の契約が212件）。月ごとの差が大きいため、残りの月を同じ割合で予想することはできない。",
+        "src": "mof_r8"
+      },
+      {
+        "text": "<strong>金額の大きい契約</strong>：独立行政法人造幣局「貨幣の製造に関する事務」170.13億円（随意契約）、富士通株式会社「国有財産総合情報管理システム更改に係る設計・開発・移行及び付帯する業務」57.09億円（競争入札）、日本電気株式会社・NECキャピタルソリューション株式会社（共同）「財務省GSS連携システム業務」21.03億円（競争入札）、株式会社NTTデータ「令和8年度外債取引等管理システムの更改に係るハードウェア等、設計・開発及び保守業務(バックオフィス機能)」18.42億円（競争入札）、富士通株式会社・東京センチュリー株式会社（共同）「会計業務電子決裁基盤・証拠書類管理システムのクラウド移行に係る設計等業務」12.80億円（競争入札）。",
+        "src": "mof_r8"
+      }
+    ],
+    "houjin": [
+      {
+        "name": "独立行政法人造幣局",
+        "region": "1件（競争0・随意1）",
+        "gyomu": "貨幣の製造に関する事務（170.13億円）",
+        "amount_oku": 170.13
+      },
+      {
+        "name": "富士通株式会社",
+        "region": "10件（競争8・随意2）",
+        "gyomu": "国有財産総合情報管理システム更改に係る設計・開発・移行及び付帯する業務（57.09億円）・財務省理財局の情報システムに係る補正及び維持管理(次期システム)（4.53億円）ほか",
+        "amount_oku": 74.36
+      },
+      {
+        "name": "株式会社NTTデータ",
+        "region": "5件（競争3・随意2）",
+        "gyomu": "令和8年度外債取引等管理システムの更改に係るハードウェア等、設計・開発及び保守業務(バックオフィス機能)（18.42億円）・令和8年度外債取引等管理システムの更改に係るデータセンタ・ネットワーク回線提供及び運用業務（8.75億円）ほか",
+        "amount_oku": 27.39
+      },
+      {
+        "name": "日本電気株式会社・NECキャピタルソリューション株式会社（共同）",
+        "region": "3件（競争1・随意2）",
+        "gyomu": "財務省GSS連携システム業務（21.03億円）・Microsoft 365 Copilotの利用 325ライセンス（0.14億円）ほか",
+        "amount_oku": 21.18
+      },
+      {
+        "name": "富士通株式会社・東京センチュリー株式会社（共同）",
+        "region": "2件（競争2・随意0）",
+        "gyomu": "会計業務電子決裁基盤・証拠書類管理システムのクラウド移行に係る設計等業務（12.80億円）・財務省理財局の情報システムに係るGSS移行へ向けた設計・開発及び機器賃貸借業務（4.61億円）",
+        "amount_oku": 17.41
+      },
+      {
+        "name": "株式会社日立製作所",
+        "region": "2件（競争1・随意1）",
+        "gyomu": "FTPMシステム開発業務（10.99億円）・財政融資資金電算機処理システムの脱COBOL言語に係るプログラム改修業務(QA 対応等)（0.64億円）",
+        "amount_oku": 11.63
+      },
+      {
+        "name": "PwCコンサルティング合同会社",
+        "region": "3件（競争3・随意0）",
+        "gyomu": "外債取引等管理システムの更改に係るコンサルティング業務（6.48億円）・令和8年度~令和9年度会計業務電子決裁基盤・証拠書類管理システムに係るクラウドサービス移行等支援（1.65億円）ほか",
+        "amount_oku": 9.67
+      },
+      {
+        "name": "BlackRock Financial Management,Inc.",
+        "region": "1件（競争0・随意1）",
+        "gyomu": "令和8年度外国為替資金特別会計の保有する外貨資産の運用分析に係るレポート提供業務（7.10億円）",
+        "amount_oku": 7.1
+      },
+      {
+        "name": "KDDI株式会社",
+        "region": "4件（競争3・随意1）",
+        "gyomu": "財政融資資金電算機処理システムに係るGSS移行へ向けた通信回線の提供等業務（2.46億円）・予算編成支援システムの専用回線の提供等業務(8次)（1.50億円）ほか",
+        "amount_oku": 4.46
+      },
+      {
+        "name": "株式会社博報堂",
+        "region": "1件（競争1・随意0）",
+        "gyomu": "国債広告の企画・制作及び実施委託業務（4.23億円）",
+        "amount_oku": 4.23
+      },
+      {
+        "name": "株式会社両備システムズ",
+        "region": "1件（競争1・随意0）",
+        "gyomu": "財務省ホームページの構築及び運用・保守業務（4.03億円）",
+        "amount_oku": 4.03
+      },
+      {
+        "name": "株式会社サイオー",
+        "region": "1件（競争1・随意0）",
+        "gyomu": "西ケ原研修合同庁舎の管理・運営業務（3.40億円）",
+        "amount_oku": 3.4
+      }
+    ],
+    "houjin_note": "金額の大きい12社・団体だけを表示。出典：財務省の公表資料（2026年4〜10月分）。会社は法人番号でまとめた。共同で受けた契約は会社別に分けず「共同」とした。",
+    "accounts": [
+      {
+        "name": "競争入札（2026年4〜10月分）",
+        "amount_oku": 187.7,
+        "alert": false,
+        "note": "180件。うち金額が数字で書かれているのは92件。",
+        "contract": "競争入札",
+        "src_key": "mof_r8",
+        "src_url": "https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm"
+      },
+      {
+        "name": "随意契約（2026年4〜10月分）",
+        "amount_oku": 195.83,
+        "alert": false,
+        "note": "133件。うち金額が数字で書かれているのは79件。",
+        "contract": "随意契約",
+        "src_key": "mof_r8",
+        "src_url": "https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm"
+      }
+    ]
+  },
+/*R8END*/
   {
     id:"fukkocho",
     name:"復興庁",
     alert:false,
     tag:"令和8年度 当初配分（福島県）",
-    note:"令和8年度の事業実施箇所（当初配分）のうち、復興庁が2026年4月7日に公表した分。合計88.13億円で、すべて福島県内の事業。2026年度は、このサイトでは復興庁のこの資料だけを載せています。他の省庁は未掲載です。",
+    note:"令和8年度の事業実施箇所（当初配分）のうち、復興庁が2026年4月7日に公表した分。合計88.13億円で、すべて福島県内の事業。契約の実績ではなく、予算の配分額。",
     primary_facts:[
       {text:"<strong>令和8年度 当初配分：88.13億円（すべて福島県）</strong>。農林水産省関係74.83億円、国土交通省関係13.30億円。", src:"fukko_r8_haibun"}
     ],
@@ -3913,10 +4176,10 @@ var MINISTRIES_2026 = [
 
 var KPI={
   "2006":[["450.6兆円","平成18年度決算","会計検査院 平成18年度決算検査報告","https://report.jbaudit.go.jp/org/h18/2006-h18-0057-0.htm"],["—","未掲載","",""],["31会計","平成18年度","財務省 特別会計","https://www.mof.go.jp/policy/budget/budger_workflow/account/"],["—","未掲載","",""]],
-  "2023":[["441.9兆円","令和5年度当初予算","財務省 特別会計ガイドブック令和5年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2023/index.html"],["197.3兆円","令和5年度当初予算・会計間の重複を除く","財務省 特別会計ガイドブック令和5年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2023/index.html"],["13会計","令和5年度","財務省 特別会計ガイドブック令和5年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2023/index.html"],["1,297.2兆円","令和6年3月末","財務省 国債及び借入金現在高","https://www.mof.go.jp/jgbs/reference/gbb/202403.html"]],
-  "2024":[["436.0兆円","令和6年度当初予算","財務省 特別会計ガイドブック令和6年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2024/index.html"],["207.9兆円","令和6年度当初予算・会計間の重複を除く","財務省 特別会計ガイドブック令和6年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2024/index.html"],["13会計","令和6年度","財務省 特別会計ガイドブック令和6年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2024/index.html"],["1,323.7兆円","令和7年3月末","財務省 国債及び借入金現在高","https://www.mof.go.jp/jgbs/reference/gbb/202503.html"]],
-  "2025":[["429.5兆円","令和7年度当初予算","財務省 令和7年度予算","https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2025/syuuseizumiyosetsu5.pdf"],["204.1兆円","令和7年度当初予算・会計間の重複を除く","財務省 令和7年度予算","https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2025/syuuseizumiyosetsu5.pdf"],["14会計","令和7年度","財務省 特別会計ガイドブック令和7年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2025/index.html"],["1,343.8兆円","令和8年3月末","財務省 国債及び借入金現在高","https://www.mof.go.jp/jgbs/reference/gbb/202603.html"]],
-  "2026":[["—","令和8年度は未掲載","",""],["—","令和8年度は未掲載","",""],["—","令和8年度は未掲載","",""],["—","令和9年3月末の数字は未公表","",""]]
+  "2023":[["441.9兆円","令和5年度当初予算","財務省 特別会計ガイドブック令和5年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2023/index.html"],["197.3兆円","令和5年度当初予算・会計間のやりとりと国債の借換えを除く","財務省 特別会計ガイドブック令和5年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2023/index.html"],["13会計","令和5年度","財務省 特別会計ガイドブック令和5年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2023/index.html"],["1,297.2兆円","令和6年3月末","財務省 国債及び借入金現在高","https://www.mof.go.jp/jgbs/reference/gbb/202403.html"]],
+  "2024":[["436.0兆円","令和6年度当初予算","財務省 特別会計ガイドブック令和6年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2024/index.html"],["207.9兆円","令和6年度当初予算・会計間のやりとりと国債の借換えを除く","財務省 特別会計ガイドブック令和6年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2024/index.html"],["13会計","令和6年度","財務省 特別会計ガイドブック令和6年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2024/index.html"],["1,323.7兆円","令和7年3月末","財務省 国債及び借入金現在高","https://www.mof.go.jp/jgbs/reference/gbb/202503.html"]],
+  "2025":[["429.5兆円","令和7年度当初予算","財務省 令和7年度予算","https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2025/syuuseizumiyosetsu5.pdf"],["204.1兆円","令和7年度当初予算・会計間のやりとりと国債の借換えを除く","財務省 令和7年度予算","https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2025/syuuseizumiyosetsu5.pdf"],["14会計","令和7年度","財務省 特別会計ガイドブック令和7年版","https://www.mof.go.jp/policy/budget/topics/special_account/fy2025/index.html"],["1,343.8兆円","令和8年3月末","財務省 国債及び借入金現在高","https://www.mof.go.jp/jgbs/reference/gbb/202603.html"]],
+  "2026":[["441.7兆円","令和8年度当初予算","財務省 令和8年度 特別会計の予算の規模","https://www.mof.go.jp/policy/budget/topics/special_account/r8yosan_kibo.pdf"],["216.2兆円","令和8年度当初予算・会計間のやりとりと国債の借換えを除く","財務省 令和8年度 特別会計の予算の規模","https://www.mof.go.jp/policy/budget/topics/special_account/r8yosan_kibo.pdf"],["14会計","令和8年度","財務省 特別会計一覧（令和8年度）","https://www.mof.go.jp/policy/budget/fiscal_condition/related_data/202604_05.pdf"],["—","令和9年3月末の数字は未公表","",""]]
 };
 function applyYear(yr){
   MINISTRIES_ACTIVE = {"2023":MINISTRIES_2023,"2024":MINISTRIES_2024,"2025":MINISTRIES_2025,"2026":MINISTRIES_2026}[yr] || MINISTRIES;
@@ -3940,7 +4203,7 @@ var MINISTRY_TOTALS = {
   2023:{mhlw:[3444,"調達の合計"],mof:[184.2,"本省の随意契約"],daj:[337.5,"随意契約（11か月分）"],mlit:[3529.87,"6地方整備局の契約"],maff_2023:[3574,"調達の合計"],meti:[970.02,"本省の契約"],fukkocho:[75.74,"公共調達"]},
   2024:{mhlw_2024:[2304,"調達の合計"],mof:[222,"本省の随意契約"],daj:[827.8,"随意契約"],maff_2024:[3146,"調達の合計"],meti:[801.85,"本省の契約"],fukkocho:[89.29,"公共調達"]},
   2025:{mlit_r7_kanto:[17825.33,"地方整備局等の契約"],daj:[1599,"契約の合計"],soumu:[525.22,"本省の契約"],mhlw:[1724.22,"本省の契約"],mof:[655.78,"本省の契約"],maff_2025:[3404,"調達の合計"],meti:[716.98,"本省の契約"],fukkocho:[124.55,"公共調達"]},
-  2026:{fukkocho:[88.13,"当初予算の配分"]}
+  2026:{daj:[1140.28,"契約の総額（4〜10月公表分）"],mof:[383.53,"契約の総額（4〜10月公表分）"],fukkocho:[88.13,"当初予算の配分"]}
 };
 function ministryTotal(m){
   var y=(document.getElementById("yearSel")||{}).value;
