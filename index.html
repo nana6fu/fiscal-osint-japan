@@ -1082,7 +1082,7 @@ function toggleCrossBot(){
     <a href="articles/" style="color:#4a8aff;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;transition:all .15s;">📝 記事</a>
     <a href="articles/en/index.html" style="color:#86efac;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#0d3a1f;border:1px solid #4ade80;white-space:nowrap;transition:all .15s;">🌐 EN</a>
     <span style="flex:1"></span>
-    <span style="color:#8b949e;font-size:11px;">v31 / 2026.12.27</span>
+    <span style="color:#8b949e;font-size:11px;">v32 / 2026.12.27</span>
     </div>
     <!-- 3段目：年度切替＋機能ボタン群（スティッキー） -->
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:8px;border-top:1px solid #1f2937;">
@@ -2938,7 +2938,7 @@ function renderAccounts(m){
     m.months.forEach(function(x){
       html+='<tr><td style="white-space:nowrap">'+x.label+'</td><td class="region">'+x.n+'件</td><td style="white-space:nowrap">'+x.oku.toFixed(2)+'億円<span style="display:inline-block;height:8px;background:#4a8aff;vertical-align:middle;margin-left:6px;width:'+Math.max(1,Math.round(x.oku/mx*90))+'px"></span></td><td class="region">'+x.comp.toFixed(2)+'億円</td><td class="region">'+x.zuii.toFixed(2)+'億円</td></tr>';
     });
-    html+='</table><div class="primary-src">この表と上の数字は、公表資料が出るたびに自動で更新しています（最後に確認した日：'+AUTO.checked+'）。四捨五入のため、足した数字が0.01億円ほどずれることがあります。契約の一覧：<a href="datasets/contracts_fy'+currentYear+'.csv">CSV</a></div>';
+    html+='</table><div class="primary-src">この表と上の数字は、公表資料が出るたびに自動で更新しています（最後に確認した日：'+(m.checked||AUTO.checked)+'）。四捨五入のため、足した数字が0.01億円ほどずれることがあります。契約の一覧：<a href="datasets/contracts_fy'+currentYear+'.csv">CSV</a></div>';
     var lg=(AUTO.log||[]).filter(function(x){return x.indexOf(m.name)>=0;});
     if(lg.length) html+='<div class="primary-src">訂正の記録：'+lg.join('<br>')+'</div>';
     html+='</div>';
