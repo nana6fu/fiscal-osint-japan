@@ -1082,7 +1082,7 @@ function toggleCrossBot(){
     <a href="articles/" style="color:#4a8aff;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;transition:all .15s;">📝 記事</a>
     <a href="articles/en/index.html" style="color:#86efac;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#0d3a1f;border:1px solid #4ade80;white-space:nowrap;transition:all .15s;">🌐 EN</a>
     <span style="flex:1"></span>
-    <span style="color:#8b949e;font-size:11px;">v28 / 2026.12.27</span>
+    <span style="color:#8b949e;font-size:11px;">v29 / 2026.12.27</span>
     </div>
     <!-- 3段目：年度切替＋機能ボタン群（スティッキー） -->
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:8px;border-top:1px solid #1f2937;">
@@ -6074,15 +6074,11 @@ var CROSS_COMPANIES_R7 = {
        {name:"厚生労働省", oku:46.1, gyomu:"統計・LAN関連等"},
        {name:"財務省", oku:32.7, gyomu:"財務省行政情報化LAN¥29.01億・行政LAN端末¥2.44億等"}
      ], alert:true, note:"4省庁すべてで受注"},
-    {name:"東芝デジタルソリューションズ株式会社", total_oku:516.15, ministry_count:1,
-     ministries:[{name:"厚生労働省", oku:516.15, gyomu:"厚労省LANシステム47都道府県100%随契¥482億等"}],
-     alert:true, note:"厚労省LANなど"},
-    {name:"株式会社NTTデータ", total_oku:402.04, ministry_count:3,
+    {name:"株式会社NTTデータ", total_oku:360.6, ministry_count:2,
      ministries:[
        {name:"デジタル庁", oku:166.3, gyomu:"第二期政府共通プラットフォーム等"},
-       {name:"厚生労働省", oku:41.4, gyomu:"労保徴収システムOCR等"},
        {name:"財務省", oku:194.3, gyomu:"官庁会計システム（ADAMS）¥133.9億・運用保守¥33億等"}
-     ], alert:true, note:"財務省の官庁会計システムなど"},
+     ], alert:true, note:"厚生労働省の分は合計を見直し中のため、入れていない"},
     {name:"富士通株式会社", total_oku:322.63, ministry_count:4,
      ministries:[
        {name:"デジタル庁", oku:32.2, gyomu:"GSS関連・東京センチュリーJV"},
@@ -6124,9 +6120,9 @@ var CROSS_COMPANIES_R7 = {
     {name:"NEC関連グループ", total_oku:764.94,
      parts:[{n:"日本電気株式会社", oku:697.34}, {n:"NECフィールディング株式会社", oku:67.60}],
      note:"NEC本体（4省庁全部）+ NECフィールディング（デジタル庁向けの受注）。R7主要4省庁の17%。"},
-    {name:"NTTグループ", total_oku:575.26,
-     parts:[{n:"株式会社NTTデータ", oku:402.04}, {n:"NTT東日本", oku:149.70}, {n:"NTTコミュニケーションズ", oku:23.52}],
-     note:"NTTデータ+東日本+コミュニケーションズ。デジタル庁・厚労省・財務省にまたがる。"},
+    {name:"NTTグループ", total_oku:510.3,
+     parts:[{n:"株式会社NTTデータ", oku:360.6}, {n:"NTT東日本", oku:149.70}],
+     note:"NTTデータとNTT東日本。デジタル庁・財務省の分だけ（厚生労働省の分は見直し中）。"},
     {name:"富士通グループ", total_oku:340.63,
      parts:[{n:"富士通株式会社", oku:322.63}, {n:"富士通ネットワークソリューションズ", oku:18.00}],
      note:"本体（4省庁すべてで受注）+ ネットワーク子会社。"}
@@ -6146,15 +6142,15 @@ function renderCrossCompanies() {
   var h = '';
   h += '<div style="background:rgba(255,90,90,0.08);border:1px solid #c44;border-radius:8px;padding:20px 24px;margin-top:36px;">';
   h += '<h2 style="color:#ff8080;font-size:22px;margin:0 0 6px 0;">🏢 受注額の多い企業（R7主要4省庁・IT系）</h2>';
-  h += '<div style="color:#bbb;font-size:13px;margin-bottom:18px;line-height:1.6;">省庁ごとに見えなかった「単一企業の総受注額」を横串で集計。デジタル庁・総務省・厚労省・財務省の合計¥' + d.totals.ministries_total + '億のうち、<strong style="color:#ffd966;">IT上位7社で¥' + d.totals.top7_it.toFixed(0) + '億（' + d.totals.top7_pct + '%）</strong>を占めます。<strong style="color:#ffcc66">金額は原本と再照合していない参考値です（2026年12月27日時点）。</strong></div>';
+  h += '<div style="color:#bbb;font-size:13px;margin-bottom:18px;line-height:1.6;">デジタル庁・総務省・厚生労働省・財務省の令和7年度の主な受注を、会社ごとに足したもの。東芝デジタルソリューションズなど、厚生労働省の合計を見直し中の会社は載せていません。<strong style="color:#ffcc66">金額は原本と再照合していない参考値です（2026年12月27日時点）。</strong></div>';
   
-  h += '<h3 style="color:#ffcc66;font-size:15px;margin:20px 0 8px 0;">▼ 個別企業 Top 12（IT省庁横断）</h3>';
+  h += '<h3 style="color:#ffcc66;font-size:15px;margin:20px 0 8px 0;">会社ごとの金額（多い順）</h3>';
   h += '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:760px;">';
   h += '<tr style="border-bottom:2px solid #555;color:#aaa;"><th style="padding:8px 6px;text-align:left;">#</th><th style="padding:8px 6px;text-align:left;">企業名</th><th style="padding:8px 6px;text-align:right;">合計</th><th style="padding:8px 6px;text-align:center;">省庁数</th><th style="padding:8px 6px;text-align:left;">内訳</th></tr>';
   d.it_individual.forEach(function(c, i){
-    var rowBg = c.alert ? 'background:rgba(255,80,80,0.05);' : '';
-    var nc = c.alert ? '#ff9999' : '#fff';
-    var ac = c.alert ? '#ff8888' : '#9cdf9c';
+    var rowBg = '';
+    var nc = '#fff';
+    var ac = '#9cdf9c';
     var brk = c.ministries.map(function(m){
       return '<span style="color:#7ec8ff;">' + m.name + '</span><span style="color:#888;"> ¥' + m.oku.toFixed(1) + '</span>';
     }).join(' / ');
@@ -6164,13 +6160,13 @@ function renderCrossCompanies() {
     h += '<td style="padding:9px 6px;color:' + nc + ';font-weight:600;vertical-align:top;">' + c.name + nh + '</td>';
     h += '<td style="padding:9px 6px;text-align:right;color:' + ac + ';font-weight:700;vertical-align:top;white-space:nowrap;">¥' + c.total_oku.toFixed(2) + '億</td>';
     var mcColor = c.ministry_count === 4 ? '#ff8888' : '#bbb';
-    var mcLabel = c.ministry_count === 4 ? c.ministry_count + ' 🔥全' : c.ministry_count;
+    var mcLabel = c.ministry_count === 4 ? c.ministry_count : c.ministry_count;
     h += '<td style="padding:9px 6px;text-align:center;color:' + mcColor + ';vertical-align:top;font-weight:600;">' + mcLabel + '</td>';
     h += '<td style="padding:9px 6px;color:#aaa;font-size:12px;vertical-align:top;line-height:1.6;">' + brk + '</td></tr>';
   });
   h += '</table></div>';
 
-  h += '<h3 style="color:#ffcc66;font-size:15px;margin:28px 0 10px 0;">▼ 企業グループ合算ハイライト</h3>';
+  h += '<h3 style="color:#ffcc66;font-size:15px;margin:28px 0 10px 0;">グループでまとめた金額</h3>';
   h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">';
   d.groups.forEach(function(g){
     h += '<div style="background:rgba(255,140,80,0.08);border:1px solid #864;border-radius:6px;padding:14px;">';
@@ -6186,7 +6182,7 @@ function renderCrossCompanies() {
 
   h += '<div style="margin-top:18px;padding:12px 14px;background:rgba(100,100,100,0.1);border-radius:6px;color:#999;font-size:12px;line-height:1.6;">';
   h += '⚠ <strong>注記</strong>：本ランキングはR7主要4省庁（デジタル庁・総務省・厚労省・財務省）の主要受注企業（houjin採録基準）を集計。';
-  h += '小規模業者は含まないため合計¥3,606億（4省庁houjin合算）は省庁合算¥4,504億の約80%カバー。';
+  h += '小さな受注先は含みません。';
   h += '<br>⚠ <strong>防衛省（地方防衛局9局・¥7,906億）は別カテゴリ「ゼネコン横串」として後日追加予定</strong>（IT系と建設系で性質が異なるため分離）。';
   h += '<br>⚠ 法人番号での名寄せはhoujinデータに法人番号が含まれていないため未実施。表記揺れ（NTTデータ全角/半角・富士通JV等）は手動統合。';
   h += '</div></div>';
@@ -6438,34 +6434,6 @@ document.addEventListener('DOMContentLoaded', function(){
   </div>
   
   <div style="display:flex;flex-direction:column;gap:12px;">
-
-    <div style="background:rgba(0,0,0,0.3);border:1px solid #555;border-radius:6px;padding:14px;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-        <div>
-          <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:2px;">東芝DS × 厚生労働省</div>
-          <div style="color:#888;font-size:11px;">再就職の公表なし</div>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <span style="font-size:10px;color:#888;">R6</span>
-          <span style="font-size:14px;color:#bbc;font-weight:600;">¥98.05億</span>
-          <span style="font-size:11px;color:#666;">→</span>
-          <span style="font-size:10px;color:#888;">R7</span>
-          <span style="font-size:22px;color:#ffcc66;font-weight:700;">¥516.15億</span>
-          <span style="font-size:11px;color:#7ec8ff;background:rgba(126,200,255,0.15);padding:3px 10px;border-radius:12px;font-weight:600;">5.3倍</span>
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <div style="background:rgba(0,0,0,0.25);border-radius:4px;padding:10px;">
-          <div style="color:#ffcc66;font-size:11px;font-weight:600;margin-bottom:5px;">R6 主要案件</div>
-          <div style="color:#bbb;line-height:1.5;margin:3px 0;font-size:11px;">• 厚労省統計処理システム更改 ¥34.24億</div><div style="color:#bbb;line-height:1.5;margin:3px 0;font-size:11px;">• 感染症サーベイランスシステム ¥27.25億</div>
-        </div>
-        <div style="background:rgba(255,200,100,0.05);border:1px solid rgba(255,200,100,0.15);border-radius:4px;padding:10px;">
-          <div style="color:#ffcc66;font-size:11px;font-weight:600;margin-bottom:5px;">R7 主要案件</div>
-          <div style="color:#e8dab0;line-height:1.5;margin:3px 0;font-size:11px;">• 厚労省LAN ¥481.61億</div>
-        </div>
-      </div>
-      <div style="margin-top:8px;color:#888;font-size:11px;font-style:italic;line-height:1.5;">▸ 再就職の公表がない会社でも、大型契約の年は金額が大きく増える。</div>
-    </div>
 
     <div style="background:rgba(0,0,0,0.3);border:1px solid #7ec8ff;border-radius:6px;padding:14px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
