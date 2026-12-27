@@ -40,7 +40,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "田和　宏",
             "post": "内閣府事務次官",
-            "age": "64",
             "destinations": [
               {
                 "name": "公益社団法人経済同友会",
@@ -72,7 +71,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "大矢　俊雄",
             "post": "内閣官房内閣審議官（内閣官房副長官補付） 命 海外ビジネス投資支援室長",
-            "age": "60",
             "destinations": [
               {
                 "name": "鹿島建設株式会社",
@@ -96,7 +94,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "茶谷　栄治",
             "post": "財務事務次官",
-            "age": "61",
             "destinations": [
               {
                 "name": "フォートレス・インベストメント・グループ・ジャパン合同会社",
@@ -128,7 +125,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "佐々木　博",
             "post": "国税庁仙台国税局調査査察部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "木幡四郎税理士事務所",
@@ -155,7 +151,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "大内　聡",
             "post": "財務省大臣官房付",
-            "age": "59",
             "destinations": [
               {
                 "name": "株式会社シーラテクノロジーズ",
@@ -182,7 +177,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "小宮山　千代子",
             "post": "国税庁関東信越国税局高崎税務署長",
-            "age": "61",
             "destinations": [
               {
                 "name": "堀越倫世税理士事務所",
@@ -209,7 +203,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "中村　幸彦",
             "post": "国税庁福岡国税局課税第二部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "株式会社クレイツ",
@@ -231,7 +224,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "住澤　整",
             "post": "国税庁長官",
-            "age": "58",
             "destinations": [
               {
                 "name": "長島・大野・常松法律事務所",
@@ -253,7 +245,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "佐合　一信",
             "post": "国税庁名古屋国税局昭和税務署長",
-            "age": "61",
             "destinations": [
               {
                 "name": "自営業",
@@ -275,7 +266,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "佐藤　章寿",
             "post": "国税庁広島国税局米子税務署長",
-            "age": "60",
             "destinations": [
               {
                 "name": "常松佳吉税理士事務所",
@@ -297,7 +287,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "加藤　千博",
             "post": "国税庁長官官房付",
-            "age": "60",
             "destinations": [
               {
                 "name": "余田幹男税理士事務所",
@@ -319,7 +308,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "宮武　勉",
             "post": "国税庁高松国税局松山税務署長",
-            "age": "60",
             "destinations": [
               {
                 "name": "宮地電機株式会社",
@@ -341,7 +329,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "新井場　敏勝",
             "post": "国税庁仙台国税局盛岡税務署長",
-            "age": "60",
             "destinations": [
               {
                 "name": "株式会社佐々木会計事務所",
@@ -363,7 +350,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "柳澤　聡",
             "post": "国税庁課税部課税総括課審理室国税争訟分析官（札幌国税不服審判所長）",
-            "age": "60",
             "destinations": [
               {
                 "name": "YDK日本橋税理士事務所",
@@ -385,7 +371,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "梅川　和哉",
             "post": "国税庁高松国税局調査査察部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "合同会社オフィスUK",
@@ -407,7 +392,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "永田　寛幸",
             "post": "国税庁徴収部長",
-            "age": "59",
             "destinations": [
               {
                 "name": "学校法人立教学院",
@@ -429,7 +413,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "西村　佳久",
             "post": "国税庁名古屋国税局調査部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "株式会社コアズ",
@@ -451,7 +434,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "馬場　靖夫",
             "post": "国税庁東京国税局鶴見税務署長",
-            "age": "60",
             "destinations": [
               {
                 "name": "税理士法人だいち",
@@ -475,7 +457,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "松尾　泰樹",
             "post": "文部科学省大臣官房付",
-            "age": "61",
             "destinations": [
               {
                 "name": "内閣官房",
@@ -502,7 +483,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "関崎　徳彦",
             "post": "文部科学省大臣官房付",
-            "age": "60",
             "destinations": [
               {
                 "name": "国立大学法人横浜国立大学",
@@ -526,7 +506,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "大西　証史",
             "post": "厚生労働省老健局長",
-            "age": "59",
             "destinations": [
               {
                 "name": "医療法人社団健育会",
@@ -553,7 +532,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "小森　則行",
             "post": "厚生労働省大臣官房付",
-            "age": "60",
             "destinations": [
               {
                 "name": "労働者健康安全機構健康保険組合",
@@ -577,7 +555,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "小山　富美男",
             "post": "林野庁林政部林政課林業・木材産業情報分析官（林野庁国有林野部付）",
-            "age": "59",
             "destinations": [
               {
                 "name": "全国国有林造林生産業連絡協議会",
@@ -599,7 +576,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "平形　雄策",
             "post": "農林水産省農産局長",
-            "age": "60",
             "destinations": [
               {
                 "name": "日清製粉株式会社",
@@ -621,7 +597,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "松岡　謙二",
             "post": "農林水産省農産局園芸作物課青果物生産流通消費情報分析官（中国四国農政局次長）",
-            "age": "58",
             "destinations": [
               {
                 "name": "コロナ産業株式会社",
@@ -645,7 +620,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "保坂　伸",
             "post": "経済産業審議官",
-            "age": "61",
             "destinations": [
               {
                 "name": "株式会社みずほ銀行",
@@ -672,7 +646,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "及川　洋",
             "post": "経済産業省商務情報政策局商務・サービスグループ首席国際博覧会統括調整官",
-            "age": "59",
             "destinations": [
               {
                 "name": "日本アルコール販売株式会社",
@@ -699,7 +672,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "平塚　敦之",
             "post": "経済産業省大臣官房付",
-            "age": "54",
             "destinations": [
               {
                 "name": "レオス・キャピタルワークス株式会社",
@@ -723,7 +695,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "忠　好",
             "post": "北陸信越運輸局自動車技術安全部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "北陸信越山岳観光索道協会",
@@ -750,7 +721,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "寺本　耕一",
             "post": "国土交通省大臣官房付",
-            "age": "56",
             "destinations": [
               {
                 "name": "一般財団法人道路開発振興センター",
@@ -772,7 +742,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "小野田　貴裕",
             "post": "東京航空局東京空港事務所システム運用管理官",
-            "age": "60",
             "destinations": [
               {
                 "name": "株式会社教育測定研究所",
@@ -794,7 +763,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "忠政　和則",
             "post": "中国運輸局自動車技術安全部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "一般社団法人島根県自動車整備振興会",
@@ -816,7 +784,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "河原畑　徹",
             "post": "国土交通省大臣官房付",
-            "age": "55",
             "destinations": [
               {
                 "name": "株式会社テレビ西日本",
@@ -838,7 +805,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "遠藤　仁彦",
             "post": "国土交通省北海道局付",
-            "age": "58",
             "destinations": [
               {
                 "name": "一般社団法人寒地港湾空港技術研究センター",
@@ -862,7 +828,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "大村　慎一",
             "post": "総務省大臣官房地域力創造審議官",
-            "age": "59",
             "destinations": [
               {
                 "name": "学校法人創志学園",
@@ -906,7 +871,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "夛賀　政幸",
             "post": "在チェンナイ日本国総領事館総領事",
-            "age": "63",
             "destinations": [
               {
                 "name": "学校法人華陽学園",
@@ -943,7 +907,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "松尾　恵美子",
             "post": "人事院事務総長",
-            "age": "62",
             "destinations": [
               {
                 "name": "公益財団法人日本人事試験研究センター",
@@ -965,7 +928,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "赤石　浩一",
             "post": "デジタル庁デジタル審議官",
-            "age": "60",
             "destinations": [
               {
                 "name": "有限会社エクセルシヤエイジェンシイ",
@@ -989,7 +951,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "森田　宗男",
             "post": "金融庁金融国際審議官",
-            "age": "59",
             "destinations": [
               {
                 "name": "HMIホテルリートマネジメント株式会社",
@@ -1016,7 +977,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "中島　淳一",
             "post": "金融庁長官",
-            "age": "60",
             "destinations": [
               {
                 "name": "岩田合同法律事務所",
@@ -1040,7 +1000,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "池田　克史",
             "post": "警視庁副総監",
-            "age": "57",
             "destinations": [
               {
                 "name": "東日本電信電話株式会社",
@@ -1072,7 +1031,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "鬼塚　友章",
             "post": "警察庁長官官房付",
-            "age": "50",
             "destinations": [
               {
                 "name": "いであ株式会社",
@@ -1099,7 +1057,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "中村　格",
             "post": "警察庁長官",
-            "age": "59",
             "destinations": [
               {
                 "name": "株式会社環境開発",
@@ -1121,7 +1078,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "今林　寛幸",
             "post": "中部管区警察局長",
-            "age": "58",
             "destinations": [
               {
                 "name": "株式会社たいよう共済",
@@ -1143,7 +1099,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "徳永　崇",
             "post": "警察庁長官官房付",
-            "age": "57",
             "destinations": [
               {
                 "name": "日信岡部二光株式会社",
@@ -1165,7 +1120,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "田中　信幸",
             "post": "皇宮警察本部警務課付",
-            "age": "60",
             "destinations": [
               {
                 "name": "株式会社たいよう共済",
@@ -1187,7 +1141,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "藤本　隆史",
             "post": "警察庁刑事局長",
-            "age": "56",
             "destinations": [
               {
                 "name": "イオンリテール株式会社",
@@ -1211,7 +1164,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "中川　清明",
             "post": "名古屋高等検察庁検事長",
-            "age": "62",
             "destinations": [
               {
                 "name": "株式会社薬事法ドットコム",
@@ -1233,7 +1185,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "林　眞琴",
             "post": "検事総長",
-            "age": "64",
             "destinations": [
               {
                 "name": "イオン株式会社",
@@ -1255,7 +1206,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "田辺　泰弘",
             "post": "福岡高等検察庁検事長",
-            "age": "62",
             "destinations": [
               {
                 "name": "国立研究開発法人産業技術総合研究所",
@@ -1279,7 +1229,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "森　健良",
             "post": "外務事務次官",
-            "age": "62",
             "destinations": [
               {
                 "name": "三菱商事株式会社",
@@ -1303,7 +1252,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "青木　和徳",
             "post": "国税庁東京国税局千葉南税務署長",
-            "age": "61",
             "destinations": [
               {
                 "name": "青木和徳税理士事務所",
@@ -1330,7 +1278,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "飛永　光信",
             "post": "国税庁福岡国税局筑紫税務署長",
-            "age": "60",
             "destinations": [
               {
                 "name": "株式会社ヴァーナル",
@@ -1357,7 +1304,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "中村　幸彦",
             "post": "国税庁福岡国税局課税第二部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "島田泰教税理士事務所",
@@ -1379,7 +1325,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "久世　貴子",
             "post": "国税庁東京国税局江戸川南税務署長",
-            "age": "60",
             "destinations": [
               {
                 "name": "税理士久世貴子事務所",
@@ -1401,7 +1346,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "山添　勇治",
             "post": "国税庁東京国税局調査第四部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "首都高トールサービス西東京株式会社",
@@ -1423,7 +1367,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "田中　琢二",
             "post": "財務省大臣官房付",
-            "age": "60",
             "destinations": [
               {
                 "name": "楽天証券ホールディングス株式会社",
@@ -1445,7 +1388,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "白川　俊介",
             "post": "財務省大臣官房付",
-            "age": "58",
             "destinations": [
               {
                 "name": "イオンフィナンシャルサービス株式会社",
@@ -1467,7 +1409,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "秋山　智",
             "post": "四国財務局理財部次長",
-            "age": "57",
             "destinations": [
               {
                 "name": "株式会社徳銀ビジネスサービス",
@@ -1489,7 +1430,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "金澤　節男",
             "post": "国税庁東京国税局船橋税務署長",
-            "age": "60",
             "destinations": [
               {
                 "name": "学校法人東京女子医科大学",
@@ -1511,7 +1451,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "門﨑　健一",
             "post": "国税庁大阪国税局総務部税務相談室主任税務相談官",
-            "age": "60",
             "destinations": [
               {
                 "name": "樋口正則税理士事務所",
@@ -1535,7 +1474,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "伯井　美徳",
             "post": "文部科学審議官",
-            "age": "60",
             "destinations": [
               {
                 "name": "M&Company株式会社",
@@ -1559,7 +1497,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "佐々木　健",
             "post": "厚生労働省大臣官房付",
-            "age": "56",
             "destinations": [
               {
                 "name": "医療法人博仁会",
@@ -1586,7 +1523,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "大西　証史",
             "post": "厚生労働省老健局長",
-            "age": "59",
             "destinations": [
               {
                 "name": "医療法人社団健育会",
@@ -1613,7 +1549,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "成田　裕紀",
             "post": "厚生労働省大臣官房付",
-            "age": "60",
             "destinations": [
               {
                 "name": "自営",
@@ -1637,7 +1572,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "谷口　正成",
             "post": "農林水産省農産局農産政策部企画課食糧調査官",
-            "age": "60",
             "destinations": [
               {
                 "name": "亀田製菓株式会社",
@@ -1661,7 +1595,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "多田　明弘",
             "post": "経済産業事務次官",
-            "age": "60",
             "destinations": [
               {
                 "name": "公益財団法人日本バスケットボール協会",
@@ -1688,7 +1621,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "岸本　吉生",
             "post": "経済産業省大臣官房付",
-            "age": "60",
             "destinations": [
               {
                 "name": "株式会社金融ファクシミリ新聞社",
@@ -1710,7 +1642,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "木原　栄治",
             "post": "経済産業省大臣官房付",
-            "age": "49",
             "destinations": [
               {
                 "name": "株式会社KURIN",
@@ -1732,7 +1663,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "松岡　建志",
             "post": "経済産業省大臣官房付",
-            "age": "55",
             "destinations": [
               {
                 "name": "株式会社ポピンズエデュケア",
@@ -1754,7 +1684,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "渡邉　政嘉",
             "post": "経済産業省大臣官房付",
-            "age": "59",
             "destinations": [
               {
                 "name": "国立大学法人山形大学",
@@ -1778,7 +1707,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "久保田　雅晴",
             "post": "国土交通省航空局長",
-            "age": "58",
             "destinations": [
               {
                 "name": "株式会社シーラテクノロジーズ",
@@ -1810,7 +1738,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "三輪　賢志",
             "post": "国土交通省大臣官房付",
-            "age": "55",
             "destinations": [
               {
                 "name": "アップ・ビルド",
@@ -1832,7 +1759,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "和田　浩一",
             "post": "観光庁長官",
-            "age": "59",
             "destinations": [
               {
                 "name": "株式会社トイファクトリー",
@@ -1854,7 +1780,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "横田　正文",
             "post": "国土交通省大臣官房海外プロジェクト審議官",
-            "age": "57",
             "destinations": [
               {
                 "name": "東日本建設業保証株式会社",
@@ -1876,7 +1801,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "橋本　実千寿",
             "post": "中国運輸局鳥取運輸支局長",
-            "age": "60",
             "destinations": [
               {
                 "name": "一般社団法人日本自動車販売協会連合会島根県支部",
@@ -1898,7 +1822,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "池田　尊彦",
             "post": "国土交通省港湾局付",
-            "age": "58",
             "destinations": [
               {
                 "name": "一般財団法人みなと総合研究財団",
@@ -1922,7 +1845,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "中井　徳太郎",
             "post": "環境事務次官",
-            "age": "60",
             "destinations": [
               {
                 "name": "三菱商事株式会社",
@@ -1946,7 +1868,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "平木　省",
             "post": "総務省自治財政局財務調査課長",
-            "age": "48",
             "destinations": [
               {
                 "name": "青山社中株式会社",
@@ -1983,7 +1904,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "由木　文彦",
             "post": "復興庁事務次官",
-            "age": "60",
             "destinations": [
               {
                 "name": "ヤマト運輸株式会社",
@@ -2007,7 +1927,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "日下　智晴",
             "post": "金融庁監督局銀行第二課地域金融生産性向上支援室長　兼　監督局銀行第二課地域金融企画室長　兼　監督局総務課地域金融支援室長",
-            "age": "60",
             "destinations": [
               {
                 "name": "日下企業経営相談所",
@@ -2059,7 +1978,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "森田　宗男",
             "post": "金融庁金融国際審議官",
-            "age": "59",
             "destinations": [
               {
                 "name": "ＥＹ Ｊａｐａｎ株式会社",
@@ -2101,7 +2019,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "氷見野　良三",
             "post": "金融庁長官",
-            "age": "61",
             "destinations": [
               {
                 "name": "東京ファイナンシャル・リサーチ株式会社",
@@ -2128,7 +2045,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "遠藤　俊英",
             "post": "金融庁長官",
-            "age": "61",
             "destinations": [
               {
                 "name": "株式会社ディーカレット",
@@ -2150,7 +2066,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "関川　隆志",
             "post": "金融庁総合政策局リスク分析総括課特別検査官　兼　監督局総務課課付　兼　監督局銀行第一課課付　兼　証券取引等監視委員会事務局証券検査官",
-            "age": "60",
             "destinations": [
               {
                 "name": "協同乳業株式会社",
@@ -2174,7 +2089,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "彦坂　正人",
             "post": "警察庁情報通信局長",
-            "age": "60",
             "destinations": [
               {
                 "name": "一般財団法人日本自動車交通安全用品協会",
@@ -2206,7 +2120,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "花岡　和道",
             "post": "九州管区警察局長",
-            "age": "58",
             "destinations": [
               {
                 "name": "株式会社紀尾井共済",
@@ -2230,7 +2143,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "岡本　直之",
             "post": "財務省大臣官房付",
-            "age": "60",
             "destinations": [
               {
                 "name": "内閣府",
@@ -2267,7 +2179,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "岡本　薫明",
             "post": "財務事務次官",
-            "age": "59",
             "destinations": [
               {
                 "name": "株式会社ベクトル",
@@ -2299,7 +2210,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "五十里　秀一朗",
             "post": "国税庁東京国税局調査第四部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "大日精化工業株式会社",
@@ -2326,7 +2236,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "向谷地　正一",
             "post": "国税庁仙台国税局仙台北税務署長",
-            "age": "61",
             "destinations": [
               {
                 "name": "菊田陶業株式会社",
@@ -2353,7 +2262,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "伊藤　達也",
             "post": "国税庁東京国税局北沢税務署長",
-            "age": "61",
             "destinations": [
               {
                 "name": "伊藤達也税理士事務所",
@@ -2375,7 +2283,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "包原　智幸",
             "post": "国税庁名古屋国税局豊橋税務署長",
-            "age": "60",
             "destinations": [
               {
                 "name": "株式会社トヨコン",
@@ -2397,7 +2304,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "可部　哲生",
             "post": "国税庁長官",
-            "age": "58",
             "destinations": [
               {
                 "name": "株式会社第一生命経済研究所",
@@ -2419,7 +2325,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "宮澤　克浩",
             "post": "国税庁関東信越国税局課税第一部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "宮内正光税理士事務所",
@@ -2441,7 +2346,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "平岡　弘行",
             "post": "国税庁名古屋国税局徴収部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "平岡弘行税理士事務所",
@@ -2463,7 +2367,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "星野　次彦",
             "post": "国税庁長官",
-            "age": "60",
             "destinations": [
               {
                 "name": "株式会社日本Ｍ＆Ａセンター",
@@ -2485,7 +2388,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "樋口　恵二",
             "post": "国税庁関東信越国税局川越税務署長",
-            "age": "60",
             "destinations": [
               {
                 "name": "樋口恵二税理士事務所",
@@ -2507,7 +2409,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "池田　潤",
             "post": "財務省大臣官房総合政策課経済政策分析官（財務省大臣官房付）",
-            "age": "60",
             "destinations": [
               {
                 "name": "中部国際空港旅客サービス株式会社",
@@ -2529,7 +2430,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "添田　訓嗣",
             "post": "国税庁大阪国税局中京税務署長",
-            "age": "60",
             "destinations": [
               {
                 "name": "添田訓嗣税理士事務所",
@@ -2551,7 +2451,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "茶木　次司",
             "post": "国税庁金沢国税局徴収部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "ニッコー株式会社",
@@ -2575,7 +2474,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "中岡　司",
             "post": "文化庁次長",
-            "age": "61",
             "destinations": [
               {
                 "name": "学校法人大谷学園",
@@ -2597,7 +2495,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "堀川　光久",
             "post": "文部科学省大臣官房付",
-            "age": "59",
             "destinations": [
               {
                 "name": "一般社団法人国際文化協会",
@@ -2621,7 +2518,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "鈴木　俊彦",
             "post": "厚生労働事務次官",
-            "age": "60",
             "destinations": [
               {
                 "name": "全国労働者共済生活協同組合連合会",
@@ -2648,7 +2544,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "井上　一弘",
             "post": "広島労働局広島中央労働基準監督署長",
-            "age": "60",
             "destinations": [
               {
                 "name": "井上一弘社労士事務所",
@@ -2670,7 +2565,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "浅野　浩美",
             "post": "厚生労働省職業安定局総務課職業指導技法研究官（栃木労働局長）",
-            "age": "60",
             "destinations": [
               {
                 "name": "学校法人新潟総合学園",
@@ -2694,7 +2588,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "末松　広行",
             "post": "農林水産事務次官",
-            "age": "61",
             "destinations": [
               {
                 "name": "ＳＢＩホールディングス株式会社",
@@ -2721,7 +2614,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "森　明夫",
             "post": "九州農政局総務部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "全国醤油工業協同組合連合会",
@@ -2748,7 +2640,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "德田　正一",
             "post": "農林水産省大臣官房検査・監察部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "精糖工業会",
@@ -2772,7 +2663,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "西山　圭太",
             "post": "経済産業省商務情報政策局長",
-            "age": "57",
             "destinations": [
               {
                 "name": "国立大学法人東京大学",
@@ -2809,7 +2699,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "佐藤　文一",
             "post": "経済産業省大臣官房付",
-            "age": "58",
             "destinations": [
               {
                 "name": "日本アルコール産業株式会社",
@@ -2836,7 +2725,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "安藤　久佳",
             "post": "経済産業事務次官",
-            "age": "61",
             "destinations": [
               {
                 "name": "イーレックス株式会社",
@@ -2863,7 +2751,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "嶋田　隆",
             "post": "経済産業事務次官",
-            "age": "59",
             "destinations": [
               {
                 "name": "学校法人東京理科大学",
@@ -2890,7 +2777,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "堂ノ上　武夫",
             "post": "経済産業省通商政策局通商交渉官",
-            "age": "57",
             "destinations": [
               {
                 "name": "一般財団法人日中経済協会",
@@ -2912,7 +2798,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "田中　繁広",
             "post": "経済産業審議官",
-            "age": "59",
             "destinations": [
               {
                 "name": "自営業",
@@ -2934,7 +2819,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "菅野　智子",
             "post": "特許庁審査第三部審査監理官（金属電気化学）",
-            "age": "51",
             "destinations": [
               {
                 "name": "国立大学法人東京大学",
@@ -2958,7 +2842,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "山内　明",
             "post": "四国運輸局総務部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "四国港運協会",
@@ -2985,7 +2868,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "上畑　光生",
             "post": "近畿運輸局総務部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "株式会社キリック",
@@ -3007,7 +2889,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "栗田　卓也",
             "post": "国土交通事務次官",
-            "age": "59",
             "destinations": [
               {
                 "name": "三井住友信託銀行株式会社",
@@ -3029,7 +2910,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "芳鐘　功",
             "post": "国土交通省海事局付",
-            "age": "60",
             "destinations": [
               {
                 "name": "三井Ｅ＆Ｓ造船株式会社",
@@ -3053,7 +2933,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "近藤　智洋",
             "post": "環境省地球環境審議官",
-            "age": "56",
             "destinations": [
               {
                 "name": "株式会社第一生命経済研究所",
@@ -3082,7 +2961,6 @@ var REEMPLOYMENT_DATA = {
           {
             "name": "松浦　茂樹",
             "post": "神戸運輸監理部総務企画部長",
-            "age": "60",
             "destinations": [
               {
                 "name": "一般財団法人尼崎港湾福利厚生協会",

@@ -1844,7 +1844,7 @@ function closeWelcomeCard(){
       var destHtml = p.destinations.map(function(d){
         return '<div style="display:flex;gap:10px;padding:10px 0;border-top:1px dashed #30363d;font-size:13px;line-height:1.5"><span style="color:#6e7681;flex-shrink:0">→</span><div style="flex:1"><div style="color:#c9d1d9">'+esc(d.name)+'<span style="color:#8b949e"> / '+esc(d.title)+'</span></div><div style="color:#6e7681;font-size:11px;margin-top:2px">'+esc(d.business)+'</div></div></div>';
       }).join("");
-      return '<div class="reemp-card" style="border-left:3px solid '+alertColor+'"><div class="reemp-header"><div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px"><span class="reemp-arrow">▶</span><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600;color:#f0f6fc">'+esc(p.name)+'<span style="font-size:12px;color:#8b949e;margin-left:8px;font-weight:400">'+esc(p.age)+'歳</span></div><div style="font-size:12px;color:#8b949e;margin-top:3px">元 '+esc(p.post)+'</div></div></div><div style="background:'+alertColor+';color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0">再就職 '+destCount+'社</div></div><div class="reemp-body"><div class="reemp-body-inner">'+destHtml+'</div></div></div>';
+      return '<div class="reemp-card" style="border-left:3px solid '+alertColor+'"><div class="reemp-header"><div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px"><span class="reemp-arrow">▶</span><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600;color:#f0f6fc">'+esc(p.name)+'</div><div style="font-size:12px;color:#8b949e;margin-top:3px">元 '+esc(p.post)+'</div></div></div><div style="background:'+alertColor+';color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0">再就職 '+destCount+'社</div></div><div class="reemp-body"><div class="reemp-body-inner">'+destHtml+'</div></div></div>';
     }).join("");
 
     Array.prototype.forEach.call(c.querySelectorAll(".reemp-header"), function(h){
@@ -1877,7 +1877,7 @@ function closeWelcomeCard(){
     </div>
     <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px">
       <div style="display:grid;grid-template-columns:140px 1fr;gap:6px 14px;font-size:12px;color:#ddd;line-height:1.6">
-        <div style="color:#8fa3bf">氏名</div><div style="color:#fff;font-weight:700">落合 健 <span style="color:#8fa3bf;font-weight:400">（離職時 57歳）</span></div>
+        <div style="color:#8fa3bf">氏名</div><div style="color:#fff;font-weight:700">落合 健 </div>
         <div style="color:#8fa3bf">離職時の官職</div><div style="color:#fff;font-weight:700">海上自衛隊幹部候補生学校 副校長</div>
         <div style="color:#8fa3bf">求職開始日</div><div>R4.2.17</div>
         <div style="color:#8fa3bf">再就職約束日</div><div>R5.1.11</div>
@@ -1920,7 +1920,7 @@ function closeWelcomeCard(){
     </div>
     <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px">
       <div style="display:grid;grid-template-columns:140px 1fr;gap:6px 14px;font-size:12px;color:#ddd;line-height:1.6">
-        <div style="color:#8fa3bf">氏名</div><div style="color:#fff;font-weight:700">石倉 三良 <span style="color:#8fa3bf;font-weight:400">（離職時 59歳）</span></div>
+        <div style="color:#8fa3bf">氏名</div><div style="color:#fff;font-weight:700">石倉 三良 </div>
         <div style="color:#8fa3bf">離職時の官職</div><div style="color:#fff;font-weight:700">北海道防衛局長</div>
         <div style="color:#8fa3bf">離職日</div><div>R5.7.14</div>
         <div style="color:#8fa3bf">再就職日</div><div style="color:#4fb3d9;font-weight:700">R5.11.1</div>
@@ -1971,7 +1971,7 @@ function closeWelcomeCard(){
     </div>
     <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px">
       <div style="display:grid;grid-template-columns:140px 1fr;gap:6px 14px;font-size:12px;color:#ddd;line-height:1.6">
-        <div style="color:#8fbf9f">氏名</div><div style="color:#fff;font-weight:700">坪倉 幹男 <span style="color:#8fbf9f;font-weight:400">（離職時 60歳）</span></div>
+        <div style="color:#8fbf9f">氏名</div><div style="color:#fff;font-weight:700">坪倉 幹男 </div>
         <div style="color:#8fbf9f">離職時の官職</div><div style="color:#fff;font-weight:700">北関東防衛局企画部長</div>
         <div style="color:#8fbf9f">再就職日</div><div style="color:#4fc3a8;font-weight:700">R5.6.1</div>
         <div style="color:#8fbf9f">再就職先</div><div style="color:#4fc3a8;font-weight:800;font-size:14px">株式会社オオバ</div>
@@ -2046,7 +2046,7 @@ function closeWelcomeCard(){
 
     <div style="background:rgba(50,30,20,.4);border-left:3px solid #e89244;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
       <div style="color:#e89244;font-weight:700;margin-bottom:4px">② 北海道防衛局：局長OBの再就職先</div>
-      <div><strong style="color:#fff">石倉 三良氏（59歳、北海道防衛局長）</strong>がR5.11.1に東洋建設株式会社 <strong style="color:#fff">常務理事</strong>に就任（内閣官房R5年度公表資料 別紙2 第90番）。</div>
+      <div><strong style="color:#fff">石倉 三良氏（北海道防衛局長）</strong>がR5.11.1に東洋建設株式会社 <strong style="color:#fff">常務理事</strong>に就任（内閣官房R5年度公表資料 別紙2 第90番）。</div>
       <div style="margin-top:4px;color:#aaa">※詳細は本サイト 北海道注目案件カード参照</div>
     </div>
 
@@ -2812,7 +2812,7 @@ var MINISTRIES_2023 = [
       {text:'🏛 <strong>【構造的問題】令和5年度もコンサルティング天国 ¥150億規模</strong>：ボストン・コンサ¥57.7億(29件)・アクセンチュア¥39.2億(8件)・野村総合研究所¥28.6億(20件)・三菱総合研究所¥24.0億(16件)等。経産省は主要コンサル各社に毎年継続発注している。', src:'meti_consul'},
       {text:'📄 <strong>令和5年度のレジ・POS・キャッシュレス関連 5件</strong>：ジーエフケーマーケティングサービスジャパ(¥2.3千万)・一般社団法人キャッシュレス推進協議会(¥1.6千万)・沖電気工業(¥2.2千万)・デロイトトーマツコンサルティング合同会社(¥7,975,000)・(¥3.4千万)。<strong>レジメーカー大手（東芝テック・カシオ・シャープ・OKI・NEC・富士通フロンテック）への直接調達は0件</strong>。「レジ改修1年」を主張する大手の名前は経産省本省の調達に現れない。', src:'meti_register'},
       {text:'📋 <strong>経産省OB再就職クロス（内閣人事局R5公表）</strong>：経産審議官×2→NEC・日立、経産事務次官→デロイト、エネ庁次長→IHI、官房付→川崎重工、中企業庁→日立建機。令和5年度本省契約での該当企業受注実績は次フェーズで詳細クロス予定。', src:'meti_ob'},
-      {text:'📋 <strong>中小企業庁OB再就職クロス（内閣人事局R5公表・R5/4/1〜R6/3/31）</strong>：①角野然生（中小企業庁長官・58歳）→ 伊藤忠商事株式会社 顧問（2023/11/1）、②浜辺哲也（中小企業政策統括調整官・57歳）→ 日立建機株式会社 執行役経営戦略本部長（2023/3/31）、③菅家勝（中小企業政策統括調整官・60歳）→ 一般社団法人日本玩具協会 専務理事（2023/7/1）、④西野友浩（経営支援部創業・新事業促進課海外展開支援室長・57歳）→ 合同会社西野中小企業診断士事務所 代表社員（2023/11/7）。<strong>経産省外局として中小企業庁OBの再就職先は重機メーカー・総合商社・業界団体・独立に分散</strong>（デジタル庁関連IT系企業への直接再就職は0件）。令和5年度経産省本省契約での該当企業受注実績は横断検索ボットで個別検証可能。出典：内閣人事局 国家公務員法第106条の25第2項等の規定に基づく公表（siryou3-1.xlsx 行977/978/1018/1067）。', src:'meti_ob'},
+      {text:'📋 <strong>中小企業庁OB再就職クロス（内閣人事局R5公表・R5/4/1〜R6/3/31）</strong>：①角野然生（中小企業庁長官）→ 伊藤忠商事株式会社 顧問（2023/11/1）、②浜辺哲也（中小企業政策統括調整官）→ 日立建機株式会社 執行役経営戦略本部長（2023/3/31）、③菅家勝（中小企業政策統括調整官）→ 一般社団法人日本玩具協会 専務理事（2023/7/1）、④西野友浩（経営支援部創業・新事業促進課海外展開支援室長）→ 合同会社西野中小企業診断士事務所 代表社員（2023/11/7）。<strong>経産省外局として中小企業庁OBの再就職先は重機メーカー・総合商社・業界団体・独立に分散</strong>（デジタル庁関連IT系企業への直接再就職は0件）。令和5年度経産省本省契約での該当企業受注実績は横断検索ボットで個別検証可能。出典：内閣人事局 国家公務員法第106条の25第2項等の規定に基づく公表（siryou3-1.xlsx 行977/978/1018/1067）。', src:'meti_ob'},
       {text:'🚩 <strong>次フェーズの優先課題</strong>：①中小企業庁の調達データ取得（レジ補助金・IT導入補助金の交付先構造）。②地方経産局8局の調達データ。③特許庁・資源エネルギー庁のデータ。④経産省OB→受注先企業の直接クロス分析。⑤同一テーマの並行委託パターン分析（野村総研/BCG/三菱総研の重複案件検証）。', src:'meti_next'},
     ],
     houjin:[
@@ -3162,7 +3162,7 @@ var MINISTRIES_2024 = [
       {text:'🏛 <strong>【構造的問題】令和6年度もコンサルティング天国 ¥85億規模</strong>：野村総合研究所¥28.1億(17件)・三菱総合研究所¥23.1億(19件)・ボストン・コンサ¥22.5億(18件)・ＰｗＣコンサルテ¥11.3億(24件)等。経産省は主要コンサル各社に毎年継続発注している。', src:'meti_consul'},
       {text:'📄 <strong>令和6年度のレジ・POS・キャッシュレス関連 3件</strong>：ジーエフケーマーケティングサービスジャパ(¥2.3千万)・沖電気工業（株）(¥2.6千万)・(¥2.0千万)。<strong>レジメーカー大手（東芝テック・カシオ・シャープ・OKI・NEC・富士通フロンテック）への直接調達は0件</strong>。「レジ改修1年」を主張する大手の名前は経産省本省の調達に現れない。', src:'meti_register'},
       {text:'📋 <strong>経産省OB再就職クロス（内閣人事局R5公表）</strong>：経産審議官×2→NEC・日立、経産事務次官→デロイト、エネ庁次長→IHI、官房付→川崎重工、中企業庁→日立建機。令和6年度本省契約での該当企業受注実績は次フェーズで詳細クロス予定。', src:'meti_ob'},
-      {text:'📋 <strong>中小企業庁OB再就職クロス（内閣人事局R5公表・R5/4/1〜R6/3/31）</strong>：①角野然生（中小企業庁長官・58歳）→ 伊藤忠商事株式会社 顧問（2023/11/1）、②浜辺哲也（中小企業政策統括調整官・57歳）→ 日立建機株式会社 執行役経営戦略本部長（2023/3/31）、③菅家勝（中小企業政策統括調整官・60歳）→ 一般社団法人日本玩具協会 専務理事（2023/7/1）、④西野友浩（経営支援部創業・新事業促進課海外展開支援室長・57歳）→ 合同会社西野中小企業診断士事務所 代表社員（2023/11/7）。<strong>経産省外局として中小企業庁OBの再就職先は重機メーカー・総合商社・業界団体・独立に分散</strong>（デジタル庁関連IT系企業への直接再就職は0件）。令和6年度経産省本省契約での該当企業受注実績は横断検索ボットで個別検証可能。出典：内閣人事局 国家公務員法第106条の25第2項等の規定に基づく公表（siryou3-1.xlsx 行977/978/1018/1067）。', src:'meti_ob'},
+      {text:'📋 <strong>中小企業庁OB再就職クロス（内閣人事局R5公表・R5/4/1〜R6/3/31）</strong>：①角野然生（中小企業庁長官）→ 伊藤忠商事株式会社 顧問（2023/11/1）、②浜辺哲也（中小企業政策統括調整官）→ 日立建機株式会社 執行役経営戦略本部長（2023/3/31）、③菅家勝（中小企業政策統括調整官）→ 一般社団法人日本玩具協会 専務理事（2023/7/1）、④西野友浩（経営支援部創業・新事業促進課海外展開支援室長）→ 合同会社西野中小企業診断士事務所 代表社員（2023/11/7）。<strong>経産省外局として中小企業庁OBの再就職先は重機メーカー・総合商社・業界団体・独立に分散</strong>（デジタル庁関連IT系企業への直接再就職は0件）。令和6年度経産省本省契約での該当企業受注実績は横断検索ボットで個別検証可能。出典：内閣人事局 国家公務員法第106条の25第2項等の規定に基づく公表（siryou3-1.xlsx 行977/978/1018/1067）。', src:'meti_ob'},
       {text:'🚩 <strong>次フェーズの優先課題</strong>：①中小企業庁の調達データ取得（レジ補助金・IT導入補助金の交付先構造）。②地方経産局8局の調達データ。③特許庁・資源エネルギー庁のデータ。④経産省OB→受注先企業の直接クロス分析。⑤同一テーマの並行委託パターン分析（野村総研/BCG/三菱総研の重複案件検証）。', src:'meti_next'},
     ],
     houjin:[
@@ -4297,7 +4297,7 @@ var MINISTRIES_2025 = [
       {text:'🏛 <strong>【構造的問題】令和7年度もコンサルティング天国 ¥92億規模</strong>：野村総合研究所¥41.2億(31件)・三菱総合研究所¥24.2億(16件)・ボストン・コンサ¥16.4億(15件)・みずほリサーチ＆¥9.9億(24件)等。経産省は主要コンサル各社に毎年継続発注している。', src:'meti_consul'},
       {text:'📄 <strong>令和7年度のレジ・POS・キャッシュレス関連 3件</strong>：ジーエフケーマーケティングサービスジャパ(¥2.3千万)・沖電気工業(¥3.3千万)・(¥1.1千万)。<strong>レジメーカー大手（東芝テック・カシオ・シャープ・OKI・NEC・富士通フロンテック）への直接調達は0件</strong>。「レジ改修1年」を主張する大手の名前は経産省本省の調達に現れない。', src:'meti_register'},
       {text:'📋 <strong>経産省OB再就職クロス（内閣人事局R5公表）</strong>：経産審議官×2→NEC・日立、経産事務次官→デロイト、エネ庁次長→IHI、官房付→川崎重工、中企業庁→日立建機。令和7年度本省契約での該当企業受注実績は次フェーズで詳細クロス予定。', src:'meti_ob'},
-      {text:'📋 <strong>中小企業庁OB再就職クロス（内閣人事局R5公表・R5/4/1〜R6/3/31）</strong>：①角野然生（中小企業庁長官・58歳）→ 伊藤忠商事株式会社 顧問（2023/11/1）、②浜辺哲也（中小企業政策統括調整官・57歳）→ 日立建機株式会社 執行役経営戦略本部長（2023/3/31）、③菅家勝（中小企業政策統括調整官・60歳）→ 一般社団法人日本玩具協会 専務理事（2023/7/1）、④西野友浩（経営支援部創業・新事業促進課海外展開支援室長・57歳）→ 合同会社西野中小企業診断士事務所 代表社員（2023/11/7）。<strong>経産省外局として中小企業庁OBの再就職先は重機メーカー・総合商社・業界団体・独立に分散</strong>（デジタル庁関連IT系企業への直接再就職は0件）。令和7年度経産省本省契約での該当企業受注実績は横断検索ボットで個別検証可能。出典：内閣人事局 国家公務員法第106条の25第2項等の規定に基づく公表（siryou3-1.xlsx 行977/978/1018/1067）。', src:'meti_ob'},
+      {text:'📋 <strong>中小企業庁OB再就職クロス（内閣人事局R5公表・R5/4/1〜R6/3/31）</strong>：①角野然生（中小企業庁長官）→ 伊藤忠商事株式会社 顧問（2023/11/1）、②浜辺哲也（中小企業政策統括調整官）→ 日立建機株式会社 執行役経営戦略本部長（2023/3/31）、③菅家勝（中小企業政策統括調整官）→ 一般社団法人日本玩具協会 専務理事（2023/7/1）、④西野友浩（経営支援部創業・新事業促進課海外展開支援室長）→ 合同会社西野中小企業診断士事務所 代表社員（2023/11/7）。<strong>経産省外局として中小企業庁OBの再就職先は重機メーカー・総合商社・業界団体・独立に分散</strong>（デジタル庁関連IT系企業への直接再就職は0件）。令和7年度経産省本省契約での該当企業受注実績は横断検索ボットで個別検証可能。出典：内閣人事局 国家公務員法第106条の25第2項等の規定に基づく公表（siryou3-1.xlsx 行977/978/1018/1067）。', src:'meti_ob'},
       {text:'🚩 <strong>次フェーズの優先課題</strong>：①中小企業庁の調達データ取得（レジ補助金・IT導入補助金の交付先構造）。②地方経産局8局の調達データ。③特許庁・資源エネルギー庁のデータ。④経産省OB→受注先企業の直接クロス分析。⑤同一テーマの並行委託パターン分析（野村総研/BCG/三菱総研の重複案件検証）。', src:'meti_next'},
     ],
     houjin:[
@@ -6316,7 +6316,7 @@ function renderOkinawaR7DeepPanel(){
   // 再就職セクションへのリンクボタン
   html += '<div style="margin-top:14px;padding:14px;background:linear-gradient(135deg,rgba(80,30,30,.5),rgba(40,20,30,.6));border:2px solid #ff6b6b;border-radius:8px">';
   html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:20px">🎯</span><span style="color:#fff;font-weight:800;font-size:13px">OB再就職クロス確認 — 公的記録から1件ヒット</span></div>';
-  html += '<div style="font-size:11px;color:#ccc;line-height:1.6;margin-bottom:10px">内閣官房/防衛省 R4年度公表資料（自衛隊法65条の11第6項届出）の全218件を確認した結果、<strong style="color:#ffd166">海上自衛隊幹部候補生学校副校長 落合 健 氏（57歳）が R5.2.21 にいであ株式会社へ再就職（主任研究員・防衛大臣援助あり）</strong>の届出を確認。</div>';
+  html += '<div style="font-size:11px;color:#ccc;line-height:1.6;margin-bottom:10px">内閣官房/防衛省 R4年度公表資料（自衛隊法65条の11第6項届出）の全218件を確認した結果、<strong style="color:#ffd166">海上自衛隊幹部候補生学校副校長 落合 健 氏が R5.2.21 にいであ株式会社へ再就職（主任研究員・防衛大臣援助あり）</strong>の届出を確認。</div>';
   html += '<a href="#reemp-ochiai-ide" onclick="return jumpToReempCard(event)" style="display:inline-block;padding:10px 18px;background:#ff6b6b;color:#fff;text-decoration:none;border-radius:6px;font-size:12px;font-weight:700;transition:all .2s">→ 該当の再就職届出カードを見る</a>';
   html += '</div>';
   

@@ -20,7 +20,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "松尾　恵美子",
         "post": "人事院事務総長",
-        "age": "62",
         "destinations": [
           {"name": "公益財団法人日本人事試験研究センター", "title": "事務局特別参与", "business": "人事試験に関する調査研究、成果の普及等"},
           {"name": "公益財団法人日本人事試験研究センター", "title": "代表理事", "business": "人事試験に関する調査研究、成果の普及等"},
@@ -30,7 +29,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "赤石　浩一",
         "post": "デジタル庁デジタル審議官",
-        "age": "60",
         "destinations": [
           {"name": "有限会社エクセルシヤエイジェンシイ", "title": "取締役", "business": "不動産業"},
           {"name": "東京海上日動火災保険株式会社", "title": "顧問", "business": "保険業"},
@@ -42,7 +40,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "森田　宗男",
         "post": "金融庁金融国際審議官",
-        "age": "59",
         "destinations": [
           {"name": "HMIホテルリートマネジメント株式会社", "title": "社外取締役", "business": "資産運用業"},
           {"name": "Muzinich＆Co Limited", "title": "シニア・アドバイザー（非常勤）", "business": "資産運用業"},
@@ -53,7 +50,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "中島　淳一",
         "post": "金融庁長官",
-        "age": "60",
         "destinations": [
           {"name": "岩田合同法律事務所", "title": "特別顧問", "business": "法律業務"},
           {"name": "一般社団法人金融データ活用推進協会", "title": "顧問", "business": "金融業界横断的なネットワークの構築、人材育成等"},
@@ -65,7 +61,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "池田　克史",
         "post": "警視庁副総監",
-        "age": "57",
         "destinations": [
           {"name": "東日本電信電話株式会社", "title": "特別参与", "business": "電信電話事業"},
           {"name": "株式会社NTTデータグループ", "title": "顧問", "business": "ITサービス業"},
@@ -77,7 +72,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "鬼塚　友章",
         "post": "警察庁長官官房付",
-        "age": "50",
         "destinations": [
           {"name": "いであ株式会社", "title": "アドバイザー", "business": "コンサルタント"},
           {"name": "成協信用組合", "title": "顧問", "business": "金融業"},
@@ -88,7 +82,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "中村　格",
         "post": "警察庁長官",
-        "age": "59",
         "destinations": [
           {"name": "株式会社環境開発", "title": "顧問", "business": "都市施設保全管理業"},
           {"name": "成協信用組合", "title": "顧問", "business": "金融業"},
@@ -98,7 +91,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "今林　寛幸",
         "post": "中部管区警察局長",
-        "age": "58",
         "destinations": [
           {"name": "株式会社たいよう共済", "title": "参与", "business": "制度保険及び各種損害保険の代理店業務"},
           {"name": "公益財団法人競馬保安協会", "title": "関西本部長", "business": "競馬の公正確保のために必要な調査等"},
@@ -108,7 +100,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "徳永　崇",
         "post": "警察庁長官官房付",
-        "age": "57",
         "destinations": [
           {"name": "日信岡部二光株式会社", "title": "監査役", "business": "部品製作加工業"},
           {"name": "日信ヒューテック株式会社", "title": "監査役", "business": "一般労働者派遣業"},
@@ -118,7 +109,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "田中　信幸",
         "post": "皇宮警察本部警務課付",
-        "age": "60",
         "destinations": [
           {"name": "株式会社たいよう共済", "title": "直轄営業部付参与（非常勤）", "business": "制度保険及び各種損害保険の代理店業務"},
           {"name": "株式会社紀尾井共済", "title": "取締役総務部長", "business": "警察職員等に対する厚生業務等"},
@@ -128,7 +118,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "藤本　隆史",
         "post": "警察庁刑事局長",
-        "age": "56",
         "destinations": [
           {"name": "イオンリテール株式会社", "title": "監査役", "business": "総合小売業"},
           {"name": "イオンディライト株式会社", "title": "監査役", "business": "ファシリティマネジメント事業"},
@@ -140,7 +129,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "中川　清明",
         "post": "名古屋高等検察庁検事長",
-        "age": "62",
         "destinations": [
           {"name": "株式会社薬事法ドットコム", "title": "顧問", "business": "健康医療ビジネスに関するコンサルティング業務"},
           {"name": "公益財団法人犯罪被害救援基金", "title": "監事（非常勤）", "business": "犯罪被害者の遺児等に対する奨学金等給与事業"},
@@ -150,7 +138,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "林　眞琴",
         "post": "検事総長",
-        "age": "64",
         "destinations": [
           {"name": "イオン株式会社", "title": "社外取締役", "business": "小売、ディベロッパー等の事業を営むイオングループ全体の持株会社"},
           {"name": "三井物産株式会社", "title": "社外監査役", "business": "総合商社"},
@@ -160,7 +147,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "田辺　泰弘",
         "post": "福岡高等検察庁検事長",
-        "age": "63",
         "destinations": [
           {"name": "国立研究開発法人産業技術総合研究所", "title": "参与", "business": "産業の科学技術に関する研究開発等"},
           {"name": "東京富士法律事務所", "title": "客員弁護士", "business": "弁護士業"},
@@ -172,7 +158,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "森　健良",
         "post": "外務事務次官",
-        "age": "63",
         "destinations": [
           {"name": "三菱商事株式会社", "title": "顧問", "business": "総合商社"},
           {"name": "東日本旅客鉄道株式会社", "title": "顧問", "business": "旅客鉄道事業"},
@@ -184,7 +169,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "青木　和徳",
         "post": "国税庁東京国税局千葉南税務署長",
-        "age": "60",
         "destinations": [
           {"name": "青木和徳税理士事務所", "title": "開業税理士", "business": "税理士業"},
           {"name": "医療法人鳳生会", "title": "成田病院経理部長", "business": "医療業"},
@@ -195,7 +179,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "飛永　光信",
         "post": "国税庁福岡国税局筑紫税務署長",
-        "age": "60",
         "destinations": [
           {"name": "株式会社ヴァーナル", "title": "経理部長", "business": "洗顔料などの卸売、小売通信販売"},
           {"name": "株式会社都市リサーチ", "title": "所属不動産鑑定士（非常勤）", "business": "不動産鑑定評価"},
@@ -206,7 +189,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "久世　貴子",
         "post": "国税庁東京国税局江戸川南税務署長",
-        "age": "60",
         "destinations": [
           {"name": "税理士久世貴子事務所", "title": "開業税理士", "business": "税理士業"},
           {"name": "株式会社三幸", "title": "顧問", "business": "カレンダーの企画出版、製造、販売、印刷"},
@@ -216,7 +198,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "中村　幸彦",
         "post": "国税庁福岡国税局課税第二部長",
-        "age": "60",
         "destinations": [
           {"name": "島田泰教税理士事務所", "title": "所属税理士", "business": "税理士業"},
           {"name": "自営", "title": "-", "business": "絵制作、販売業"},
@@ -226,7 +207,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "山添　勇治",
         "post": "国税庁東京国税局調査第四部長",
-        "age": "58",
         "destinations": [
           {"name": "首都高トールサービス西東京株式会社", "title": "非常勤監査役", "business": "首都高速道路通行料金収受業務"},
           {"name": "首都高カー・サポート株式会社", "title": "非常勤監査役", "business": "高速道路事業（車両運行管理業務）"},
@@ -236,7 +216,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "田中　琢二",
         "post": "財務省大臣官房付",
-        "age": "60",
         "destinations": [
           {"name": "楽天証券ホールディングス株式会社", "title": "社外取締役", "business": "子会社の経営管理及び付帯事業"},
           {"name": "学校法人同志社", "title": "同志社大学経済学部客員教授", "business": "教育・研究"},
@@ -246,7 +225,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "秋山　智",
         "post": "四国財務局理財部次長",
-        "age": "60",
         "destinations": [
           {"name": "株式会社徳銀ビジネスサービス", "title": "監査役", "business": "金融関連業"},
           {"name": "株式会社徳銀キャピタル", "title": "監査役", "business": "金融関連業"},
@@ -256,7 +234,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "白川　俊介",
         "post": "財務省大臣官房付",
-        "age": "60",
         "destinations": [
           {"name": "イオンフィナンシャルサービス株式会社", "title": "取締役会長", "business": "金融業"},
           {"name": "AFSコーポレーション株式会社", "title": "取締役", "business": "金融業"},
@@ -266,7 +243,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "金澤　節男",
         "post": "国税庁東京国税局船橋税務署長",
-        "age": "60",
         "destinations": [
           {"name": "学校法人東京女子医科大学", "title": "経理課長", "business": "教育・研究"},
           {"name": "金澤節男税理士事務所", "title": "開業税理士", "business": "税理士業"},
@@ -276,7 +252,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "門﨑　健一",
         "post": "国税庁大阪国税局総務部税務相談室主任税務相談官",
-        "age": "60",
         "destinations": [
           {"name": "樋口正則税理士事務所", "title": "事務員", "business": "税理士業"},
           {"name": "樋口正則税理士事務所", "title": "所属税理士", "business": "税理士業"},
@@ -288,7 +263,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "伯井　美徳",
         "post": "文部科学審議官",
-        "age": "63",
         "destinations": [
           {"name": "M&Company株式会社", "title": "顧問", "business": "地域産業の創出、大学研究の事業化等"},
           {"name": "教育出版株式会社", "title": "教育研究所研究員", "business": "教科書及びデジタル教科書の出版・販売等"},
@@ -300,7 +274,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "佐々木　健",
         "post": "厚生労働省大臣官房付",
-        "age": "60",
         "destinations": [
           {"name": "医療法人博仁会", "title": "医師", "business": "医療事業"},
           {"name": "Kコンサルティング合同会社", "title": "代表社員", "business": "コンサルタント業"},
@@ -311,7 +284,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "大西　証史",
         "post": "厚生労働省老健局長",
-        "age": "60",
         "destinations": [
           {"name": "医療法人社団健育会", "title": "顧問", "business": "医療介護事業"},
           {"name": "医療法人喬成会", "title": "顧問", "business": "医療介護事業"},
@@ -322,7 +294,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "成田　裕紀",
         "post": "厚生労働省大臣官房付",
-        "age": "61",
         "destinations": [
           {"name": "自営", "title": "-", "business": "不動産賃貸"},
           {"name": "株式会社セブン-イレブン・ジャパン", "title": "アルバイト", "business": "コンビニエンスストア"},
@@ -334,7 +305,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "谷口　正成",
         "post": "農林水産省農産局農産政策部企画課食糧調査官",
-        "age": "60",
         "destinations": [
           {"name": "亀田製菓株式会社", "title": "アドバイザー", "business": "菓子の製造販売業"},
           {"name": "株式会社神明", "title": "執行役員成長戦略本部副本部長", "business": "米穀及び食品の仕入・販売、それに附帯する業務"},
@@ -346,7 +316,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "多田　明弘",
         "post": "経済産業事務次官",
-        "age": "60",
         "destinations": [
           {"name": "公益財団法人日本バスケットボール協会", "title": "理事（非常勤）", "business": "日本国内におけるバスケットボール競技の活動の振興"},
           {"name": "日本生命保険相互会社", "title": "特別顧問（常勤）", "business": "生命保険業（保険引受、資産運用）、その他附随業務"},
@@ -357,7 +326,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "岸本　吉生",
         "post": "経済産業省大臣官房付",
-        "age": "60",
         "destinations": [
           {"name": "株式会社金融ファクシミリ新聞社", "title": "顧問", "business": "新聞業、Web配信事業"},
           {"name": "泉吉株式会社", "title": "取締役", "business": "不動産業"},
@@ -367,7 +335,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "木原　栄治",
         "post": "経済産業省大臣官房付",
-        "age": "49",
         "destinations": [
           {"name": "株式会社KURIN", "title": "代表取締役", "business": "不動産業"},
           {"name": "株式会社大東運輸", "title": "顧問", "business": "貨物自動車運送事業、棄物収集運搬業、警備業"},
@@ -377,7 +344,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "松岡　建志",
         "post": "経済産業省大臣官房付",
-        "age": "55",
         "destinations": [
           {"name": "株式会社ポピンズエデュケア", "title": "取締役副社長", "business": "子育て支援サービス（保育施設の運用）"},
           {"name": "株式会社ポピンズエデュケア", "title": "副社長執行役員", "business": "子育て支援サービス（保育施設の運用）"},
@@ -387,7 +353,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "渡邉　政嘉",
         "post": "経済産業省大臣官房付",
-        "age": "59",
         "destinations": [
           {"name": "国立大学法人山形大学", "title": "山形大学特任教授（研究・産学連携推進本部）", "business": "教育・研究"},
           {"name": "株式会社須田製作所", "title": "顧問", "business": "電気通信・電力施設用機器材、工具類、無線システム装置類、産業用自動化機器などの製造業"},
@@ -399,7 +364,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "久保田　雅晴",
         "post": "国土交通省航空局長",
-        "age": "58",
         "destinations": [
           {"name": "株式会社シーラテクノロジーズ", "title": "顧問", "business": "金融、不動産、不動産クラウドファンディング事業"},
           {"name": "株式会社野口工務店", "title": "顧問", "business": "建設業"},
@@ -411,7 +375,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "三輪　賢志",
         "post": "国土交通省大臣官房付",
-        "age": "55",
         "destinations": [
           {"name": "アップ・ビルド", "title": "代表", "business": "経営コンサルタント"},
           {"name": "アップ･ビルド行政書士事務所", "title": "開業行政書士", "business": "行政書士業"},
@@ -421,7 +384,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "和田　浩一",
         "post": "観光庁長官",
-        "age": "59",
         "destinations": [
           {"name": "株式会社トイファクトリー", "title": "顧問", "business": "キャンピングカーの製造、販売等"},
           {"name": "東京海上日動火災保険株式会社", "title": "顧問", "business": "損害保険事業等"},
@@ -431,7 +393,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "横田　正文",
         "post": "国土交通省大臣官房海外プロジェクト審議官",
-        "age": "57",
         "destinations": [
           {"name": "東日本建設業保証株式会社", "title": "取締役", "business": "公共工事の前払金保証、契約保証、契約保証予約、中間前払金保証等"},
           {"name": "株式会社イー・エス・マネジメント", "title": "取締役", "business": "浜離宮建設プラザの総合管理運営"},
@@ -441,7 +402,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "橋本　実千寿",
         "post": "中国運輸局鳥取運輸支局長",
-        "age": "60",
         "destinations": [
           {"name": "一般社団法人日本自動車販売協会連合会島根県支部", "title": "支部参与", "business": "自動車販売事業の経営改善、自動車の登録等に係わる代行事業等"},
           {"name": "一般社団法人日本自動車販売協会連合会島根県支部", "title": "専務理事", "business": "自動車販売事業の経営改善、自動車の登録等に係わる代行事業等"},
@@ -451,7 +411,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "池田　尊彦",
         "post": "国土交通省港湾局付",
-        "age": "58",
         "destinations": [
           {"name": "一般財団法人みなと総合研究財団", "title": "嘱託（客員研究員）", "business": "港湾・空港に係る調査研究、多様な活動主体支援、広報普及など"},
           {"name": "ARIオフィス", "title": "-", "business": "港湾・空港等に関する調査研究及び執筆業務等"},
@@ -463,7 +422,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "中井　徳太郎",
         "post": "環境事務次官",
-        "age": "60",
         "destinations": [
           {"name": "三菱商事株式会社", "title": "サステナビリティアドバイザリーコミッティーメンバー", "business": "総合商社"},
           {"name": "株式会社ジャニーズ事務所", "title": "社外取締役", "business": "アイドル・俳優・マルチタレントの育成、マネジメント、プロモーション"},
@@ -475,7 +433,6 @@ var REEMPLOYMENT_R5 = {
       {
         "name": "平木　省",
         "post": "総務省自治財政局財務調査課長",
-        "age": "48",
         "destinations": [
           {"name": "青山社中株式会社", "title": "取締役COO", "business": "政策シンクタンク"},
           {"name": "株式会社アイネクション", "title": "社外取締役", "business": "経営に対する助言等"},
