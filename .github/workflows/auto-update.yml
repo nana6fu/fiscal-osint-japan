@@ -4,7 +4,7 @@ on:
     - cron: "17 0 * * 1"   # 毎週月曜 9:17（日本時間）
   push:
     branches: [main]
-    paths: ["auto/update.py", "auto/seibi.py", "auto/bouei.py", "auto/honsho.py", ".github/workflows/auto-update.yml"]
+    paths: ["auto/update.py", "auto/seibi.py", "auto/bouei.py", "auto/honsho.py", "auto/kakusho.py", ".github/workflows/auto-update.yml"]
   workflow_dispatch:
 permissions:
   contents: write

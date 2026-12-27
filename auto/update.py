@@ -219,7 +219,7 @@ def load(files):
             if a and p and t and abs(a / p - t) > 0.005: r["rate"] = None; r["note"] = (r["note"] + f" 公表資料の落札率{t*100:.1f}%は、金額と予定価格の割合に合わない").strip()
             if len(r["hojin"]) % 13: r["hojin"] = ""
             if not re.fullmatch(r"\d{4}-\d\d-\d\d", r["date"]): r["date"] = "日付は不明"
-    return honsho.dedupe(R) if R and R[0]["src"] == "mhlw" else R
+    return honsho.dedupe(R) if R and R[0]["src"] == "mhlw" else kakusho.dedupe(R) if R and R[0]["src"] == "mext" else R
 
 def verify(R, files, old, only):
     today = datetime.datetime.now(JST).date()
@@ -243,9 +243,9 @@ def verify(R, files, old, only):
         w = f"{SRC[r['src']]['name']} {r['y']}年{r['m']}月分 {r['row']}行目「{r['name'][:25]}」"
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", r["date"]) or not (f"{fy(r['y'], r['m'])-1}-04-01" <= r["date"] <= str(today)): stop(f"{w}: 契約日がおかしい（{r['date']}）")
         if r["amount"] is not None:
-            if r["amount"] < 0 or r["amount"] > (2e11 if SRC[only].get("bouei") or SRC[only].get("honsho") or SRC[only].get("kakusho") else 5e10): stop(f"{w}: 契約金額が大きすぎるか、マイナス（{r['amount']:,.0f}円）")
+            if r["amount"] < 0 or r["amount"] > (5e11 if only == "atla" else 2e11 if SRC[only].get("bouei") or SRC[only].get("honsho") or SRC[only].get("kakusho") else 5e10): stop(f"{w}: 契約金額が大きすぎるか、マイナス（{r['amount']:,.0f}円）")
             if r["plan"] and r["amount"] > r["plan"] * 1.001 and "公表資料のとおり" not in r["note"]: stop(f"{w}: 契約金額が予定価格より大きい")
-            if r["plan"] and r["rate"] and abs(r["amount"] / r["plan"] - r["rate"]) > 0.005 and not SRC[only].get("seibi") and "分担" not in r["note"]: stop(f"{w}: 落札率と金額が合わない")
+            if r["plan"] and r["rate"] and abs(r["amount"] / r["plan"] - r["rate"]) > 0.005 and not SRC[only].get("seibi") and not SRC[only].get("kakusho") and "分担" not in r["note"]: stop(f"{w}: 落札率と金額が合わない")
         elif not r["raw"]: stop(f"{w}: 契約金額が空欄")
     # 前回より減っていないか（公表後の訂正はあり得るので、小さな変化は通して記録する）
     log = []

@@ -24,7 +24,7 @@ WHAT = "公表している契約の一覧（公共工事と、物品・役務）
 def conf(k, late=""):
     n, p = SRC[k][:2]
     return dict(name="防衛省 " + n, page=B + p, src=f"防衛省 {n} 契約に係る情報の公表", top=15, bouei=True, extra="", what=WHAT, nonum="契約名か備考に「単価契約」などとあり、書かれている金額が総額とは限らない",
-        scope="戦闘機や艦船などの装備品は防衛装備庁が別に契約していて、ここには入れていない。陸・海・空の自衛隊の部隊が結んだ契約も入れていない。契約したあとで変わった金額も反映していない。月は公表資料の「何月分」で数えていて、契約日の月と違うことがある。",
+        scope="戦闘機や艦船などの装備品は防衛装備庁が契約していて、「防衛装備庁」の項目に分けて載せている。陸・海・空の自衛隊の部隊が結んだ契約も入れていない。契約したあとで変わった金額も反映していない。月は公表資料の「何月分」で数えていて、契約日の月と違うことがある。",
         jv="法人番号でまとめた。共同で受けた契約や、法人番号のない相手は、名前ごとに1つとして数え、参加した会社には分けていない。", late=late)
 
 def parse(blob, fname, form, stop):
@@ -49,6 +49,7 @@ def parse(blob, fname, form, stop):
             if c is None or not any(h): continue
             if pdf and len(r) != c["n"]: raise ValueError(f"{fname}: 列の数が変わった（{c['n']}→{len(r)}）")
             g = lambda k: r[c[k]] if c[k] is not None and c[k] < len(r) else None
+            if not H(g("name")) and not H(g("party")) and not H(g("date")) and not H(g("hojin")): continue   # 表の外に残っている計算の跡
             if not H(g("name")) or not H(g("party")) or not H(g("date")):
                 if money(g("amt")) is not None: stop(f"{fname} {ln}: 金額があるのに、契約名・相手方・日付のどれかがない")
                 continue

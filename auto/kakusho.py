@@ -17,11 +17,22 @@ SRC = {
   "court": ("最高裁判所", "https://www.courts.go.jp/about/tyotatu/kozi_kohyo/koukyouchoutatsu_kouhyou/index.html"),
 }
 BYMONTH = {"naik", "atla", "court"}
-SC = {}
+_COM = "国の行為を秘密にする必要がある契約や、金額の小さい契約は、もともと公表の対象になっていない。契約したあとで変わった金額は、別に載っているものを除き反映していない。"
+SC = {
+  "cao": "内閣府と内閣官房の本府・本庁の分（内閣衛星情報センター、日本学術会議、食品安全委員会などを含む）。沖縄総合事務局の分は入っていない。月は契約日で分けた。",
+  "npa": "警察庁の本庁の分。管区警察局、科学警察研究所、皇宮警察本部や、都道府県警察の分は入っていない。予定価格はほとんど公表されていない。月は契約日で分けた。",
+  "cfa": "こども家庭庁の一般会計と、子ども・子育て支援特別会計の分。月は契約日で分けた。",
+  "mext": "文部科学省の本省、文化庁、スポーツ庁、国立教育政策研究所、日本学士院などの物品・役務の分。学校施設などの公共工事は別に公表されていて、ここには入れていない。大学や研究所などの法人が結んだ契約も入っていない。四半期の一覧と、競争・随意の一覧の両方に同じ契約が載っているときは、1件として1回だけ足した。月は契約日で分けた。",
+  "env": "環境省の本省と、地方環境事務所（地方環境局）、国立水俣病総合研究センターなどの分。福島の除染や中間貯蔵の工事・業務も含む。月は契約日で分けた。",
+  "naik": "防衛省の大臣官房会計課と整備計画局が結んだ分。装備品は防衛装備庁、基地の工事などは地方防衛局の項目に分けて載せている。陸・海・空の自衛隊の部隊が結んだ契約は入れていない。",
+  "atla": "防衛装備庁がまとめて買う「中央調達」の分。戦闘機、艦船、ミサイル、燃料、システムなど。アメリカ政府から買う契約（有償軍事援助。相手は「米空軍省」など）も含む。予定価格と落札率は、ほとんど公表されていない。履行が終わってから公表される「特定取組契約」と、部隊が自分で買う「地方調達」は入れていない。",
+  "court": "最高裁判所が結んだ分。高等裁判所や地方裁判所などが結んだ分は入っていない。公表資料に法人番号がないため、会社は名前でまとめた。工事の「設計変更」は、増えた分の金額が1件として載っている。",
+}
+SC = {k: v + _COM for k, v in SC.items()}
 def conf(k):
     n, p = SRC[k]
     return dict(name=n, page=p, src=f"{n} 公共調達の適正化に係る情報の公表", top=15, kakusho=True, extra="", what="公表している契約の一覧", scope=SC.get(k, ""),
-        nonum="契約金額の欄に単価だけが書かれている、または総額が書かれていない", jv="法人番号でまとめた。共同体（コンソーシアムなど）は、公表資料の名前のまま1つとして数え、参加した会社には分けていない。")
+        nonum="契約名か備考に「単価契約」などとあり、書かれている金額が総額とは限らない" if k == "naik" else "契約金額の欄に単価だけが書かれている、または総額が書かれていない", jv="法人番号でまとめた。共同体（コンソーシアムなど）は、公表資料の名前のまま1つとして数え、参加した会社には分けていない。")
 def grids(blob, fname):
     e = fname.rsplit(".", 1)[1]
     if e == "csv":
@@ -92,7 +103,7 @@ def load(blob, s, fname, stop):
             h = h or (hz if len(hz) == 13 else ""); note = O(g("note")); note = "" if note in NOAMT else note
             am = money(a); pl = money(g("plan")); rt = rate(g("rate")); raw = ""
             if rt is not None and (rt > 1.5 or rt == 0): rt = None
-            if am is not None and pl and rt and abs(am / pl - rt) > (0.0101 if s == "court" else 0.006): bad += 1; note = (note + f" 公表資料の落札率{rt*100:.1f}%は、金額と予定価格の割合に合わない").strip(); rt = None
+            if am is not None and pl and rt and abs(am / pl - rt) > (0.0101 if s == "court" else 0.006): bad += "単価" not in nm + note; note = (note + f" 公表資料の落札率{rt*100:.1f}%は、金額と予定価格の割合に合わない").strip(); rt = None
             if am is not None and am < 100000 and re.search("単価", nm + note): raw = f"単価 {O(a)}円"; am = None
             if am is None and not raw: raw = O(a) or "記載なし"; raw = "公表資料に記載なし" if raw in NOAMT else raw
             if am is not None and pl and am > pl * 1.001: over.append(w); note = (note + " 契約金額が予定価格より大きい（公表資料のとおり）").strip()
@@ -181,3 +192,12 @@ def verify(s, names, R, FIRST, stop):
         for k in {re.match(r"r\d+", x)[0] for x in names}:
             f = [x for x in names if x.startswith(k + "_")]; need = {"env": 4, "cfa": 4, "mext": 3, "npa": 2, "cao": 2}[s]
             if len(f) < need or not any("zui" in x for x in f): stop(f"{n}: いつもある一覧がない（{'・'.join(sorted(f))}）")
+def dedupe(R):
+    """文科省：四半期の一覧どうしや、競争と随意の一覧の両方に、同じ契約が載っていることがある。別のファイルか、離れた行にある同じ契約は1件にする（すぐ隣の行は、別々の契約とみなす）"""
+    out = []; ix = {}
+    for r in R:
+        k = (J(r["name"]), r["date"], r["hojin"] or J(r["party"]), r["amount"], r["raw"]); o = ix.get(k)
+        if o and (o["file"] != r["file"] or abs(o["row"] - r["row"]) > 5):
+            x = "公表資料の2か所に載っている" + ("（競争入札と随意契約の両方）" if o["kind"] != r["kind"] else ""); o["note"] = "。".join(y for y in (o["note"], x, r["note"] if r["note"] not in o["note"] else "") if y); continue
+        ix.setdefault(k, r); out.append(r)
+    return out
