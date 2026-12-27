@@ -1016,11 +1016,11 @@ body { padding-top: 150px !important; }
 <div id="cross-fab" onclick="toggleCrossBot()" title="企業横断検索"
   style="position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#1a3a2a;border:2px solid #4ade80;color:#4ade80;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9998;box-shadow:0 4px 16px rgba(0,0,0,0.5);transition:transform .15s;">🔍</div>
 
-<div id="cross-panel" style="display:none;position:fixed;right:20px;bottom:20px;width:360px;max-width:calc(100vw - 40px);max-height:min(560px,calc(100vh - 40px));background:#0a0e1a;border:1px solid #1a3a2a;border-radius:12px;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,0.6);display:flex;flex-direction:column;overflow:hidden;">
+<div id="cross-panel" style="display:none;position:fixed;right:20px;bottom:20px;width:360px;max-width:calc(100vw - 40px);max-height:min(560px,calc(100vh - 40px));background:#0a0e1a;border:1px solid #1a3a2a;border-radius:12px;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,0.6);flex-direction:column;overflow:hidden;">
   <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #1a2a1a;background:#0d1729;">
     <div>
       <div style="font-size:14px;color:#4ade80;font-weight:700;">🔍 企業横断検索</div>
-      <div style="font-size:11px;color:#888;margin-top:2px;">全省庁・全年度を横断して集計</div>
+      <div style="font-size:11px;color:#888;margin-top:2px;">収録した省庁・年度の上位の会社から集計</div>
     </div>
     <button onclick="toggleCrossBot()" style="background:transparent;color:#888;border:none;cursor:pointer;font-size:20px;line-height:1;font-family:inherit;padding:0 4px;">×</button>
   </div>
@@ -1082,7 +1082,7 @@ function toggleCrossBot(){
     <a href="articles/" style="color:#4a8aff;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;transition:all .15s;">📝 記事</a>
     <a href="articles/en/index.html" style="color:#86efac;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#0d3a1f;border:1px solid #4ade80;white-space:nowrap;transition:all .15s;">🌐 EN</a>
     <span style="flex:1"></span>
-    <span style="color:#8b949e;font-size:11px;">v30 / 2026.12.27</span>
+    <span style="color:#8b949e;font-size:11px;">v31 / 2026.12.27</span>
     </div>
     <!-- 3段目：年度切替＋機能ボタン群（スティッキー） -->
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:8px;border-top:1px solid #1f2937;">
@@ -1475,7 +1475,7 @@ function closeWelcomeCard(){
       '※ 数字はサイト内収録データの単純合計です（AI非使用）。<br>'+
       (r.hasJV?'※ <span style="color:#4fb3d9;">JV</span>＝共同企業体での受注。単独受注とは性質が異なります。<br>':'')+
       '※ 同名・類似名は元データの表記のまま分けて表示しています。名寄せ（表記統一）は行っていません。<br>'+
-      '※ 金額はR5〜R7各年度の受注を合算したものです（年度別・複数企業比較は今後対応予定）。</div>';
+      '※ 金額はR5〜R7と、R8の途中までの受注を合算したものです（年度別・複数企業比較は今後対応予定）。</div>';
 
     box.innerHTML=html;
     setTimeout(function(){ box.scrollIntoView({behavior:'smooth',block:'nearest'}); },80);
