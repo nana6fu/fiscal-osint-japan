@@ -6,7 +6,7 @@
 import collections, csv, datetime, html, io, json, pathlib, re, sys, time, unicodedata, urllib.parse, urllib.request, warnings
 import openpyxl, pdfplumber
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import seibi
+import seibi, bouei
 warnings.filterwarnings("ignore")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/auto/raw"; STATE = ROOT / "data/auto/state.json"; JS = ROOT / "data/auto/contracts.js"
@@ -29,7 +29,8 @@ SRC = {
               jv="法人番号でまとめた。共同体は法人番号がないため、公表資料の名前のまま1つとして数え、参加した会社には分けていない。"),
 }
 _k = SRC.pop("ktr"); SRC.update(seibi.SRC); SRC["ktr"] = _k
-SRC = {k: SRC[k] for k in ("daj", "mof", "hkd", "thr", "ktr", "hrr", "cbr", "kkr", "skr", "qsr")}   # 画面に並べる順
+SRC = {k: SRC[k] for k in ("daj", "mof", "hkd", "thr", "ktr", "hrr", "cbr", "kkr", "skr", "qsr")}
+SRC.update({k: bouei.conf(k) for k in ("mhkd", "mthk", "mnkt", "mskt", "mkkc", "mtok", "mcgs", "mkys", "mokn")})   # 画面に並べる順
 UA = {"User-Agent": "Mozilla/5.0 (compatible; FiscalOSINTJapan/1.0; +https://github.com/nana6fu/fiscal-osint-japan)"}
 problems = []
 def stop(msg): problems.append(msg)
@@ -37,6 +38,7 @@ N = lambda s: unicodedata.normalize("NFKC", str(s if s is not None else "")).str
 one = lambda s: re.sub(r"\s+", " ", N(s))
 
 def get(url):
+    url = urllib.parse.quote(url, safe=":/?&=%#+,;@()~")
     for i in range(4):
         try: return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
         except Exception as e: err = e; time.sleep(8 * (i + 1))
@@ -140,6 +142,12 @@ def fetch(s, S):
             if k in seen and seen[k] != b: stop(f"{k}: 同じ月・同じ区分のファイルが2つある（{urls[k]} と {u}）")
             seen[k] = b; urls[k] = u
         forms = S.get("need")
+    elif S.get("bouei"):
+        for u, n in bouei.links(s, get, FIRST):
+            b = get(u); time.sleep(.6); k = f"{s}/{n}"; bouei.load(b, s, n, stop)
+            if k in seen and seen[k] != b: stop(f"{k}: 同じ月・同じ様式のファイルが2つある（{urls[k]} と {u}）")
+            seen[k] = b; urls[k] = u
+        forms = None
     else:
         page = get(S["page"]).decode("utf-8", "replace")
         links = links_ktr(page) if s == "ktr" else [(x, "") for x in dict.fromkeys(html.unescape(x) for x in re.findall(S["link"], page))]
@@ -166,6 +174,7 @@ def load(files):
     for key, b in sorted(files.items()):
         s, n = key.split("/")
         if SRC[s].get("seibi"): rows = seibi.parse(b, s, n, "工事" if "・工事" in n else "業務" if "・業務" in n else "", stop)
+        elif SRC[s].get("bouei"): rows = bouei.load(b, s, n, stop)
         else: rows = (parse_ktr(b, n) if s == "ktr" else parse(b, s, f"tekiseika{n[:6]}-x" if s == "mof" else key))[3]
         for r in rows: r["file"] = key
         R += rows
@@ -178,6 +187,7 @@ def verify(R, files, old, only):
         last = max(((r["y"], r["m"]) for r in R), default=FIRST)
         if (today.year * 12 + today.month) - (last[0] * 12 + last[1]) > 5: stop(f"{S['name']}: {last[0]}年{last[1]}月分より後が半年近く出ていない（年度が変わって、公表ページの場所が変わった可能性）")
         if S.get("seibi"): seibi.verify(s, [k.split("/")[1] for k in files], R, stop); continue
+        if S.get("bouei"): continue
         ms = sorted({(int(k.split("/")[1][:4]), int(k.split("/")[1][4:6])) for k in files if k.startswith(s + "/")})
         if not ms: continue
         exp = []; y, m = FIRST
@@ -190,7 +200,7 @@ def verify(R, files, old, only):
         w = f"{SRC[r['src']]['name']} {r['y']}年{r['m']}月分 {r['row']}行目「{r['name'][:25]}」"
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", r["date"]) or not (f"{fy(r['y'], r['m'])-1}-04-01" <= r["date"] <= str(today)): stop(f"{w}: 契約日がおかしい（{r['date']}）")
         if r["amount"] is not None:
-            if r["amount"] < 0 or r["amount"] > 5e10: stop(f"{w}: 契約金額が500億円を超えるか、マイナス（{r['amount']:,.0f}円）")
+            if r["amount"] < 0 or r["amount"] > (2e11 if SRC[only].get("bouei") else 5e10): stop(f"{w}: 契約金額が大きすぎるか、マイナス（{r['amount']:,.0f}円）")
             if r["plan"] and r["amount"] > r["plan"] * 1.001: stop(f"{w}: 契約金額が予定価格より大きい")
             if r["plan"] and r["rate"] and abs(r["amount"] / r["plan"] - r["rate"]) > 0.005 and not SRC[only].get("seibi") and "分担" not in r["note"]: stop(f"{w}: 落札率と金額が合わない")
         elif not r["raw"]: stop(f"{w}: 契約金額が空欄")
@@ -213,11 +223,16 @@ def short(s): return re.sub(r"\s*一式$", "", re.sub(r"\s*\(賃貸借期間.*$"
 
 def build(R, now, log, checked):
     cnt = collections.defaultdict(collections.Counter)
+    JV = re.compile(r"共同企業体|共同体|JV|\(共\)")   # 共同体に代表1社の法人番号だけが書かれていても、その会社1社の契約として扱わない
     for r in R:
+        r["jv"] = r["src"] not in ("daj", "mof") and bool(JV.search(r["party"]))
+        if r["jv"]: continue
         if len(r["hojin"]) == 13: cnt[r["hojin"]][names(r["party"])[0]] += 1
     best = {h: c.most_common(1)[0][0] for h, c in cnt.items()}
     def label(r):
         h, n = r["hojin"], names(r["party"])
+        if r["jv"]: return r["party"].replace("<", "＜")
+        if "koji" in r: return best[h] if len(h) == 13 else r["party"]
         if len(h) == 13: return best[h]
         if len(h) >= 26 and len(h) % 13 == 0:
             ids = [h[i:i+13] for i in range(0, len(h), 13)]; return "・".join(best.get(i, n[j] if j < len(n) else i) for j, i in enumerate(ids)) + "（共同）"
@@ -236,13 +251,19 @@ def build(R, now, log, checked):
             if abs(sum(KS.values()) - T) > 1: stop(f"{S['name']}: 方式別の合計が総額と合わない")
             works = sum(r["works"] for r in X); a1 = sum(r["date"] == f"{Y}-04-01" for r in X)
             G = collections.defaultdict(list)
-            for r in A: G[r["hojin"] or r["party"]].append(r)
+            for r in A:
+                if not r["party"].startswith("（"): G[r["party"] if r["jv"] else r["hojin"] or r["party"]].append(r)   # 相手が分からない契約は、会社の表に入れない
             big = sorted(A, key=lambda r: -r["amount"])[:5]
-            F = [f"<strong>令和{Y-2018}年度（{span}）：{len(X):,}件</strong>。" + (f"うち金額の分かる{len(A):,}件の合計は" if no else "合計は") + f"<strong>{oku(T)}億円</strong>。" + ("1年分がそろった数字。" if full else "まだ年度の途中の数字。") + (f"{S['nonum']}契約{no}件は、合計に入れていない。{S['extra']}" if no else "") + ("" if full else S.get("late", "")),
-                 "<strong>契約の方法</strong>：" + "、".join(f"{k}{len(v):,}件（" + (f"金額の分かる{sum(r['amount'] is not None for r in v):,}件で" if any(r["amount"] is None for r in v) else "") + f"{oku(KS[k])}億円）" for k, v in K.items()) + "。" + (f"全体の内訳は、工事が{works:,}件、設計・測量・調査などの業務が{len(X)-works:,}件。" if s == "ktr" or S.get("seibi") else f"全体のうち公共工事は{works:,}件。" if works else ""),
+            npub = sum(r["amount"] is None and not r["raw"].startswith("単価契約") for r in X) if S.get("bouei") else 0
+            F = [f"<strong>令和{Y-2018}年度（{span}）：{len(X):,}件</strong>。" + (f"うち金額の分かる{len(A):,}件の合計は" if no else "合計は") + f"<strong>{oku(T)}億円</strong>。" + ("1年分がそろった数字。" if full else "まだ年度の途中の数字。") + ("、".join(([f"{S['nonum']}契約{no-npub}件"] if no - npub else []) + ([f"金額が公表されていない契約{npub}件"] if npub else [])) + f"は、合計に入れていない。{S['extra']}" if no else "") + ("" if full else S.get("late", "")),
+                 "<strong>契約の方法</strong>：" + "、".join(f"{k}{len(v):,}件（" + (f"金額の分かる{sum(r['amount'] is not None for r in v):,}件で" if any(r["amount"] is None for r in v) else "") + f"{oku(KS[k])}億円）" for k, v in K.items()) + "。" + (f"全体の内訳は、工事が{works:,}件、設計・測量・調査などの業務が{len(X)-works:,}件。" if s == "ktr" or S.get("seibi") else f"全体の内訳は、公共工事の一覧に載っているものが{works:,}件（設計・測量・調査などの業務を含む）、物品・役務の一覧に載っているものが{len(X)-works:,}件。" if S.get("bouei") else f"全体のうち公共工事は{works:,}件。" if works else ""),
                  f"<strong>4月1日付の契約が{a1:,}件</strong>。" + ("年度の初日に集まっている。" if a1 >= len(X) * 0.25 else "") + "月ごとの金額には大きな差がある。",
                  "<strong>金額の大きい契約</strong>：" + "、".join(f"{label(r)}「{short(r['name'])}」{oku(r['amount'])}億円（{r['kind']}）" for r in big) + "。"]
             if S.get("fact"): F.insert(2, S["fact"])
+            if S.get("bouei"):
+                E = [r for r in X if re.search("賃貸借契約|不動産売買契約", r["name"]) and not r["koji"] and r["kind"] == "随意契約"]; EA = [r for r in E if r["amount"] is not None]; hid = sum(r["party"] == "（相手は公表資料で非公開）" for r in X)
+                if E: F.insert(2, f"<strong>土地や建物を借りる・買う契約</strong>：{len(E):,}件" + (f"。金額の分かる{len(EA):,}件で{oku(sum(r['amount'] for r in EA))}億円" if EA else "。金額はどれも公表されていない") + "。基地・演習場・宿舎・募集案内所などの契約で、上の随意契約に含まれる。")
+                if hid: F.insert(3, f"<strong>相手が伏せられている契約</strong>：{hid:,}件。公表資料に「情報公開法に基づき記載しない」と書かれている。下の受注先の表には入れていない。")
             H = []
             for _, v in sorted(G.items(), key=lambda t: -sum(r["amount"] for r in t[1]))[:S["top"]]:
                 v.sort(key=lambda r: -r["amount"]); k = sum(r["kind"] == "競争入札" for r in v)

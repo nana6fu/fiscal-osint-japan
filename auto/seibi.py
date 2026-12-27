@@ -3,7 +3,7 @@
 関東地方整備局だけは update.py の専用の読み取りを使う。"""
 import datetime, html, io, re, unicodedata, urllib.parse
 import openpyxl, pdfplumber
-N = lambda s: unicodedata.normalize("NFKC", str(s if s is not None else "")).strip()
+N = lambda s: unicodedata.normalize("NFKC", str(s if s is not None else "").replace("_x000D_", "")).strip()
 J = lambda s: re.sub(r"\s+", " ", N(s).replace("\n", "")).strip()
 H = lambda s: re.sub(r"\s", "", N(s))
 WHAT = "公表している工事と、設計・測量・調査などの業務の契約一覧"

@@ -4,7 +4,7 @@ on:
     - cron: "17 0 * * 1"   # 毎週月曜 9:17（日本時間）
   push:
     branches: [main]
-    paths: ["auto/update.py", "auto/seibi.py", ".github/workflows/auto-update.yml"]
+    paths: ["auto/update.py", "auto/seibi.py", "auto/bouei.py", ".github/workflows/auto-update.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
