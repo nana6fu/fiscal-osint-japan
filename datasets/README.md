@@ -16,13 +16,13 @@ Recommended (but not required) citation:
 
 ### 国の契約一覧（自動更新）
 
-#### contracts_fy2026.csv — デジタル庁・財務省の契約（令和8年度）
-両省庁が毎月公表しているExcelを、1契約1行にまとめたもの。公表資料が出るたびに自動で増えます。集計のプログラムは [auto/update.py](../auto/update.py)、元のExcelは [data/auto/raw](../data/auto/raw) にあります。
+#### contracts_fy2026.csv — デジタル庁・財務省・国土交通省 関東地方整備局の契約（令和8年度）
+それぞれが毎月公表しているExcelやPDFを、1契約1行にまとめたもの。関東地方整備局は工事と業務だけで、物品・役務は入っていません。公表資料が出るたびに自動で増えます。集計のプログラムは [auto/update.py](../auto/update.py)、元のファイルは [data/auto/raw](../data/auto/raw) にあります。
 
 - 単位: 円
 - 契約金額が数字で書かれていない契約（単価契約など）は、金額を空欄にし、元の記載を別の列に残しています。推測で補っていません。
 - 複数年の契約は、全期間の金額が入っています。
-- 出典: [デジタル庁](https://www.digital.go.jp/procurement/proper-public-procurement)、[財務省](https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm)
+- 出典: [デジタル庁](https://www.digital.go.jp/procurement/proper-public-procurement)、[財務省](https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm)、[国土交通省 関東地方整備局](https://www.ktr.mlit.go.jp/nyuusatu/nyuusatu00002242.html)
 
 ### Series 1: 対米資金フロー (US-bound public capital flows)
 
