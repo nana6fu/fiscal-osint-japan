@@ -1077,12 +1077,12 @@ function toggleCrossBot(){
     <a href="#nav-ministries" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">📋 省庁別</a>
     <a href="#nav-discretionary" style="color:#ffd700;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#2a2510;border:1px solid #ffd700;white-space:nowrap;font-weight:600;transition:all .15s;">⚠️ 随契分析 NEW</a>
     <a href="#nav-defense" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">👥 OB再就職</a>
-    <a href="#nav-companies" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">🏢 政府御用企業</a>
-    <a href="#nav-ob" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">📈 OB×受注追跡</a>
+    <a href="#nav-companies" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">🏢 受注上位企業</a>
+    <a href="#nav-ob" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">📈 再就職先と受注額</a>
     <a href="articles/" style="color:#4a8aff;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;transition:all .15s;">📝 記事</a>
     <a href="articles/en/index.html" style="color:#86efac;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#0d3a1f;border:1px solid #4ade80;white-space:nowrap;transition:all .15s;">🌐 EN</a>
     <span style="flex:1"></span>
-    <span style="color:#8b949e;font-size:11px;">v23 / 2026.12.27</span>
+    <span style="color:#8b949e;font-size:11px;">v24 / 2026.12.27</span>
     </div>
     <!-- 3段目：年度切替＋機能ボタン群（スティッキー） -->
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:8px;border-top:1px solid #1f2937;">
@@ -1865,228 +1865,23 @@ function closeWelcomeCard(){
   renderYear(DATA.default);
 })();
 </script>
-<!-- ===== 📌 防衛省R4年度 注目案件カード（手動追加・OSINT補助） ===== -->
-<section style="max-width:1400px;margin:0 auto;padding:0 20px;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif">
-  <div id="reemp-ochiai-ide" style="background:linear-gradient(135deg,rgba(80,30,30,.6),rgba(40,20,30,.7));border:2px solid #ff6b6b;border-radius:8px;padding:18px;margin:24px 0;border-radius:8px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-      <span style="font-size:24px">📌</span>
-      <div>
-        <div style="font-size:14px;color:#fff;font-weight:800">注目案件：防衛省 R4年度（令和4年4月〜令和5年3月） 再就職届出より</div>
-        <div style="font-size:11px;color:#ffd166;margin-top:2px">本サイトの沖縄防衛局R7調達分析（いであ独占パターン）と関連</div>
-      </div>
-    </div>
-    <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px">
-      <div style="display:grid;grid-template-columns:140px 1fr;gap:6px 14px;font-size:12px;color:#ddd;line-height:1.6">
-        <div style="color:#8fa3bf">氏名</div><div style="color:#fff;font-weight:700">落合 健 </div>
-        <div style="color:#8fa3bf">離職時の官職</div><div style="color:#fff;font-weight:700">海上自衛隊幹部候補生学校 副校長</div>
-        <div style="color:#8fa3bf">求職開始日</div><div>R4.2.17</div>
-        <div style="color:#8fa3bf">再就職約束日</div><div>R5.1.11</div>
-        <div style="color:#8fa3bf">離職日</div><div>R5.2.20</div>
-        <div style="color:#8fa3bf">再就職日</div><div style="color:#ff6b6b;font-weight:700">R5.2.21</div>
-        <div style="color:#8fa3bf">再就職先</div><div style="color:#ff6b6b;font-weight:800;font-size:14px">いであ株式会社</div>
-        <div style="color:#8fa3bf">業務内容</div><div>環境計量証明業</div>
-        <div style="color:#8fa3bf">地位</div><div style="color:#fff;font-weight:700">主任研究員</div>
-        <div style="color:#8fa3bf">防衛大臣援助</div><div style="color:#ffd166;font-weight:700">あり（防衛省が再就職をアシスト）</div>
-      </div>
-    </div>
-    <div style="background:rgba(40,30,20,.4);border-left:3px solid #ffd166;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#ffd166;font-weight:700;margin-bottom:4px">⚠️ 留意事項</div>
-      <div>・海上自衛隊出身であり、沖縄防衛局・陸自・施設系の出身ではない</div>
-      <div>・「主任研究員」という肩書から本社配属の可能性、沖縄支社配属は明示されていない</div>
-      <div>・防衛大臣援助あり ＝ 防衛省が再就職をアシストしたという事実</div>
-      <div>・個別案件と直接の因果関係を証明するものではないが、「人的接点」の存在は確定的</div>
-    </div>
-    <div style="background:rgba(20,30,40,.4);border-left:3px solid #4fb3d9;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#4fb3d9;font-weight:700;margin-bottom:4px">📊 関連する公共調達</div>
-      <div>いであ（株）沖縄支社は <strong style="color:#fff">沖縄防衛局の辺野古環境関連業務4種類（水域生物等調査・ジュゴン監視等業務・底生動物等移動業務・環境保全業務）をR6→R7で連続独占</strong>、累積¥61.81億・全てプロポーザル方式・落札率99%超。</div>
-      <div style="margin-top:4px">本社と沖縄支社は別組織だが、同一法人内の人事異動・知見共有は通常的に発生する。</div>
-    </div>
-    <div style="font-size:11px;color:#8fa3bf">
-      <strong style="color:#ccc">出典：</strong>
-      <a href="https://www.mod.go.jp/j/presiding/saishushoku/pdf/040401-050331.pdf" target="_blank" rel="noopener" style="color:#4fcfa8;text-decoration:underline">内閣官房/防衛省 自衛隊法第65条の11第6項に基づく自衛隊員の再就職状況の公表（R4年度・別紙2第78番）↗</a>
-    </div>
-    <div style="margin-top:8px;font-size:10px;color:#6e7681">📋 調査範囲：R4年度（218件）+ R5年度（242件） 合計460件全件確認 → いであ株式会社は1件ヒット（R4年度のみ）</div>
-  </div>
-</section>
-<!-- ===== 📌 防衛省R5年度 注目案件カード（北海道防衛局・OSINT補助） ===== -->
-<section style="max-width:1400px;margin:0 auto;padding:0 20px;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif">
-  <div id="reemp-ishikura-toyo" style="background:linear-gradient(135deg,rgba(30,50,80,.6),rgba(20,30,40,.7));border:2px solid #4fb3d9;border-radius:8px;padding:18px;margin:24px 0">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-      <span style="font-size:24px">📌</span>
-      <div>
-        <div style="font-size:14px;color:#fff;font-weight:800">注目案件：防衛省 R5年度（令和5年4月〜令和6年3月） 再就職届出より</div>
-        <div style="font-size:11px;color:#ffd166;margin-top:2px">本サイトの北海道防衛局R7調達分析（ECI方式100%独占パターン）と関連</div>
-      </div>
-    </div>
-    <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px">
-      <div style="display:grid;grid-template-columns:140px 1fr;gap:6px 14px;font-size:12px;color:#ddd;line-height:1.6">
-        <div style="color:#8fa3bf">氏名</div><div style="color:#fff;font-weight:700">石倉 三良 </div>
-        <div style="color:#8fa3bf">離職時の官職</div><div style="color:#fff;font-weight:700">北海道防衛局長</div>
-        <div style="color:#8fa3bf">離職日</div><div>R5.7.14</div>
-        <div style="color:#8fa3bf">再就職日</div><div style="color:#4fb3d9;font-weight:700">R5.11.1</div>
-        <div style="color:#8fa3bf">再就職先</div><div style="color:#4fb3d9;font-weight:800;font-size:14px">東洋建設株式会社</div>
-        <div style="color:#8fa3bf">業務内容</div><div>総合建設業（海上・陸上土木・建築）、不動産事業等</div>
-        <div style="color:#8fa3bf">地位</div><div style="color:#fff;font-weight:700">常務理事</div>
-        <div style="color:#8fa3bf">届出区分</div><div>自衛隊法第65条の11第4項関連（離職後の事後届出）</div>
-      </div>
-    </div>
-    <div style="background:rgba(20,30,40,.4);border-left:3px solid #4fb3d9;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#4fb3d9;font-weight:700;margin-bottom:4px">📊 関連する公共調達（北海道防衛局R7）</div>
-      <div>北海道防衛局R7では、ECI方式（技術協力業務対象工事）による落札率100%の随意契約2件が観測された：</div>
-      <div style="margin-top:4px;padding-left:8px">・<strong style="color:#fff">札幌（7）施設最適化整備工事</strong>：¥88.60億・落札率100.00%（岩田地崎・岩倉・新太平洋・板谷建設JV）</div>
-      <div style="padding-left:8px">・<strong style="color:#fff">千歳（7）施設最適化整備工事</strong>：¥70.18億・落札率99.97%（五洋建設・岩田地崎建設・宮坂建設工業JV）</div>
-      <div style="margin-top:4px">合計 ¥158.78億円。東洋建設は上記JV6社には含まれていないが、防衛省全国案件のJV受注実績多数（沖縄シュワブ造成工事 その2等）。</div>
-    </div>
-    <div style="background:rgba(40,30,20,.4);border-left:3px solid #ffd166;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#ffd166;font-weight:700;margin-bottom:4px">⚠️ 留意事項</div>
-      <div>・本届出は法令に基づき公表されたものであり、再就職そのものに違法性はない</div>
-      <div>・本サイトの北海道R7 JV参加6社（岩田地崎・五洋建設・岩倉・新太平洋・板谷・宮坂建設工業）への直接的なR4-R6年度OB再就職は<strong style="color:#fff">確認されていない</strong></div>
-      <div>・公表対象は「1佐以上」「事務官等7級以上」に限定されており、それ以下の階級・職位のOBは元来表に出ない</div>
-      <div>・地方防衛局の局長／調達部長／支局長クラスが建設・建設コンサル業へ再就職するパターンはR4-R6で継続的に観測される</div>
-    </div>
-    <div style="background:rgba(30,30,40,.4);border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#ccc;font-weight:700;margin-bottom:4px">📋 関連届出（同年度・同パターン）</div>
-      <div>同じR5年度別紙2には以下の地方防衛局幹部の建設・コンサル業天下りも記録：</div>
-      <div style="margin-top:4px;padding-left:8px">・<strong style="color:#fff">土門 栄文</strong>（帯広防衛支局長）→ 大日本ダイヤコンサルタント株式会社 技師長（R5.7.1）</div>
-      <div style="padding-left:8px">・<strong style="color:#fff">玉榮 一邦</strong>（南関東防衛局次長）→ 梅林建設株式会社 顧問（R5.7.1）</div>
-      <div style="padding-left:8px">・<strong style="color:#fff">小野 明雄</strong>（北関東防衛局調達部長）→ ダイダン株式会社 技術本部理事（R5.7.3）</div>
-      <div style="padding-left:8px">・<strong style="color:#fff">坪倉 幹男</strong>（北関東防衛局企画部長）→ 株式会社オオバ 営業本部顧問（R5.6.1）</div>
-      <div style="padding-left:8px">・<strong style="color:#fff">杉山 真人</strong>（防衛省大臣官房施設監）→ 鹿島道路株式会社 技師長（R5.12.1）</div>
-    </div>
-    <div style="font-size:11px;color:#8fa3bf">
-      <strong style="color:#ccc">出典：</strong>
-      <a href="https://www.mod.go.jp/j/presiding/saishushoku/pdf/050401-060331.pdf" target="_blank" rel="noopener" style="color:#4fcfa8;text-decoration:underline">内閣官房/防衛省 自衛隊法第65条の11第6項に基づく自衛隊員の再就職状況の公表（R5年度分・別紙2 第90番／第76番）</a>
-    </div>
-  </div>
-</section>
-<!-- ===== 📌 防衛省R5年度 注目案件カード（北関東防衛局・OSINT補助） ===== -->
-<section style="max-width:1400px;margin:0 auto;padding:0 20px;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif">
-  <div id="reemp-tsubokura-ooba" style="background:linear-gradient(135deg,rgba(30,60,40,.6),rgba(20,40,30,.7));border:2px solid #4fc3a8;border-radius:8px;padding:18px;margin:24px 0">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-      <span style="font-size:24px">📌</span>
-      <div>
-        <div style="font-size:14px;color:#fff;font-weight:800">注目案件：防衛省 R5年度（令和5年4月〜令和6年3月） 再就職届出より</div>
-        <div style="font-size:11px;color:#ffd166;margin-top:2px">本サイトの北関東防衛局R7調達分析と関連 — 沖縄「落合健→いであ」、北海道「石倉三良→東洋建設」と並ぶ第三のパターン</div>
-      </div>
-    </div>
-    <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px">
-      <div style="display:grid;grid-template-columns:140px 1fr;gap:6px 14px;font-size:12px;color:#ddd;line-height:1.6">
-        <div style="color:#8fbf9f">氏名</div><div style="color:#fff;font-weight:700">坪倉 幹男 </div>
-        <div style="color:#8fbf9f">離職時の官職</div><div style="color:#fff;font-weight:700">北関東防衛局企画部長</div>
-        <div style="color:#8fbf9f">再就職日</div><div style="color:#4fc3a8;font-weight:700">R5.6.1</div>
-        <div style="color:#8fbf9f">再就職先</div><div style="color:#4fc3a8;font-weight:800;font-size:14px">株式会社オオバ</div>
-        <div style="color:#8fbf9f">業務内容</div><div>建設コンサルタント、都市開発、不動産、建築設計</div>
-        <div style="color:#8fbf9f">地位</div><div style="color:#fff;font-weight:700">営業本部 顧問</div>
-        <div style="color:#8fbf9f">届出区分</div><div>自衛隊法第65条の11第4項関連（離職後の事後届出）</div>
-      </div>
-    </div>
-    <div style="background:rgba(20,40,30,.4);border-left:3px solid #4fc3a8;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#4fc3a8;font-weight:700;margin-bottom:4px">📊 関連する公共調達（北関東防衛局R7）</div>
-      <div>(株)オオバを構成員とするJV/単独が北関東R7で <strong style="color:#fff">3件落札・累積¥14.48億</strong>。加えて入札参加 <strong style="color:#fff">11件</strong>。合計 <strong style="color:#fff">14件</strong>の北関東案件に登場。</div>
-      <div style="margin-top:6px;padding-left:8px">
-        <div>・<strong style="color:#fff">相馬原外(7)施設総合設計 ¥14.19億 / 落札率98.56%</strong>（アジア航測・パシフィックコンサルタンツ・オオバ・内藤建築共同体）</div>
-        <div>　　工期: 令和8年1月9日〜令和10年6月30日（2.5年の長期設計）</div>
-        <div>・東立川外(7)給水施設整備等土木設計 ¥0.20億 / 落札率82.6%</div>
-        <div>・練馬外(7)宿舎改修等土木設計 ¥0.09億 / 落札率98.7%</div>
-      </div>
-      <div style="margin-top:6px;color:#ffd166">⚠️ 相馬原(7)施設総合設計は「設計フェーズ」案件で、北海道・北関東の他事例と同様に、将来R8〜R10年度のECI方式（技術協力業務対象工事）による施工フェーズに繋がる可能性がある。</div>
-    </div>
-    <div style="background:rgba(40,30,20,.4);border-left:3px solid #ffd166;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#ffd166;font-weight:700;margin-bottom:4px">⚠️ 留意事項</div>
-      <div>・本届出は法令に基づき公表されたものであり、再就職そのものに違法性はない</div>
-      <div>・(株)オオバの落札案件はすべて「一般競争入札」であり、競争入札の結果として落札されている</div>
-      <div>・北関東防衛局調達部長/企画部長/管理部長クラスの建設・建設コンサル業天下りはR4-R6で<strong style="color:#fff">毎年度</strong>観測される(計4件)</div>
-    </div>
-    <div style="background:rgba(30,30,40,.4);border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#ccc;font-weight:700;margin-bottom:4px">📋 北関東防衛局からの建設・建設コンサル業 天下りパターン（R4-R6）</div>
-      <div style="padding-left:8px">・<strong style="color:#fff">菅野 俊也</strong>（R4、北関東防衛局調達部長）→ 栗原工業(株) 東京本店技術部長</div>
-      <div style="padding-left:8px">・<strong style="color:#fff">小野 明雄</strong>（R5、北関東防衛局調達部長）→ ダイダン(株) 技術本部理事</div>
-      <div style="padding-left:8px">・<strong style="color:#fff">坪倉 幹男</strong>（R5、北関東防衛局企画部長）→ 株式会社オオバ 営業本部顧問 <span style="color:#4fc3a8">← 本案件</span></div>
-      <div style="padding-left:8px">・<strong style="color:#fff">杉山 英広</strong>（R6、北関東防衛局調達部長）→ 日本国土開発(株)</div>
-      <div style="margin-top:4px">3年連続で「調達部長」が退職→建設業界へという特徴的なパターン。</div>
-    </div>
-    <div style="background:rgba(30,30,40,.4);border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#ccc;font-weight:700;margin-bottom:4px">📈 R7全体での防衛省OB再就職先6社の受注</div>
-      <div>北関東R7総額¥769.37億のうち、防衛省OB再就職先企業の落札合計 <strong style="color:#fff">¥113.09億（14.7%）</strong>：</div>
-      <div style="padding-left:8px;margin-top:4px">・鹿島建設 ¥76.67億 (4件・硫黄島工事中心)</div>
-      <div style="padding-left:8px">・清水建設 ¥17.70億 (府中(7)庁舎)</div>
-      <div style="padding-left:8px">・(株)オオバ ¥14.48億 (3件、本案件)</div>
-      <div style="padding-left:8px">・鹿島道路 ¥2.21億 / 大日本ダイヤコンサル ¥0.85億 / 日立 ¥1.18億</div>
-    </div>
-    <div style="font-size:11px;color:#8fbf9f">
-      <strong style="color:#ccc">出典：</strong>
-      <a href="https://www.mod.go.jp/j/presiding/saishushoku/pdf/050401-060331.pdf" target="_blank" rel="noopener" style="color:#4fcfa8;text-decoration:underline">内閣官房/防衛省 自衛隊法第65条の11第6項に基づく自衛隊員の再就職状況の公表（R5年度分・別紙2）</a>
-      ／ 北関東防衛局R7調達公開データ（254件、本サイト集計）
-    </div>
-  </div>
-</section>
-<!-- ===== 📌 横断パターン：東洋建設（沖縄・北海道・北関東で観測される企業名） ===== -->
-<section style="max-width:1400px;margin:0 auto;padding:0 20px;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif">
-  <div id="cross-bureau-toyo" style="background:linear-gradient(135deg,rgba(80,50,30,.6),rgba(50,30,20,.7));border:2px solid #e89244;border-radius:8px;padding:18px;margin:24px 0">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-      <span style="font-size:24px">🔗</span>
-      <div>
-        <div style="font-size:14px;color:#fff;font-weight:800">横断パターン：東洋建設株式会社が複数の防衛局案件・OB再就職に登場</div>
-        <div style="font-size:11px;color:#ffd166;margin-top:2px">沖縄・北海道・北関東の3局で、東洋建設の名前が異なる文脈で観測される</div>
-      </div>
-    </div>
 
-    <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px">
-      <div style="font-size:12px;color:#ddd;line-height:1.7">
-        <strong style="color:#e89244">企業情報：</strong> 東洋建設株式会社（東京都中央区、東証プライム）。創業1929年。海上土木・陸上土木・建築を主力とする総合建設業。法人番号 1010001034451。
-      </div>
-    </div>
 
-    <div style="background:rgba(50,30,20,.4);border-left:3px solid #e89244;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#e89244;font-weight:700;margin-bottom:4px">① 沖縄防衛局：辺野古関連工事に JV参加</div>
-      <div>沖縄防衛局R7では、東洋建設を構成員とするJVが大型工事に参加：</div>
-      <div style="padding-left:8px;margin-top:4px">・<strong style="color:#fff">シュワブ（Ｒ７）地盤改良工事（その３）</strong>等の辺野古関連大型工事のJVに参加</div>
-      <div style="margin-top:4px;color:#aaa">※詳細は本サイト「沖縄防衛局」スコープ参照</div>
-    </div>
 
-    <div style="background:rgba(50,30,20,.4);border-left:3px solid #e89244;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#e89244;font-weight:700;margin-bottom:4px">② 北海道防衛局：局長OBの再就職先</div>
-      <div><strong style="color:#fff">石倉 三良氏（北海道防衛局長）</strong>がR5.11.1に東洋建設株式会社 <strong style="color:#fff">常務理事</strong>に就任（内閣官房R5年度公表資料 別紙2 第90番）。</div>
-      <div style="margin-top:4px;color:#aaa">※詳細は本サイト 北海道注目案件カード参照</div>
-    </div>
 
-    <div style="background:rgba(50,30,20,.4);border-left:3px solid #e89244;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#e89244;font-weight:700;margin-bottom:4px">③ 北関東防衛局：百里(7)ECI JVに「東洋」が参加（要確認）</div>
-      <div>北関東防衛局R7のECI案件 <strong style="color:#fff">百里(7)施設最適化整備工事（技術協力業務対象工事）¥26.52億・落札率99.98%・随意契約</strong> のJV構成員に「東洋」が含まれる：</div>
-      <div style="padding-left:12px;margin-top:4px;font-family:monospace;color:#ddd">前田・株木・<span style="color:#ffd166;background:rgba(232,146,68,.2);padding:1px 4px">東洋</span>・常総・秋山 共同企業体</div>
-      <div style="margin-top:6px;color:#ffd166">⚠️ JV略称のため、「東洋」が「東洋建設」を指すかは要確認。他の「東洋」を含む建設業（例：東洋熱工業、東洋ベース等）の可能性もある。確定には北関東防衛局への情報公開請求もしくはJV協定書原本の確認が必要。</div>
-    </div>
-
-    <div style="background:rgba(40,30,20,.4);border-left:3px solid #ffd166;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#ffd166;font-weight:700;margin-bottom:4px">⚠️ 留意事項</div>
-      <div>・3つの観測事実（①〜③）はそれぞれ個別の公開情報に基づく</div>
-      <div>・「人脈」や「不正」を示唆するものではない。東洋建設は防衛省受注の常連ゼネコンであり、JV参加自体は通常の商行為である</div>
-      <div>・③の「東洋」が東洋建設かどうかは公開情報上は断定できないため、要確認事項として明示</div>
-      <div>・東洋建設は東証プライム上場企業であり、企業の社会的責任に基づく情報開示を行っている</div>
-    </div>
-
-    <div style="font-size:11px;color:#8fa3bf">
-      <strong style="color:#ccc">出典：</strong><br>
-      ・<a href="https://www.mod.go.jp/j/presiding/saishushoku/pdf/050401-060331.pdf" target="_blank" rel="noopener" style="color:#4fcfa8;text-decoration:underline">内閣官房/防衛省 R5年度公表PDF（自衛隊法第65条の11第6項関連・別紙2 第90番）</a> ←石倉三良氏の再就職届出
-      <br>・<a href="https://www.mod.go.jp/rdb/okinawa/yosan-keiyaku/nyusatsu/index.html" target="_blank" rel="noopener" style="color:#4fcfa8;text-decoration:underline">沖縄防衛局 入札契約結果ページ</a>
-      <br>・<a href="https://www.mod.go.jp/rdb/hokkaido/nyuusatu/0103.html" target="_blank" rel="noopener" style="color:#4fcfa8;text-decoration:underline">北海道防衛局 入札契約結果ページ</a>
-      <br>・<a href="https://www.mod.go.jp/rdb/n-kanto/nyusatsu-keiyaku/nyusatsu-keiyaku.html" target="_blank" rel="noopener" style="color:#4fcfa8;text-decoration:underline">北関東防衛局 入札契約結果ページ</a>
-    </div>
-  </div>
-</section>
 <!-- ===== 📌 注目案件: 九州防衛局 築城ECI ===== -->
 <section style="max-width:1400px;margin:0 auto;padding:0 20px;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif">
   <div id="kyushu-tsuiki-eci" style="background:linear-gradient(135deg,rgba(70,30,50,.6),rgba(40,20,30,.7));border:2px solid #c876a8;border-radius:8px;padding:18px;margin:24px 0">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
       <span style="font-size:24px">📌</span>
       <div>
-        <div style="font-size:14px;color:#fff;font-weight:800">注目案件：九州防衛局 築城基地 ECI方式 2件・¥53.63億（落札率99.5-100%・随意契約）</div>
-        <div style="font-size:11px;color:#ffd166;margin-top:2px">北海道・北関東に続く全国第3の ECI方式独占地域</div>
+        <div style="font-size:14px;color:#fff;font-weight:800">注目案件：九州防衛局 築城基地 ECI方式 2件・¥53.62億（落札率99.5-100%・随意契約）</div>
+        <div style="font-size:11px;color:#ffd166;margin-top:2px">設計段階から協力する施工者を先に選ぶ方式の工事</div>
       </div>
     </div>
 
     <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px;font-size:12px;color:#ddd;line-height:1.7">
-      <strong style="color:#c876a8">概要：</strong>築城基地（航空自衛隊・福岡県築上郡築上町）の施設最適化整備工事（技術協力業務対象工事）が、同一JVに2件連続で随意契約で発注された。沖縄・北関東・北海道と並ぶECI方式独占地域として観測される。
+      <strong style="color:#c876a8">概要：</strong>築城基地（航空自衛隊・福岡県築上郡築上町）の施設最適化整備工事（技術協力業務対象工事）が、同一JVに2件連続で随意契約で発注された。この方式では、設計段階で技術協力をする施工者を先に選び、その施工者と随意契約を結ぶ。随意契約で落札率が100%に近いのは、この仕組みによるもので、それだけで問題を示すものではない。
     </div>
 
     <div style="background:rgba(40,20,30,.4);border-left:3px solid #c876a8;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
@@ -2094,17 +1889,19 @@ function closeWelcomeCard(){
       <div style="padding-left:8px">・<strong style="color:#fff">築城(7)施設最適化工事 その2 ¥44.30億 / 落札率100.0%</strong></div>
       <div style="padding-left:8px">・築城(7)施設最適化工事 その1 ¥9.33億 / 落札率99.5%</div>
       <div style="padding-left:8px;margin-top:4px;color:#aaa">受注JV: 大林組・若築建設・大本組・九鉄工業・松山建設・瀬口組 最適化事業建設共同企業体</div>
-      <div style="margin-top:6px">→ R6に「築城(6)施設最適化総合設計に係る技術協力業務」で同JVが優先交渉権者に選定 → R7で施工フェーズを連続落札という構造</div>
+      <div style="margin-top:6px">R6の技術協力業務の相手方と、R7の工事を随意契約した例。両者の構成員が同じかは、今回は再照合していない。</div>
     </div>
 
     <div style="background:rgba(30,30,40,.4);border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#ccc;font-weight:700;margin-bottom:4px">📈 全国ECI方式 R7調達状況（公開データ集計）</div>
+      <div style="color:#ccc;font-weight:700;margin-bottom:4px">📈 全国ECI方式 R7調達状況（工事のみ。本サイトにR7データのある5局の集計）</div>
       <table style="width:100%;font-size:11px;color:#ddd;border-collapse:collapse;margin-top:4px">
         <tr style="background:rgba(60,60,80,.3)"><th style="text-align:left;padding:4px">地方防衛局</th><th style="text-align:right;padding:4px">件数</th><th style="text-align:right;padding:4px">総額</th><th style="text-align:left;padding:4px">主要JV代表</th></tr>
         <tr><td style="padding:4px">北海道</td><td style="text-align:right;padding:4px">2件</td><td style="text-align:right;padding:4px">¥158.78億</td><td style="padding:4px">岩田地崎建設・五洋建設等</td></tr>
-        <tr><td style="padding:4px">北関東</td><td style="text-align:right;padding:4px">4件</td><td style="text-align:right;padding:4px">¥158.58億</td><td style="padding:4px">大成建設・大林組・鴻池組・前田建設等</td></tr>
-        <tr style="background:rgba(200,118,168,.15)"><td style="padding:4px"><strong>九州</strong></td><td style="text-align:right;padding:4px"><strong>2件</strong></td><td style="text-align:right;padding:4px"><strong>¥53.63億</strong></td><td style="padding:4px">大林組・若築建設等</td></tr>
-        <tr style="border-top:1px solid #555;font-weight:bold"><td style="padding:4px">合計</td><td style="text-align:right;padding:4px">8件</td><td style="text-align:right;padding:4px">¥370.99億</td><td style="padding:4px">全件 落札率99%超・随意契約</td></tr>
+        <tr><td style="padding:4px">北関東</td><td style="text-align:right;padding:4px">4件</td><td style="text-align:right;padding:4px">¥158.57億</td><td style="padding:4px">大成建設・大林組・鴻池組・前田建設等</td></tr>
+        <tr style="background:rgba(200,118,168,.15)"><td style="padding:4px"><strong>九州</strong></td><td style="text-align:right;padding:4px"><strong>2件</strong></td><td style="text-align:right;padding:4px"><strong>¥53.62億</strong></td><td style="padding:4px">大林組・若築建設等</td></tr>
+        <tr><td style="padding:4px">南関東</td><td style="text-align:right;padding:4px">1件</td><td style="text-align:right;padding:4px">¥61.22億</td><td style="padding:4px">飛島建設等</td></tr>
+        <tr><td style="padding:4px">沖縄</td><td style="text-align:right;padding:4px">2件</td><td style="text-align:right;padding:4px">¥72.85億</td><td style="padding:4px">大成建設・前田建設工業等</td></tr>
+        <tr style="border-top:1px solid #555;font-weight:bold"><td style="padding:4px">合計</td><td style="text-align:right;padding:4px">11件</td><td style="text-align:right;padding:4px">¥505.04億</td><td style="padding:4px">全件 落札率99%超・随意契約</td></tr>
       </table>
     </div>
 
@@ -2122,26 +1919,21 @@ function closeWelcomeCard(){
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
       <span style="font-size:24px">📌</span>
       <div>
-        <div style="font-size:14px;color:#fff;font-weight:800">注目案件：佐世保R7「設計→技術協力」セット発注 ─ R8 ECI方式の前兆観測</div>
-        <div style="font-size:11px;color:#ffd166;margin-top:2px">旭川(7→8) / 相馬原(7→R10) に続く第3のパイプライン</div>
+        <div style="font-size:14px;color:#fff;font-weight:800">注目案件：佐世保R7「設計→技術協力」の同年度発注</div>
+        <div style="font-size:11px;color:#ffd166;margin-top:2px">九州防衛局の公表資料より</div>
       </div>
     </div>
 
     <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px;font-size:12px;color:#ddd;line-height:1.7">
-      <strong style="color:#5fa8d9">構造：</strong>佐世保基地のR7調達で「施設総合設計」と「技術協力業務」が同年度に発注。落札率はそれぞれ99.9%と100%。北海道・北関東の他事例と同様に、翌年度（R8）に同案件の施工フェーズが ECI方式（技術協力業務対象工事）で随意契約により発注される可能性が高い。
+      <strong style="color:#5fa8d9">構造：</strong>佐世保基地のR7調達で「施設総合設計」と「技術協力業務」が同年度に発注。落札率はそれぞれ99.9%と100%。ほかの局では、技術協力業務の翌年度以降に、同じ施工者と工事の随意契約を結んだ例がある。
     </div>
 
     <div style="background:rgba(20,30,40,.4);border-left:3px solid #5fa8d9;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
       <div style="color:#5fa8d9;font-weight:700;margin-bottom:6px">📊 R7受注内容（既に確定）</div>
-      <div style="padding-left:8px">・<strong style="color:#fff">佐世保(7)施設最適化総合設計 ¥21.10億 / 落札率99.9%</strong>（一般競争入札）</div>
+      <div style="padding-left:8px">・<strong style="color:#fff">佐世保(7)施設最適化総合設計 ¥21.10億 / 落札率99.9%</strong>（随意契約）</div>
       <div style="padding-left:8px;color:#aaa;margin-left:8px">受注JV: 山下設計・八千代エンジニヤリング・車田建築設計事務所・長野総合建築事務所 特定JV</div>
       <div style="padding-left:8px;margin-top:4px">・<strong style="color:#fff">佐世保(7)施設最適化総合設計に係る技術協力業務 ¥0.50億 / 落札率100.0%</strong>（随意契約）</div>
       <div style="padding-left:8px;color:#aaa;margin-left:8px">受注JV: <strong style="color:#fff">五洋建設</strong>・西海建設・上滝・梅村組 特定JV</div>
-    </div>
-
-    <div style="background:rgba(20,30,40,.4);border-left:3px solid #ffd166;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#ffd166;font-weight:700;margin-bottom:4px">⚠️ R8予測（公開データから推定）</div>
-      <div>北海道・北関東のECI事例と同パターンが成立すれば、R8（令和8年度）に「<strong style="color:#fff">佐世保(8)施設最適化整備工事（技術協力業務対象工事）</strong>」として、五洋建設・西海建設等JVが随意契約で受注する可能性。規模は¥数十億級と想定（北関東4件 ¥158億、北海道2件 ¥158億、九州築城 ¥53億の例から）。</div>
     </div>
 
     <div style="font-size:11px;color:#8fa3bf">
@@ -2154,79 +1946,28 @@ function closeWelcomeCard(){
 
 <!-- ===== 📌 横断パターン: 五洋建設 沖縄→九州 ===== -->
 <section style="max-width:1400px;margin:0 auto;padding:0 20px;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif">
-  <div id="cross-bureau-goyo" style="background:linear-gradient(135deg,rgba(70,40,30,.6),rgba(40,25,20,.7));border:2px solid #e89244;border-radius:8px;padding:18px;margin:24px 0">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-      <span style="font-size:24px">🔗</span>
-      <div>
-        <div style="font-size:14px;color:#fff;font-weight:800">横断パターン：五洋建設・大成建設の沖縄JV参加企業が九州で計¥425億規模を受注</div>
-        <div style="font-size:11px;color:#ffd166;margin-top:2px">「沖縄シュワブJVがそのまま九州案件を受注」というパターンが、データで確認される</div>
-      </div>
-    </div>
-
-    <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px;font-size:12px;color:#ddd;line-height:1.7">
-      <strong style="color:#e89244">構造：</strong>沖縄防衛局のシュワブ（辺野古）造成工事JVの主要構成員（大成建設・五洋建設・東洋建設・若築建設等）が、九州防衛局の佐世保桟橋・築城護岸・大分火薬庫・春日隊舎などの大型案件にも同種のJV構成で参加し、九州R7だけで <strong style="color:#fff">合計¥425.78億</strong> を受注している。
-    </div>
-
-    <div style="background:rgba(40,25,20,.4);border-left:3px solid #e89244;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#e89244;font-weight:700;margin-bottom:6px">📊 沖縄JV参加企業の九州R7受注実績</div>
-      <table style="width:100%;font-size:11px;color:#ddd;border-collapse:collapse;margin-top:4px">
-        <tr style="background:rgba(80,60,40,.3)"><th style="text-align:left;padding:4px">企業</th><th style="text-align:right;padding:4px">九州R7落札</th><th style="text-align:right;padding:4px">累積額</th><th style="text-align:left;padding:4px">最大案件</th></tr>
-        <tr><td style="padding:4px"><strong style="color:#fff">五洋建設</strong></td><td style="text-align:right;padding:4px">3件</td><td style="text-align:right;padding:4px">¥147.73億</td><td style="padding:4px">佐世保(7)崎辺桟橋新設(その1) ¥110.93億</td></tr>
-        <tr><td style="padding:4px"><strong style="color:#fff">大成建設</strong></td><td style="text-align:right;padding:4px">1件</td><td style="text-align:right;padding:4px">¥110.93億</td><td style="padding:4px">佐世保(7)崎辺桟橋新設(その1)（五洋建設と共同）</td></tr>
-        <tr><td style="padding:4px"><strong style="color:#fff">若築建設</strong></td><td style="text-align:right;padding:4px">4件</td><td style="text-align:right;padding:4px">¥97.02億</td><td style="padding:4px">築城(7)ECIその2 ¥44.30億、築城北護岸 ¥26.40億</td></tr>
-        <tr><td style="padding:4px"><strong style="color:#fff">東洋建設</strong></td><td style="text-align:right;padding:4px">3件</td><td style="text-align:right;padding:4px">¥69.35億</td><td style="padding:4px">佐世保(7)崎辺桟橋新設(その2) ¥30.35億</td></tr>
-        <tr><td style="padding:4px">西松建設</td><td style="text-align:right;padding:4px">1件</td><td style="text-align:right;padding:4px">¥16.45億</td><td style="padding:4px">大分(7)火薬庫新設(その2)</td></tr>
-        <tr><td style="padding:4px">青木あすなろ建設</td><td style="text-align:right;padding:4px">1件</td><td style="text-align:right;padding:4px">¥10.45億</td><td style="padding:4px">佐賀(7)宿舎新設造成</td></tr>
-        <tr style="border-top:1px solid #555;font-weight:bold"><td style="padding:4px">合計</td><td style="text-align:right;padding:4px">13件</td><td style="text-align:right;padding:4px">¥451.93億</td><td style="padding:4px">九州R7総額¥913億の <strong>49.5%</strong></td></tr>
-      </table>
-    </div>
-
-    <div style="background:rgba(40,25,20,.4);border-left:3px solid #e89244;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#e89244;font-weight:700;margin-bottom:4px">💡 沖縄シュワブJVとの共通性</div>
-      <div>沖縄シュワブ（Ｒ７）造成工事(1工区) ¥368.5億の落札JV：<strong style="color:#fff">大成建設・五洋建設・國場組</strong></div>
-      <div>九州佐世保(7)崎辺桟橋新設(その1) ¥110.93億の落札JV：<strong style="color:#fff">五洋建設・大成建設・西海建設</strong></div>
-      <div style="margin-top:4px">→ 大成建設+五洋建設のコンビが、沖縄(辺野古造成)と九州(佐世保桟橋)で同一構成で受注している。海上土木の大型案件における安定的なパートナーシップが観測される。</div>
-    </div>
-
-    <div style="background:rgba(40,30,20,.4);border-left:3px solid #ffd166;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
-      <div style="color:#ffd166;font-weight:700;margin-bottom:4px">⚠️ 留意事項</div>
-      <div>・上記JV参加・受注はすべて一般競争入札またはR6設計フェーズに基づく随意契約の結果である</div>
-      <div>・大成建設・五洋建設・東洋建設・若築建設は防衛省海上土木の常連であり、それぞれの能力・実績による正当な受注である</div>
-      <div>・本データは「人脈や談合を示唆するもの」ではなく、海上土木分野における大手ゼネコンの全国展開を可視化したもの</div>
-    </div>
-
-    <div style="font-size:11px;color:#8fa3bf">
-      <strong style="color:#ccc">出典：</strong><br>
-      ・<a href="https://www.mod.go.jp/rdb/okinawa/yosan-keiyaku/nyusatsu/index.html" target="_blank" rel="noopener" style="color:#e89244;text-decoration:underline">沖縄防衛局 入札契約結果ページ</a>
-      <br>・<a href="https://www.mod.go.jp/rdb/kyushu/contract/construction/kyushu/kekka2025_1kouji/index.html" target="_blank" rel="noopener" style="color:#e89244;text-decoration:underline">九州防衛局R7工事_調達部 入札結果ページ</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 📌 注目案件: 九州R7 OB再就職先5社の受注¥146億 ===== -->
-<section style="max-width:1400px;margin:0 auto;padding:0 20px;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif">
   <div id="kyushu-ob-cross" style="background:linear-gradient(135deg,rgba(40,50,30,.6),rgba(25,30,20,.7));border:2px solid #9fb670;border-radius:8px;padding:18px;margin:24px 0">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
       <span style="font-size:24px">📌</span>
       <div>
-        <div style="font-size:14px;color:#fff;font-weight:800">注目案件：九州R7で防衛省OB再就職先5社が ¥146億受注（16.0%）</div>
-        <div style="font-size:11px;color:#ffd166;margin-top:2px">他局の防衛省幹部OBの再就職先企業が、九州案件で大型受注を獲得している</div>
+        <div style="font-size:14px;color:#fff;font-weight:800">参考：防衛省OBの再就職先として公表された5社の九州R7受注（合計¥146.12億）</div>
+        <div style="font-size:11px;color:#ffd166;margin-top:2px">金額には共同企業体（JV）で受注した分の全額を含む</div>
       </div>
     </div>
 
     <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px;font-size:12px;color:#ddd;line-height:1.7">
-      <strong style="color:#9fb670">構造：</strong>北海道・北関東の各防衛局幹部OBの再就職先となった企業が、九州防衛局R7調達でも合計 <strong style="color:#fff">¥146.12億（九州R7総額の16.0%）</strong> を受注している。地方防衛局を横断する「OB×受注」構造が観測される。
+      <strong style="color:#9fb670">構造：</strong>再就職先として公表された5社の、九州防衛局R7調達での受注は、合計 <strong style="color:#fff">¥146.12億（九州R7総額の16.0%）</strong>。15件はすべて一般競争入札で、再就職と受注に関係があることを示す資料は確認していない。
     </div>
 
     <div style="background:rgba(25,30,20,.4);border-left:3px solid #9fb670;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
       <div style="color:#9fb670;font-weight:700;margin-bottom:6px">📊 OB再就職先企業の九州R7受注</div>
       <table style="width:100%;font-size:11px;color:#ddd;border-collapse:collapse">
-        <tr style="background:rgba(80,90,60,.3)"><th style="text-align:left;padding:4px">企業</th><th style="text-align:right;padding:4px">落札</th><th style="text-align:right;padding:4px">累積額</th><th style="text-align:left;padding:4px">関連OB（一次資料リンク）</th></tr>
-        <tr><td style="padding:4px"><strong style="color:#fff">東洋建設</strong></td><td style="text-align:right;padding:4px">3件</td><td style="text-align:right;padding:4px">¥69.35億</td><td style="padding:4px">石倉 三良 R5.11.1（北海道防衛局長→常務理事）<br><a href="https://www.mod.go.jp/j/presiding/saishushoku/pdf/050401-060331.pdf" target="_blank" rel="noopener" style="color:#9fb670;text-decoration:underline;font-size:10px">→ 内閣官房R5年度公表PDF（別紙2 第90番）</a></td></tr>
-        <tr><td style="padding:4px"><strong style="color:#fff">ダイダン</strong></td><td style="text-align:right;padding:4px">3件</td><td style="text-align:right;padding:4px">¥59.80億</td><td style="padding:4px">小野 明雄 R5.7.3（北関東防衛局調達部長→技術本部理事）<br><a href="https://www.mod.go.jp/j/presiding/saishushoku/pdf/050401-060331.pdf" target="_blank" rel="noopener" style="color:#9fb670;text-decoration:underline;font-size:10px">→ 内閣官房R5年度公表PDF（別紙2 第76番）</a></td></tr>
-        <tr><td style="padding:4px">鹿島道路</td><td style="text-align:right;padding:4px">2件</td><td style="text-align:right;padding:4px">¥9.23億</td><td style="padding:4px">杉山 真人 R5.12.1（防衛省大臣官房施設監→技師長）<br><a href="https://www.mod.go.jp/j/presiding/saishushoku/pdf/050401-060331.pdf" target="_blank" rel="noopener" style="color:#9fb670;text-decoration:underline;font-size:10px">→ 内閣官房R5年度公表PDF</a></td></tr>
-        <tr><td style="padding:4px">大日本ダイヤコンサル</td><td style="text-align:right;padding:4px">4件</td><td style="text-align:right;padding:4px">¥7.27億</td><td style="padding:4px">土門 栄文 R5.7.1（帯広防衛支局長→技師長）<br><a href="https://www.mod.go.jp/j/presiding/saishushoku/pdf/050401-060331.pdf" target="_blank" rel="noopener" style="color:#9fb670;text-decoration:underline;font-size:10px">→ 内閣官房R5年度公表PDF</a></td></tr>
-        <tr><td style="padding:4px">(株)オオバ</td><td style="text-align:right;padding:4px">3件</td><td style="text-align:right;padding:4px">¥0.47億</td><td style="padding:4px">坪倉 幹男 R5.6.1（北関東防衛局企画部長→営業本部顧問）<br><a href="https://www.mod.go.jp/j/presiding/saishushoku/pdf/050401-060331.pdf" target="_blank" rel="noopener" style="color:#9fb670;text-decoration:underline;font-size:10px">→ 内閣官房R5年度公表PDF</a></td></tr>
+        <tr style="background:rgba(80,90,60,.3)"><th style="text-align:left;padding:4px">企業</th><th style="text-align:right;padding:4px">落札</th><th style="text-align:right;padding:4px">累積額</th></tr>
+        <tr><td style="padding:4px"><strong style="color:#fff">東洋建設</strong></td><td style="text-align:right;padding:4px">3件</td><td style="text-align:right;padding:4px">¥69.35億</td></tr>
+        <tr><td style="padding:4px"><strong style="color:#fff">ダイダン</strong></td><td style="text-align:right;padding:4px">3件</td><td style="text-align:right;padding:4px">¥59.80億</td></tr>
+        <tr><td style="padding:4px">鹿島道路</td><td style="text-align:right;padding:4px">2件</td><td style="text-align:right;padding:4px">¥9.23億</td></tr>
+        <tr><td style="padding:4px">大日本ダイヤコンサル</td><td style="text-align:right;padding:4px">4件</td><td style="text-align:right;padding:4px">¥7.27億</td></tr>
+        <tr><td style="padding:4px">(株)オオバ</td><td style="text-align:right;padding:4px">3件</td><td style="text-align:right;padding:4px">¥0.47億</td></tr>
         <tr style="border-top:1px solid #555;font-weight:bold"><td style="padding:4px">合計</td><td style="text-align:right;padding:4px">15件</td><td style="text-align:right;padding:4px">¥146.12億</td><td style="padding:4px">九州R7総額の <strong>16.0%</strong></td></tr>
       </table>
     </div>
@@ -2234,9 +1975,8 @@ function closeWelcomeCard(){
     <div style="background:rgba(40,30,20,.4);border-left:3px solid #ffd166;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
       <div style="color:#ffd166;font-weight:700;margin-bottom:4px">⚠️ 留意事項</div>
       <div>・本届出はすべて法令（自衛隊法第65条の11第6項）に基づき公表されたものであり、再就職そのものに違法性はない</div>
-      <div>・上記企業の九州R7案件はすべて「一般競争入札」「公募型プロポーザル方式」など競争的方式によるものを含む（一部、随意契約も含む）</div>
-      <div>・「人脈や談合を示唆するもの」ではなく、防衛省OB再就職先が全国の防衛局案件に登場している事実を可視化したもの</div>
-      <div>・氏名は内閣官房により公表されている情報（一次資料リンク併記済み）</div>
+      <div>・上記15件の契約方式は、すべて一般競争入札</div>
+      <div>・再就職者のいない会社との比較はしていないので、この金額が多いか少ないかは判断できない</div>
     </div>
 
     <div style="font-size:11px;color:#8fa3bf">
@@ -6140,23 +5880,6 @@ function renderModLowerPanelLikeMlit(){
 }
 
 
-// 再就職セクションの該当カードへスクロール + ハイライト
-function jumpToReempCard(event){
-  event.preventDefault();
-  var target = document.getElementById('reemp-ochiai-ide');
-  if(!target) return false;
-  target.scrollIntoView({behavior:'smooth', block:'center'});
-  // 一瞬パルスハイライト
-  target.style.transition = 'box-shadow 0.6s, transform 0.6s';
-  target.style.boxShadow = '0 0 0 4px rgba(255,107,107,0.9), 0 0 30px rgba(255,107,107,0.6)';
-  target.style.transform = 'scale(1.02)';
-  setTimeout(function(){
-    target.style.boxShadow = '0 0 0 0 rgba(255,107,107,0)';
-    target.style.transform = 'scale(1)';
-  }, 1500);
-  return false;
-}
-
 const OKINAWA_R7_DEEP = {"total_r7_amount":2484.45,"total_r7_cases":276,"categories":[{"category":"🌊 辺野古関連 (シュワブ)","cases":49,"amount_oku":1228.68,"sample_projects":[{"project":"シュワブ（Ｒ７）通信施設新設機械工事","amount":6.93},{"project":"シュワブ（Ｒ７）伐採等工事（その２）","amount":3.1227},{"project":"シュワブ（Ｒ７）環境整備工事（その２）","amount":1.2419}]},{"category":"⚔️ 自衛隊・南西諸島防衛","cases":100,"amount_oku":979.45,"sample_projects":[{"project":"那覇港湾（7）浚渫工事","amount":17.4963},{"project":"空自那覇（７）施設最適化整備工事（技術協力業務対象工事）","amount":11.5665},{"project":"北部（７）隊舎新設機械その他工事","amount":8.8}]},{"category":"🇺🇸 その他米軍施設","cases":54,"amount_oku":181.63,"sample_projects":[{"project":"嘉手納飛行場周辺（７）撫育管理工事（１工区）","amount":0.1551},{"project":"嘉手納飛行場周辺（７）撫育管理工事（２工区）","amount":0.1551},{"project":"瑞慶覧一部返還地（７）物件撤去工事","amount":0.2002}]},{"category":"🔧 その他施設整備","cases":21,"amount_oku":62.44,"sample_projects":[{"project":"トリイ（Ｒ７）保安施設新設建築工事","amount":2.871},{"project":"牧補（Ｒ７）工場改修機械その他工事","amount":31.35},{"project":"勝連（７）宿舎新設建築その他工事","amount":6.38}]},{"category":"📋 調査・コンサル業務","cases":52,"amount_oku":32.25,"sample_projects":[{"project":"陸自那覇外（７）測量等調査","amount":0.167},{"project":"陸自宮古島外(７)土質調査","amount":0.1982},{"project":"陸自宮古島（７）保管庫新設建築設計","amount":0.2015}]}],"class_distribution":{"大手":{"amount":905.07,"cases":48,"companies_count":20,"pct":36.43},"その他":{"amount":502.15,"cases":178,"companies_count":129,"pct":20.21},"地元":{"amount":1077.24,"cases":171,"companies_count":63,"pct":43.36}},"single_vs_jv":{"single":{"その他":{"amount":175.42,"cases":97},"地元":{"amount":220.33,"cases":93},"大手":{"amount":36.43,"cases":4}},"jv":{"大手":{"amount":868.64,"cases":44},"その他":{"amount":326.73,"cases":81},"地元":{"amount":856.91,"cases":78}}},"top_companies":[{"company":"國場組","amount":306.29499999999996,"cases":9,"jv_cases":9,"single_cases":0,"methods":["一般競争入札","随意契約"],"kinds":["工事"],"class":"地元","max_score":11},{"company":"大成建設","amount":202.9964,"cases":4,"jv_cases":4,"single_cases":0,"methods":["一般競争入札","随意契約"],"kinds":["工事"],"class":"大手","max_score":12},{"company":"屋部土建","amount":172.7198,"cases":13,"jv_cases":11,"single_cases":2,"methods":["一般競争入札","随意契約"],"kinds":["工事"],"class":"地元","max_score":12},{"company":"大林組","amount":150.3664,"cases":4,"jv_cases":4,"single_cases":0,"methods":["一般競争入札"],"kinds":["工事"],"class":"大手","max_score":4},{"company":"五洋建設","amount":145.33569999999997,"cases":4,"jv_cases":4,"single_cases":0,"methods":["一般競争入札"],"kinds":["工事"],"class":"大手","max_score":4},{"company":"東洋建設","amount":99.4217,"cases":3,"jv_cases":3,"single_cases":0,"methods":["一般競争入札"],"kinds":["工事"],"class":"大手","max_score":4},{"company":"鴻池組","amount":65.0047,"cases":4,"jv_cases":4,"single_cases":0,"methods":["一般競争入札"],"kinds":["工事"],"class":"大手","max_score":5},{"company":"仲程土建","amount":65.0047,"cases":4,"jv_cases":4,"single_cases":0,"methods":["一般競争入札"],"kinds":["工事"],"class":"地元","max_score":5},{"company":"前田建設工業","amount":53.051,"cases":5,"jv_cases":5,"single_cases":0,"methods":["一般競争入札","随意契約"],"kinds":["工事"],"class":"大手","max_score":11},{"company":"内盛産業","amount":45.8434,"cases":6,"jv_cases":5,"single_cases":1,"methods":["一般競争入札"],"kinds":["工事"],"class":"地元","max_score":4},{"company":"大成設備工業","amount":45.8156,"cases":3,"jv_cases":1,"single_cases":2,"methods":["一般競争入札"],"kinds":["工事"],"class":"その他","max_score":5},{"company":"太田建設","amount":38.004,"cases":2,"jv_cases":2,"single_cases":0,"methods":["一般競争入札"],"kinds":["工事"],"class":"地元","max_score":4},{"company":"いであ沖縄支社","amount":32.571,"cases":3,"jv_cases":0,"single_cases":3,"methods":["公募型プロポーザル"],"kinds":["業務"],"class":"地元","max_score":10},{"company":"太名嘉組","amount":31.8462,"cases":6,"jv_cases":5,"single_cases":1,"methods":["一般競争入札"],"kinds":["工事"],"class":"地元","max_score":4},{"company":"奥村組","amount":31.152,"cases":1,"jv_cases":1,"single_cases":0,"methods":["随意契約"],"kinds":["工事"],"class":"大手","max_score":9},{"company":"上門工業","amount":31.152,"cases":1,"jv_cases":1,"single_cases":0,"methods":["随意契約"],"kinds":["工事"],"class":"地元","max_score":9},{"company":"大勝建設九州支店","amount":29.095,"cases":2,"jv_cases":0,"single_cases":2,"methods":["一般競争入札"],"kinds":["工事"],"class":"大手","max_score":4},{"company":"北勝建設","amount":28.5002,"cases":5,"jv_cases":4,"single_cases":1,"methods":["一般競争入札","随意契約"],"kinds":["工事"],"class":"地元","max_score":12},{"company":"仲本工業","amount":27.4499,"cases":4,"jv_cases":4,"single_cases":0,"methods":["一般競争入札"],"kinds":["工事"],"class":"地元","max_score":4},{"company":"大米建設","amount":26.875500000000002,"cases":7,"jv_cases":5,"single_cases":2,"methods":["一般競争入札"],"kinds":["工事"],"class":"地元","max_score":4},{"company":"仲本建設","amount":25.795899999999996,"cases":4,"jv_cases":4,"single_cases":0,"methods":["一般競争入札"],"kinds":["工事"],"class":"地元","max_score":4},{"company":"國和設備工業","amount":24.6939,"cases":3,"jv_cases":0,"single_cases":3,"methods":["一般競争入札"],"kinds":["工事"],"class":"その他","max_score":8},{"company":"新日本空調","amount":22.2365,"cases":2,"jv_cases":2,"single_cases":0,"methods":["一般競争入札","随意契約"],"kinds":["工事"],"class":"大手","max_score":12},{"company":"三栄工業","amount":22.2365,"cases":2,"jv_cases":2,"single_cases":0,"methods":["一般競争入札","随意契約"],"kinds":["工事"],"class":"その他","max_score":12},{"company":"沖電工","amount":22.155299999999997,"cases":4,"jv_cases":1,"single_cases":3,"methods":["一般競争入札","随意契約"],"kinds":["工事"],"class":"地元","max_score":12},{"company":"大成設備","amount":21.4115,"cases":1,"jv_cases":1,"single_cases":0,"methods":["一般競争入札"],"kinds":["工事"],"class":"その他","max_score":8},{"company":"万代設備","amount":21.4115,"cases":1,"jv_cases":1,"single_cases":0,"methods":["一般競争入札"],"kinds":["工事"],"class":"その他","max_score":8},{"company":"安藤","amount":20.955,"cases":2,"jv_cases":2,"single_cases":0,"methods":["一般競争入札"],"kinds":["工事"],"class":"その他","max_score":4},{"company":"与儀組","amount":20.427,"cases":1,"jv_cases":1,"single_cases":0,"methods":["随意契約"],"kinds":["工事"],"class":"地元","max_score":11},{"company":"共和産業","amount":19.921,"cases":2,"jv_cases":1,"single_cases":1,"methods":["一般競争入札"],"kinds":["工事"],"class":"地元","max_score":4}],"idea_pattern":[{"business_name":"シュワブ水域生物等調査","r6":{"year":"R6","project":"シュワブ（Ｒ６）水域生物等調査","amount":14.46,"rate":99.89,"method":"公募型プロポーザル"},"r7":{"year":"R7","project":"シュワブ（Ｒ７）水域生物等調査","amount":17.215,"rate":99.96,"method":"公募型プロポーザル"},"total":31.675},{"business_name":"シュワブジュゴン監視等業務","r6":{"year":"R6","project":"シュワブ（Ｒ６）ジュゴン監視等業務","amount":12.87,"rate":99.79,"method":"公募型プロポーザル"},"r7":{"year":"R7","project":"シュワブ（Ｒ７）ジュゴン監視等業務","amount":14.168,"rate":99.99,"method":"公募型プロポーザル"},"total":27.037999999999997},{"business_name":"シュワブ底生動物等移動業務","r6":{"year":"R6","project":"シュワブ（Ｒ６）底生動物等移動業務","amount":0.78,"rate":98.66,"method":"公募型プロポーザル"},"r7":{"year":"R7","project":"シュワブ（Ｒ７）底生動物等移動業務","amount":1.188,"rate":99.35,"method":"公募型プロポーザル"},"total":1.968},{"business_name":"シュワブ環境保全業務","r6":{"year":"R6","project":"シュワブ（Ｒ６）環境保全業務","amount":0.74,"rate":99.91,"method":"公募型プロポーザル"},"r7":{"year":"R7","project":"シュワブ（Ｒ７）環境保全業務","amount":0.7645,"rate":98.96,"method":"公募型プロポーザル"},"total":1.5045},{"business_name":"沖縄訓練場土質調査","r6":{"year":"R6","project":"沖縄訓練場（６）土質調査","amount":0.91,"rate":77.64,"method":"一般競争入札"},"r7":null,"total":0.91},{"business_name":"空自那覇土質調査","r6":{"year":"R6","project":"空自那覇（６）土質調査","amount":0.12,"rate":78.21,"method":"一般競争入札"},"r7":null,"total":0.12},{"business_name":"与那国土質調査","r6":{"year":"R6","project":"与那国（６）土質調査","amount":0.11,"rate":85.93,"method":"一般競争入札"},"r7":null,"total":0.11}]};
 
 function renderOkinawaR7DeepPanel(){
@@ -6311,13 +6034,6 @@ function renderOkinawaR7DeepPanel(){
   html += '辺野古環境関連業務（水域生物・ジュゴン・環境保全・底生動物）4種類すべてが2年連続でいであ沖縄支社に発注。R7では金額が増額（インフレ補正を超える可能性あり）。「プロポーザル方式＝技術提案重視」のはずだが落札率99%超が連発、実質単独応札の可能性。';
   html += '<br>一方、土質調査は一般競争（落札率77〜85%）で他社と競合 → 環境業務とは構造が完全に異なる。';
   html += '<br><strong style="color:#ff6b6b">▶ 確認すべき一次資料</strong>：プロポーザル評価委員構成、技術提案評価基準、過去の応札者数、防衛省/沖縄防衛局OBの再就職有無。';
-  html += '</div>';
-  
-  // 再就職セクションへのリンクボタン
-  html += '<div style="margin-top:14px;padding:14px;background:linear-gradient(135deg,rgba(80,30,30,.5),rgba(40,20,30,.6));border:2px solid #ff6b6b;border-radius:8px">';
-  html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:20px">🎯</span><span style="color:#fff;font-weight:800;font-size:13px">OB再就職クロス確認 — 公的記録から1件ヒット</span></div>';
-  html += '<div style="font-size:11px;color:#ccc;line-height:1.6;margin-bottom:10px">内閣官房/防衛省 R4年度公表資料（自衛隊法65条の11第6項届出）の全218件を確認した結果、<strong style="color:#ffd166">海上自衛隊幹部候補生学校副校長 落合 健 氏が R5.2.21 にいであ株式会社へ再就職（主任研究員・防衛大臣援助あり）</strong>の届出を確認。</div>';
-  html += '<a href="#reemp-ochiai-ide" onclick="return jumpToReempCard(event)" style="display:inline-block;padding:10px 18px;background:#ff6b6b;color:#fff;text-decoration:none;border-radius:6px;font-size:12px;font-weight:700;transition:all .2s">→ 該当の再就職届出カードを見る</a>';
   html += '</div>';
   
   html += '</div>';
@@ -6749,23 +6465,23 @@ var CROSS_COMPANIES_R7 = {
        {name:"総務省", oku:65.7, gyomu:"電波監視NEC・関東総合通信局R7等"},
        {name:"厚生労働省", oku:46.1, gyomu:"統計・LAN関連等"},
        {name:"財務省", oku:32.7, gyomu:"財務省行政情報化LAN¥29.01億・行政LAN端末¥2.44億等"}
-     ], alert:true, note:"4省庁全制覇・最強の構造的存在。R5公表5人がNECに集中再就職"},
+     ], alert:true, note:"4省庁すべてで受注"},
     {name:"東芝デジタルソリューションズ株式会社", total_oku:516.15, ministry_count:1,
      ministries:[{name:"厚生労働省", oku:516.15, gyomu:"厚労省LANシステム47都道府県100%随契¥482億等"}],
-     alert:true, note:"厚労省LAN単独独占"},
+     alert:true, note:"厚労省LANなど"},
     {name:"株式会社NTTデータ", total_oku:402.04, ministry_count:3,
      ministries:[
        {name:"デジタル庁", oku:166.3, gyomu:"第二期政府共通プラットフォーム等"},
        {name:"厚生労働省", oku:41.4, gyomu:"労保徴収システムOCR等"},
        {name:"財務省", oku:194.3, gyomu:"官庁会計システム（ADAMS）¥133.9億・運用保守¥33億等"}
-     ], alert:true, note:"財務省官庁会計の心臓部を独占"},
+     ], alert:true, note:"財務省の官庁会計システムなど"},
     {name:"富士通株式会社", total_oku:322.63, ministry_count:4,
      ministries:[
        {name:"デジタル庁", oku:32.2, gyomu:"GSS関連・東京センチュリーJV"},
        {name:"総務省", oku:16.8, gyomu:"総務省統計関連等"},
        {name:"厚生労働省", oku:74.2, gyomu:"厚労省システム¥74億等"},
        {name:"財務省", oku:199.5, gyomu:"予算編成支援システム8次¥80億・財務省理財局更改¥40億等26件"}
-     ], alert:true, note:"4省庁全制覇・財務省ITインフラ完全ロックイン"},
+     ], alert:true, note:"4省庁すべてで受注"},
     {name:"NTT東日本", total_oku:149.70, ministry_count:1,
      ministries:[{name:"デジタル庁", oku:149.70, gyomu:"GSS関連¥145億等"}], alert:false, note:""},
     {name:"KDDI株式会社", total_oku:144.50, ministry_count:2,
@@ -6805,7 +6521,7 @@ var CROSS_COMPANIES_R7 = {
      note:"NTTデータ+東日本+コミュニケーションズ。デジタル庁・厚労省・財務省にまたがる。"},
     {name:"富士通グループ", total_oku:340.63,
      parts:[{n:"富士通株式会社", oku:322.63}, {n:"富士通ネットワークソリューションズ", oku:18.00}],
-     note:"本体（4省庁全制覇）+ ネットワーク子会社。"}
+     note:"本体（4省庁すべてで受注）+ ネットワーク子会社。"}
   ],
   totals: {ministries_total:4504, top4_it:1938.16, top4_pct:43.0, top7_it:2206.95, top7_pct:49.0}
 };
@@ -6821,7 +6537,7 @@ function renderCrossCompanies() {
   var d = CROSS_COMPANIES_R7;
   var h = '';
   h += '<div style="background:rgba(255,90,90,0.08);border:1px solid #c44;border-radius:8px;padding:20px 24px;margin-top:36px;">';
-  h += '<h2 style="color:#ff8080;font-size:22px;margin:0 0 6px 0;">🏢 政府御用企業ランキング（R7主要4省庁・IT系）</h2>';
+  h += '<h2 style="color:#ff8080;font-size:22px;margin:0 0 6px 0;">🏢 受注額の多い企業（R7主要4省庁・IT系）</h2>';
   h += '<div style="color:#bbb;font-size:13px;margin-bottom:18px;line-height:1.6;">省庁ごとに見えなかった「単一企業の総受注額」を横串で集計。デジタル庁・総務省・厚労省・財務省の合計¥' + d.totals.ministries_total + '億のうち、<strong style="color:#ffd966;">IT上位7社で¥' + d.totals.top7_it.toFixed(0) + '億（' + d.totals.top7_pct + '%）</strong>を占める構造。</div>';
   
   h += '<h3 style="color:#ffcc66;font-size:15px;margin:20px 0 8px 0;">▼ 個別企業 Top 12（IT省庁横断）</h3>';
@@ -6952,6 +6668,8 @@ var STAGE2_DATA = {
 };
 
 function renderStage2() {
+  return; // 個人名と受注額を並べる表示は2026-12-27に停止
+
   var sec = document.getElementById('stage2-ob-revenue-section');
   if (!sec) return;
   var yearSelect = document.querySelector('select');
@@ -7099,8 +6817,8 @@ document.addEventListener('DOMContentLoaded', function(){
 <section id="stage2-phase2-rv-section" style="max-width:1400px;margin:24px auto 0;padding:0 20px;">
 <!-- Stage 2 Phase 2 RV: R6→R7 受注変化 -->
 <div style="background:rgba(120,180,220,0.06);border:1px solid #4a7090;border-radius:8px;padding:22px 26px;margin-top:24px;">
-  <h2 style="color:#7ec8ff;font-size:22px;margin:0 0 4px 0;">📈 OB×受注追跡：R6→R7 受注額変化（同一省庁単位）</h2>
-  <div style="color:#bbb;font-size:13px;margin-bottom:16px;line-height:1.6;">OB入社時期と受注額変化の対応を可視化。<strong style="color:#ffcc66;">相関の可視化であり、因果関係は主張しません</strong>。</div>
+  <h2 style="color:#7ec8ff;font-size:22px;margin:0 0 4px 0;">📈 再就職先の会社の受注額：R6→R7（同一省庁単位）</h2>
+  <div style="color:#bbb;font-size:13px;margin-bottom:16px;line-height:1.6;">公表された再就職先の会社と、その会社の年度ごとの受注額を並べた表です。<strong style="color:#ffcc66;">両者に関係があることを示すものではありません</strong>。金額は原本と再照合していない参考値です（2026年12月27日時点）。</div>
   
   <div style="background:rgba(0,0,0,0.25);border-radius:6px;padding:12px 16px;margin-bottom:18px;border-left:3px solid #ffcc66;">
     <div style="color:#ffcc66;font-size:11px;font-weight:600;margin-bottom:4px;">📄 データ範囲</div>
@@ -7117,7 +6835,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <div>
           <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:2px;">東芝DS × 厚生労働省</div>
-          <div style="color:#888;font-size:11px;">OB配置なし（公表上）</div>
+          <div style="color:#888;font-size:11px;">再就職の公表なし</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span style="font-size:10px;color:#888;">R6</span>
@@ -7138,14 +6856,14 @@ document.addEventListener('DOMContentLoaded', function(){
           <div style="color:#e8dab0;line-height:1.5;margin:3px 0;font-size:11px;">• 厚労省LAN ¥481.61億</div>
         </div>
       </div>
-      <div style="margin-top:8px;color:#888;font-size:11px;font-style:italic;line-height:1.5;">▸ OBなしでも倍率は発生。既存独占構造のシグナル。</div>
+      <div style="margin-top:8px;color:#888;font-size:11px;font-style:italic;line-height:1.5;">▸ 再就職の公表がない会社でも、大型契約の年は金額が大きく増える。</div>
     </div>
 
     <div style="background:rgba(0,0,0,0.3);border:1px solid #7ec8ff;border-radius:6px;padding:14px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <div>
           <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:2px;">NTTデータ × 財務省</div>
-          <div style="color:#888;font-size:11px;">池田克史（警視庁副総監）2023-12 入社</div>
+          <div style="color:#888;font-size:11px;">再就職の公表あり（2023年12月）</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span style="font-size:10px;color:#888;">R6</span>
@@ -7166,14 +6884,14 @@ document.addEventListener('DOMContentLoaded', function(){
           <div style="color:#e8dab0;line-height:1.5;margin:3px 0;font-size:11px;">• 財務省ADAMS等の財務省単体受注</div>
         </div>
       </div>
-      <div style="margin-top:8px;color:#888;font-size:11px;font-style:italic;line-height:1.5;">▸ 2023-12 入社後、R6（〜2025-03）はまだ小規模、R7（2025-04〜）で12倍に。</div>
+      <div style="margin-top:8px;color:#888;font-size:11px;font-style:italic;line-height:1.5;"></div>
     </div>
 
     <div style="background:rgba(0,0,0,0.3);border:1px solid #7ec8ff;border-radius:6px;padding:14px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <div>
           <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:2px;">NEC × 財務省</div>
-          <div style="color:#888;font-size:11px;">諏訪園健司（関税局長）2023-12 等 4人入社</div>
+          <div style="color:#888;font-size:11px;">再就職の公表あり（2023年12月など4人）</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span style="font-size:10px;color:#888;">R6</span>
@@ -7191,17 +6909,17 @@ document.addEventListener('DOMContentLoaded', function(){
         </div>
         <div style="background:rgba(255,200,100,0.05);border:1px solid rgba(255,200,100,0.15);border-radius:4px;padding:10px;">
           <div style="color:#ffcc66;font-size:11px;font-weight:600;margin-bottom:5px;">R7 主要案件</div>
-          <div style="color:#e8dab0;line-height:1.5;margin:3px 0;font-size:11px;">• 関税局システム ¥29億（100%随契LAN）</div>
+          <div style="color:#e8dab0;line-height:1.5;margin:3px 0;font-size:11px;">• 関税局システム ¥29億（随意契約）</div>
         </div>
       </div>
-      <div style="margin-top:8px;color:#888;font-size:11px;font-style:italic;line-height:1.5;">▸ 関税局長OB入社直後、関税局システムで100%随契独占。</div>
+      <div style="margin-top:8px;color:#888;font-size:11px;font-style:italic;line-height:1.5;"></div>
     </div>
 
     <div style="background:rgba(0,0,0,0.3);border:1px solid #7ec8ff;border-radius:6px;padding:14px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <div>
           <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:2px;">富士通 × 財務省</div>
-          <div style="color:#888;font-size:11px;">大石吉彦（警視総監）2023-04 入社 等2人</div>
+          <div style="color:#888;font-size:11px;">再就職の公表あり（2023年4月など2人）</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span style="font-size:10px;color:#888;">R6</span>
@@ -7222,30 +6940,28 @@ document.addEventListener('DOMContentLoaded', function(){
           <div style="color:#e8dab0;line-height:1.5;margin:3px 0;font-size:11px;">• 継続案件 + 拡大</div>
         </div>
       </div>
-      <div style="margin-top:8px;color:#888;font-size:11px;font-style:italic;line-height:1.5;">▸ 2023-04 早期入社、R6 から既に大規模、R7 で更に倍増。</div>
+      <div style="margin-top:8px;color:#888;font-size:11px;font-style:italic;line-height:1.5;"></div>
     </div>
 
   </div>
   
   <div style="margin-top:16px;padding:12px 14px;background:rgba(0,0,0,0.25);border-radius:6px;">
-    <div style="color:#7ec8ff;font-size:13px;font-weight:600;margin-bottom:6px;">🤖 観察（時系列対応の可視化）</div>
+    <div style="color:#7ec8ff;font-size:13px;font-weight:600;margin-bottom:6px;">この表の読み方</div>
     <div style="color:#ddd;font-size:12px;line-height:1.7;">
-      ・<strong style="color:#ffcc66;">2023-12 入社組</strong>（諏訪園・池田）→ R6（〜2025-03）にはほぼ効果なし、R7（2025-04〜）で本格化<br>
-      ・<strong style="color:#ffcc66;">2023-04 入社組</strong>（大石）→ R6 から既に大規模、R7 で更に倍増<br>
-      ・<strong style="color:#ffcc66;">OB不在の東芝DS</strong> → OBがいなくても倍率は発生。既存独占構造の独立シグナル。
+      年度ごとの金額は、大型の更新契約があるかどうかで大きく変わる。再就職の公表がない東芝DSでも5.3倍になっており、金額の増減から再就職との関係は読み取れない。
     </div>
     <div style="margin-top:8px;color:#888;font-size:11px;font-style:italic;line-height:1.6;">
-      OB入社時期と受注額変化の時系列が部分的に一致するが、これは相関の可視化であり、因果関係を示すものではない。受注決定には予算サイクル・案件規模・技術要件など複数要因が関与する。
+      受注の決定には予算サイクル・案件規模・技術要件など複数要因が関与する。
     </div>
   </div>
 </div>
 
   <!-- ▼ 経産省OB×経産省受注（R5-R7・R5公表データ）-->
   <div style="margin-top:24px;padding-top:24px;border-top:1px dashed #444;">
-    <h3 style="color:#ffcc66;font-size:16px;margin:0 0 8px 0;">📈 経産省OB×経産省受注（R5-R7 3年集計）NEW</h3>
+    <h3 style="color:#ffcc66;font-size:16px;margin:0 0 8px 0;">📈 経産省出身者の再就職先と、経産省との契約額（R5-R7）</h3>
     <div style="color:#bbb;font-size:13px;margin-bottom:16px;line-height:1.6;">
       内閣人事局R5公表データ（経産省OB6名の再就職先）× 経産省本省R5-R7契約2,438件。<br>
-      <strong style="color:#ffcc66;">業務領域とOB再就職先のリンクを可視化</strong>。受注順に上位を表示。
+      <strong style="color:#ffcc66;">再就職先の会社の受注額を並べたもので、関係を示すものではありません</strong>。受注順に上位を表示。
     </div>
     
     <div style="display:flex;flex-direction:column;gap:12px;">
@@ -7253,7 +6969,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <div>
           <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:2px;">NEC × 経済産業省</div>
-          <div style="color:#888;font-size:11px;">経産審議官（事務次官級）×2（R5公表データ）</div>
+          <div style="color:#888;font-size:11px;">再就職の公表あり（2人）</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span style="font-size:10px;color:#888;">R5</span>
@@ -7287,7 +7003,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <div>
           <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:2px;">デロイトトーマツコンサル × 経済産業省</div>
-          <div style="color:#888;font-size:11px;">経産事務次官（R5公表データ）</div>
+          <div style="color:#888;font-size:11px;">再就職の公表あり（1人）</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span style="font-size:10px;color:#888;">R5</span>
@@ -7321,7 +7037,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <div>
           <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:2px;">日立製作所 × 経済産業省</div>
-          <div style="color:#888;font-size:11px;">経産審議官（事務次官級）×2（R5公表データ）</div>
+          <div style="color:#888;font-size:11px;">再就職の公表あり（2人）</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span style="font-size:10px;color:#888;">R5</span>
@@ -7355,18 +7071,18 @@ document.addEventListener('DOMContentLoaded', function(){
     
     <div style="margin-top:10px;padding:10px 14px;background:rgba(0,0,0,0.2);border:1px dashed #555;border-radius:6px;color:#999;font-size:12px;line-height:1.6;">
       <strong style="color:#bbb;">📋 受注なし/極小（R5-R7）：</strong>IHI、川崎重工業、日立建機<br>
-      <span style="color:#888;font-size:11px;">→ 経産省OBが配置されていても、業務領域がIT系でない企業は経産省本省契約に登場しない。OB再就職と業務領域のリンクを示唆。</span>
+      <span style="color:#888;font-size:11px;">→ 再就職の公表がある会社でも、経産省本省との契約がほとんどない例がある。</span>
     </div>
     
     <div style="margin-top:16px;padding:12px 14px;background:rgba(0,0,0,0.25);border-radius:6px;">
-      <div style="color:#7ec8ff;font-size:13px;font-weight:600;margin-bottom:6px;">🤖 構造的観察</div>
+      <div style="color:#7ec8ff;font-size:13px;font-weight:600;margin-bottom:6px;">集計の結果</div>
       <div style="color:#ddd;font-size:12px;line-height:1.7;">
         ・<strong style="color:#ffcc66;">IT系3社（NEC・デロイト・日立）</strong>= 経産省受注あり（¥61.6億・3年計）<br>
         ・<strong style="color:#ffcc66;">重工業3社（IHI・川崎重工・日立建機）</strong>= 経産省本省受注ほぼゼロ<br>
-        ・経産省→IT系企業のパイプライン構造化、業務領域とリンク
+        ・会社の事業分野が違うため、受注額の差から再就職の影響は読み取れない
       </div>
       <div style="margin-top:8px;color:#888;font-size:11px;font-style:italic;line-height:1.6;">
-        OB再就職と受注の対応関係は構造の可視化であり、因果関係を示すものではない。技術要件・予算サイクル・案件規模など複数要因が関与する。
+        受注の決定には技術要件・予算サイクル・案件規模など複数要因が関与する。
       </div>
     </div>
     
@@ -7957,77 +7673,21 @@ function renderStage2Phase2() {
   var year = ys && ys.value ? parseInt(ys.value) : 2025;
   if (year !== 2025) { sec.style.display = 'none'; return; }
   sec.style.display = 'block';
-
   var d = STAGE2_PHASE2_DATA;
-  var h = '';
-  h += '<div style="background:rgba(120,180,220,0.06);border:1px solid #4a7090;border-radius:8px;padding:22px 26px;margin-top:24px;">';
-  h += '<h2 style="color:#7ec8ff;font-size:22px;margin:0 0 4px 0;">📊 OB配置 × 省庁横断（Stage 2 Phase 2：' + d.title + '）</h2>';
-  h += '<div style="color:#bbb;font-size:13px;margin-bottom:16px;line-height:1.6;">' + d.description + '<strong style="color:#ffcc66;"> 相関の可視化であり、因果関係は主張しません</strong>。</div>';
-
-  h += '<div style="background:rgba(0,0,0,0.25);border-radius:6px;padding:14px 18px;margin-bottom:20px;">';
-  h += '<div style="color:#ffcc66;font-size:14px;font-weight:600;margin-bottom:10px;">▼ 全体サマリー（R5年度公表 = 2023年4月～2024年3月のOB再就職）</div>';
-  h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">';
-  h += '<div style="text-align:center;"><div style="font-size:22px;color:#ff8888;font-weight:700;">' + d.total_obs + '人</div><div style="color:#aaa;font-size:11px;">主要受注企業へのOB</div></div>';
-  h += '<div style="text-align:center;"><div style="font-size:22px;color:#7ec8ff;font-weight:700;">¥' + d.total_r7_oku.toFixed(0) + '億</div><div style="color:#aaa;font-size:11px;">R7関連受注総額</div></div>';
+  var h = '<div style="background:rgba(120,180,220,0.06);border:1px solid #4a7090;border-radius:8px;padding:22px 26px;margin-top:24px;">';
+  h += '<h2 style="color:#7ec8ff;font-size:20px;margin:0 0 6px 0;">👥 国家公務員の再就職先（令和5年度公表分・17社29人）</h2>';
+  h += '<div style="color:#bbb;font-size:13px;line-height:1.7;margin-bottom:14px;">国が法律に基づいて公表した再就職の届出から、大手企業などへの29人分を会社ごとに並べたものです。再就職は届出をして公表されたもので、違法性や、会社の受注との関係を示すものではありません。</div>';
   d.sectors.forEach(function(s){
-    h += '<div style="text-align:center;"><div style="font-size:14px;color:' + s.color + ';font-weight:600;">' + s.icon + ' ' + s.name + '</div><div style="color:#ddd;font-size:13px;">' + s.total_obs + '人 / ¥' + s.total_r7_oku.toFixed(0) + '億</div></div>';
-  });
-  h += '</div></div>';
-
-  d.sectors.forEach(function(s){
-    h += '<div style="margin-bottom:24px;">';
-    h += '<div style="color:' + s.color + ';font-size:16px;font-weight:700;margin-bottom:6px;">' + s.icon + ' ' + s.name + '：OB ' + s.total_obs + '人 / R7受注 ¥' + s.total_r7_oku.toFixed(1) + '億</div>';
-    if (s.data_note) {
-      h += '<div style="color:#f4a261;font-size:11px;margin-bottom:10px;background:rgba(244,162,97,0.08);border-left:3px solid #f4a261;padding:6px 10px;border-radius:0 4px 4px 0;line-height:1.5;">' + s.data_note + '</div>';
-    }
-    h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;">';
+    h += '<div style="color:#ffcc66;font-size:13px;font-weight:600;margin:14px 0 6px;">' + s.icon + ' ' + s.name + '</div>';
+    h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;">';
     s.companies.forEach(function(c){
-      h += '<div style="background:rgba(0,0,0,0.3);border:1px solid ' + c.color_dim + ';border-radius:6px;padding:14px;">';
-      h += '<div style="color:' + c.color + ';font-size:15px;font-weight:700;margin-bottom:2px;">' + c.name + '</div>';
-      h += '<div style="color:#888;font-size:11px;margin-bottom:10px;">OB ' + c.obs.length + '人 ｜ R7受注 ¥' + c.total_r7_oku.toFixed(2) + '億' + (c.ministry_count > 0 ? '（' + c.ministry_count + '省庁制覇）' : '（4省庁R7外）') + '</div>';
-      // グループ法人の注記
-      if (c.is_group) {
-        h += '<div style="color:#f4a261;font-size:10px;font-style:italic;margin-bottom:8px;padding:5px 8px;background:rgba(244,162,97,0.08);border-left:2px solid #f4a261;border-radius:0 3px 3px 0;line-height:1.4;">⚠ OBが入った法人と4省庁R7受注法人は同一グループ内の別法人。並列開示。</div>';
-      }
-      h += '<div style="color:#ffcc66;font-size:11px;font-weight:600;margin:6px 0 4px;">▼ OB入社（R5年度公表）</div>';
-      c.obs.forEach(function(ob){
-        h += '<div style="font-size:11px;margin:4px 0;line-height:1.5;background:rgba(0,0,0,0.2);padding:5px 8px;border-radius:3px;">';
-        h += '<span style="color:#7ec8ff;font-weight:600;">' + ob.date + '</span> <span style="color:#ff9999;font-weight:600;">' + ob.name + '</span>';
-        h += '<div style="color:#aaa;margin-top:2px;">元職：' + ob.prev + '</div>';
-        h += '<div style="color:#fff;margin-top:1px;">→ ' + ob.pos + '</div>';
-        h += '</div>';
-      });
-      if (!c.ministries || c.ministries.length === 0) {
-        h += '<div style="color:#888;font-size:11px;font-style:italic;margin:10px 0 4px;padding:6px 8px;background:rgba(244,162,97,0.06);border-left:2px solid #f4a261;border-radius:0 3px 3px 0;">▼ R7受注データ：4省庁R7（デジタル庁・総務省・厚労省・財務省）外</div>';
-      } else {
-        var label = c.is_group ? '▼ R7受注内訳（グループ内別法人・該当 ' + c.ministries.length + ' 省庁 / 全 4 省庁中）' : '▼ R7受注内訳（該当 ' + c.ministries.length + ' 省庁 / 全 4 省庁中）';
-        h += '<div style="color:#ffcc66;font-size:11px;font-weight:600;margin:10px 0 4px;">' + label + '</div>';
-        var maxOku = Math.max.apply(null, c.ministries.map(function(m){return m.oku;}));
-        c.ministries.forEach(function(m){
-          var pct = maxOku > 0 ? (m.oku / maxOku * 100) : 0;
-          h += '<div style="font-size:11px;margin:3px 0;display:flex;align-items:center;gap:6px;">';
-          h += '<div style="width:70px;color:#ddd;">' + m.name + '</div>';
-          h += '<div style="flex:1;height:10px;background:rgba(255,255,255,0.05);border-radius:2px;overflow:hidden;"><div style="background:' + c.color + ';height:100%;width:' + Math.max(pct, 1) + '%;"></div></div>';
-          h += '<div style="width:65px;text-align:right;color:' + c.color + ';font-weight:600;">¥' + m.oku.toFixed(1) + '億</div>';
-          h += '</div>';
-        });
-      }
+      h += '<div style="background:rgba(0,0,0,0.3);border:1px solid #30363d;border-radius:6px;padding:12px;"><div style="color:#fff;font-size:13px;font-weight:700;margin-bottom:6px;">' + c.name + '（' + c.obs.length + '人）</div>';
+      c.obs.forEach(function(o){ h += '<div style="color:#bbb;font-size:11px;line-height:1.6;margin-bottom:6px;">' + o.date + '　<span style="color:#ddd;">' + o.name + '</span><br>' + o.prev + ' → ' + o.pos + '</div>'; });
       h += '</div>';
     });
-    h += '</div></div>';
+    h += '</div>';
   });
-
-  h += '<div style="background:rgba(230,57,70,0.08);border:1px solid #5a2c2c;border-radius:6px;padding:14px 18px;margin-top:16px;">';
-  h += '<div style="color:#ff8888;font-size:14px;font-weight:600;margin-bottom:8px;">▼ 構造的特徴（4つの発見）</div>';
-  h += '<ol style="color:#ddd;font-size:12px;line-height:1.7;padding-left:20px;">';
-  h += '<li><strong style="color:#ffcc66;">警察庁系がIT 3社に集中</strong>：富士通SEVP（警視総監）、NTTデータ顧問+NTT東日本特別参与（警視庁副総監・両社兼任）</li>';
-  h += '<li><strong style="color:#ffcc66;">経済産業省系が6社に分散</strong>：経産審議官×2 → NEC・日立、経産事務次官 → デロイト、エネ庁次長 → IHI、官房付 → 川崎重工、中企業庁 → 日立建機</li>';
-  h += '<li><strong style="color:#ffcc66;">NEC の業務対応が完全一致</strong>：経産審議官→Corporate SEVP→デジタル庁¥552.9億 / 関税局長→顧問→財務省¥29億（100%随契LAN）/ 航空管制課長→エアロスペース部門</li>';
-  h += '<li><strong style="color:#ffcc66;">全員 2023年（R5年度）入社</strong>：Stage 2 Phase 1（東洋建設・いであ・オオバ）と完全同時期。Phase 1 が氷山の一角だったことが判明</li>';
-  h += '</ol></div>';
-
-  h += '<div style="margin-top:14px;font-size:11px;color:#888;line-height:1.6;">📄 <strong>一次資料</strong>：<a href="' + d.source_url + '" target="_blank" style="color:#7ec8ff;">内閣官房内閣人事局 国家公務員法第106条の25第2項に基づく国家公務員の再就職状況の公表（令和5年4月1日～令和6年3月31日分）</a><br>受注データ：各省庁 公共調達適正化情報公表 月次Excel</div>';
-  h += '</div>';
+  h += '<div style="margin-top:14px;font-size:11px;color:#888;">出典：<a href="' + d.source_url + '" target="_blank" rel="noopener" style="color:#7ec8ff;">内閣人事局 国家公務員の再就職状況の公表（令和5年度分）</a></div></div>';
   sec.innerHTML = h;
 }
 document.addEventListener('DOMContentLoaded', function(){
