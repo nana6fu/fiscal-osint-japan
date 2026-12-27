@@ -78,7 +78,7 @@ footer p{margin:0 0 8px;max-width:60em}
 <main class="w" id="main" aria-live="polite"></main>
 <footer><div class="w">
   <p>役所が公表した契約の一覧を、このサイトで集めて並べたものです。会社や役所を評価するものではなく、不正や違法を示すものでもありません。随意契約は、競争入札をせずに相手と契約する方法で、法令で認められています。</p>
-  <p>金額は契約した額で、実際に支払った額とは限りません。何年もかかる契約は、全部の期間の額です。</p>
+  <p>金額は契約した額で、実際に支払った額とは限りません。何年もかかる契約では、全部の期間の額が書かれていることがあります。</p>
   <p id="fchk"></p>
   <p>誤りを見つけた方は <a href="https://x.com/FiscalOSINT_JP">X（@FiscalOSINT_JP）</a> へ。　元のデータ：<a href="datasets/">CSV</a>（CC0）　運営：SN0W8ALL LLC</p>
 </div></footer>
@@ -86,7 +86,7 @@ footer p{margin:0 0 8px;max-width:60em}
 // 以前の入口（今は detail.html）の目印つきリンクで来た人を、同じ場所へ送る
 if(/^#(nav-|kyushu-|reemp|cross-|stage2)/.test(location.hash)) location.replace("detail.html"+location.hash);
 </script>
-<script src="data/auto/top.js"></script>
+<script src="data/auto/top_fy2026.js"></script>
 <script>
 (function(){
 var T=window.FOJ_TOP||{years:{}}, YS=Object.keys(T.years).sort().reverse(), M=document.getElementById("main"), Q=document.getElementById("q");
@@ -101,7 +101,7 @@ function st(){var o={};location.hash.slice(1).split("&").forEach(function(p){var
 function link(o){return "#"+["y","q","c","o"].filter(function(k){return o[k]&&!(k==="y"&&o.y===YS[0]);}).map(function(k){return k+"="+encodeURIComponent(o[k]);}).join("&");}
 var S={};
 function load(y,cb){ if(S[y]) return cb(S[y]); M.innerHTML='<p class="back">契約の一覧を読み込んでいます。</p>';
-  var s=document.createElement("script"); s.src="data/auto/search_fy"+y+".js?"+encodeURIComponent(T.checked||"");
+  var s=document.createElement("script"); s.src="data/auto/search_fy"+y+".js?"+encodeURIComponent(T.years[y].checked||"");
   s.onload=function(){var d=window.FOJ_S&&FOJ_S[y]; if(!d) return s.onerror(); var off=T.years[y].offices;
     d.off=off; d.co.forEach(function(c){c.k=N(c[0]);c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+off[r[0]].name+"|"+r[3]);}); S[y]=d; cb(d);};
   s.onerror=function(){M.innerHTML='<p class="note">契約の一覧を読み込めませんでした。通信を確かめて、もう一度ページを開いてください。</p>';};
@@ -130,7 +130,7 @@ function list(box,d,R,o,hideCo,hideOff,ws){
 function cos(d,R,o,max,ws,solo){ // 会社ごとの表
   var g={}; R.forEach(function(r){var c=d.co[r[1]]; if(c[0].charAt(0)==="（") return; var x=g[r[1]]||(g[r[1]]={c:c,n:0,a:0}); x.n++; x.a+=r[4]||0;});
   var A=Object.keys(g).map(function(k){return g[k];}).sort(function(a,b){return (solo?a.c[2]-b.c[2]:0)||b.a-a.a||b.n-a.n;});
-  return {n:A.length,h:'<ul class="led">'+A.slice(0,max).map(function(x){return '<li><a class="row" href="'+link({y:o.y,c:x.c.key})+'"><span class="n">'+hl(x.c[0],ws)+'<span class="s">'+C(x.n)+'件'+(x.c[2]?"、共同で受けた契約":"")+'</span></span><span class="y'+(x.a?"":" no")+'">'+(x.a?yen(x.a):"合計額の記載なし")+'</span></a></li>';}).join("")+"</ul>"};
+  return {n:A.length,h:'<ul class="led">'+A.slice(0,max).map(function(x){return '<li><a class="row" href="'+link({y:o.y,c:x.c.key})+'"><span class="n">'+hl(x.c[0],ws)+'<span class="s">'+C(x.n)+'件'+(x.c[2]?"、相手が複数の契約":"")+'</span></span><span class="y'+(x.a?"":" no")+'">'+(x.a?yen(x.a):"合計額の記載なし")+'</span></a></li>';}).join("")+"</ul>"};
 }
 var dl=function(A){return '<dl class="sum">'+A.map(function(a){return "<div><dt>"+a[0]+"</dt><dd>"+a[1]+"</dd></div>";}).join("")+"</dl>";};
 function spanTxt(t){return t.span[0]+"〜"+t.span[1].replace(/^\d+年/,function(y){return t.span[0].indexOf(y)===0?"":y;})+"に公表された分";}
@@ -154,25 +154,25 @@ function search(o){ load(o.y,function(d){
   var ci={}; d.co.forEach(function(c,i){if(hit(c.k))ci[i]=1;}); var R=d.r.filter(function(r){return hit(r.k);}), RC=d.r.filter(function(r){return ci[r[1]];});
   if(!R.length){M.innerHTML='<h2>「'+E(o.q)+'」は見つかりませんでした</h2><p>会社名の一部だけにするか、「株式会社」を取って試してください。収録しているのは'+o.y+'年度の'+C(d.r.length)+'件で、'+d.off.length+'か所の役所の分です。</p><p><a href="#">最初の画面に戻る</a></p>';return;}
   var x=cos(d,RC,o,12,ws,true), jv=RC.length, JR=R.filter(function(r){return d.co[r[1]][2];});
-  M.innerHTML='<h2>「'+E(o.q)+'」で見つかった契約</h2>'+dl([["件数",C(R.length)+"<small>件</small>"],["金額の分かる契約の合計",yen(sum(R))]])+(JR.length?'<p class="lead">このうち'+C(JR.length)+'件・'+yen(sum(JR)).replace(/<\/?small>/g,"")+'は、いくつかの会社が共同で受けた契約（共同企業体、JV）です。金額は全社分で、1社ごとの取り分は公表資料では分かりません。</p>':"")+'<div class="ctl">'+yearSel(o)+'</div>'+(jv?'<h2>名前の合う会社・団体</h2><p class="lead">押すと、その会社の契約だけが出ます。'+(x.n>12?C(x.n)+"の会社・団体のうち12を表示しています。残りは下の契約の一覧にあります。1社で受けたものを先に並べています。":"")+'</p>'+x.h:"")+'<h2>契約</h2><p class="lead">契約の名前・相手・役所のどれかに言葉が入っているものです。押すと、くわしい内容と出典が出ます。</p><div id="ls"></div>';
+  M.innerHTML='<h2>「'+E(o.q)+'」で見つかった契約</h2>'+dl([["件数",C(R.length)+"<small>件</small>"],["金額の分かる契約の合計",yen(sum(R))]])+(JR.length?'<p class="lead">このうち'+C(JR.length)+'件・'+yen(sum(JR)).replace(/<\/?small>/g,"")+'は、相手が複数の会社の契約（共同企業体、JVなど）です。金額は全社分で、1社ごとの取り分は公表資料では分かりません。</p>':"")+'<div class="ctl">'+yearSel(o)+'</div>'+(jv?'<h2>名前の合う会社・団体</h2><p class="lead">押すと、その会社の契約だけが出ます。'+(x.n>12?C(x.n)+"の会社・団体のうち12を表示しています。残りは下の契約の一覧にあります。1社で受けたものを先に並べています。":"")+'</p>'+x.h:"")+'<h2>契約</h2><p class="lead">契約の名前・相手・役所のどれかに言葉が入っているものです。押すと、くわしい内容と出典が出ます。</p><div id="ls"></div>';
   list($("ls"),d,R,o,false,false,ws); bindYear(o); }); }
 // ---- 会社
 function company(o){ load(o.y,function(d){
   var i=-1; d.co.some(function(c,j){if(c.key===o.c){i=j;return true;}return false;}); if(i<0){M.innerHTML='<h2>'+o.y+'年度の収録分には、この会社の契約がありません</h2><div class="ctl">'+yearSel(o)+'</div><p><a href="#">最初の画面に戻る</a></p>';bindYear(o);return;}
   var c=d.co[i],R=d.r.filter(function(r){return r[1]===i;}),A=R.filter(function(r){return r[4]!=null;}),z=R.filter(function(r){return r[5];}).length,g={};
   R.forEach(function(r){var x=g[r[0]]||(g[r[0]]={n:0,a:0});x.n++;x.a+=r[4]||0;}); var K=Object.keys(g).sort(function(a,b){return g[b].a-g[a].a;}),mx=Math.max(1,g[K[0]].a);
-  var core=N(c[0]).replace(/株式会社|\(株\)|\(有\)|有限会社|一般社団法人|一般財団法人|公益社団法人|公益財団法人|\(一社\)|\(一財\)|\(公社\)|\(公財\)/g,""), J=c[2]||core.length<3?[]:d.r.filter(function(r){var x=d.co[r[1]];return x[2]&&x.k.replace(/株式会社|\(株\)/g,"").split(/[・,、\/]|共同|特定|jv/).indexOf(core)>=0;});
-  M.innerHTML='<a class="back" href="javascript:history.back()">前の画面に戻る</a><h2 style="margin-top:8px;font-size:26px">'+E(c[0])+'</h2><p class="lead">'+E(spanTxt(T.years[o.y]))+(c[1]?'。法人番号 '+c[1]:"")+(c[2]?"。いくつかの会社が共同で受けた契約":"")+'</p>'+dl([["受けた契約",C(R.length)+"<small>件</small>"],[A.length<R.length?"金額の分かる"+C(A.length)+"件の合計":"合計",A.length?yen(sum(R)):"<small>記載なし</small>"],["契約の方法","<small>競争入札</small>"+C(R.length-z)+" <small>随意契約</small>"+C(z)]])+'<div class="ctl">'+yearSel(o)+'</div><h2>どの役所から</h2><ul class="led">'+K.map(function(k){return '<li><a class="row" href="'+link({y:o.y,o:d.off[k].id})+'"><span class="n">'+E(d.off[k].name)+'<span class="s">'+C(g[k].n)+'件</span><span class="bar"><i style="width:'+(g[k].a/mx*100).toFixed(1)+'%"></i></span></span><span class="y'+(g[k].a?"":" no")+'">'+(g[k].a?yen(g[k].a):"合計額の記載なし")+'</span></a></li>';}).join("")+'</ul>'+(J.length?'<p class="note">このほかに、名前の入った共同企業体の契約が'+C(J.length)+'件、合計'+yen(sum(J)).replace(/<\/?small>/g,"")+'あります。この会社の取り分は公表資料では分からないので、上の数字には入れていません。<a href="'+link({y:o.y,q:c[0].replace(/^(株式会社|\(株\))|(株式会社|\(株\))$/g,"")+" 共同"})+'">共同企業体の契約を見る</a></p>':"")+'<h2>契約の一覧</h2><div id="ls"></div>';
+  var core=N(c[0]).replace(/株式会社|\(株\)|\(有\)|有限会社|一般社団法人|一般財団法人|公益社団法人|公益財団法人|\(一社\)|\(一財\)|\(公社\)|\(公財\)/g,""), J=c[2]||core.length<3?[]:d.r.filter(function(r){var x=d.co[r[1]];return x[2]&&x.k.replace(/株式会社|\(株\)/g,"").split(/[・,、\/]|共同|特定|jv/).map(function(z){return z.replace(/一般社団法人|一般財団法人|公益社団法人|公益財団法人|有限会社|合同会社|\(有\)/g,"");}).indexOf(core)>=0;});
+  M.innerHTML='<a class="back" href="javascript:history.back()">前の画面に戻る</a><h2 style="margin-top:8px;font-size:26px">'+E(c[0])+'</h2><p class="lead">'+E(spanTxt(T.years[o.y]))+(c[1]?'。法人番号 '+c[1]:"")+(c[2]?"。相手が複数の会社の契約":"")+'</p>'+dl([["受けた契約",C(R.length)+"<small>件</small>"],[A.length<R.length?"金額の分かる"+C(A.length)+"件の合計":"合計",A.length?yen(sum(R)):"<small>記載なし</small>"],["契約の方法","<small>競争入札</small>"+C(R.length-z)+" <small>随意契約</small>"+C(z)]])+'<div class="ctl">'+yearSel(o)+'</div><h2>どの役所から</h2><ul class="led">'+K.map(function(k){return '<li><a class="row" href="'+link({y:o.y,o:d.off[k].id})+'"><span class="n">'+E(d.off[k].name)+'<span class="s">'+C(g[k].n)+'件</span><span class="bar"><i style="width:'+(g[k].a/mx*100).toFixed(1)+'%"></i></span></span><span class="y'+(g[k].a?"":" no")+'">'+(g[k].a?yen(g[k].a):"合計額の記載なし")+'</span></a></li>';}).join("")+'</ul>'+(J.length?'<p class="note">このほかに、名前の入った、相手が複数の契約が'+C(J.length)+'件、合計'+yen(sum(J)).replace(/<\/?small>/g,"")+'あります。この会社の取り分は公表資料では分からないので、上の数字には入れていません。<a href="'+link({y:o.y,q:c[0].replace(/^(株式会社|\(株\))|(株式会社|\(株\))$/g,"")})+'">名前で探し直す</a></p>':"")+'<h2>契約の一覧</h2><div id="ls"></div>';
   list($("ls"),d,R,o,true,false); bindYear(o); document.title=c[0]+" | Fiscal OSINT Japan"; }); }
 // ---- 役所
 function office(o){ load(o.y,function(d){
   var i=-1; d.off.some(function(x,j){if(x.id===o.o){i=j;return true;}return false;}); if(i<0){M.innerHTML='<h2>'+o.y+'年度には、この役所の収録がありません</h2><p><a href="#">最初の画面に戻る</a></p>';return;}
   var f=d.off[i],R=d.r.filter(function(r){return r[0]===i;}),A=R.filter(function(r){return r[4]!=null;}),z=R.filter(function(r){return r[5];}).length,x=cos(d,R,o,10);
-  M.innerHTML='<a class="back" href="#">最初の画面に戻る</a><h2 style="margin-top:8px;font-size:26px">'+E(f.name)+'</h2><p class="lead">'+E(f.last)+'分まで。<a href="'+E(f.page)+'" target="_blank" rel="noopener">公表ページ</a>の一覧から集計し、'+E(f.checked)+'に確認しました。</p>'+dl([["契約",C(R.length)+"<small>件</small>"],[A.length<R.length?"金額の分かる"+C(A.length)+"件の合計":"合計",yen(sum(R))],["契約の方法","<small>競争入札</small>"+C(R.length-z)+" <small>随意契約</small>"+C(z)]])+'<div class="ctl">'+yearSel(o)+'<a href="detail.html?y='+o.y+'&m='+encodeURIComponent(f.id)+'">月ごとの表を見る</a></div><h2>契約の相手</h2><p class="lead">'+C(x.n)+'の会社・団体のうち、金額の大きい10です。</p>'+x.h+'<h2>契約の一覧</h2><div id="ls"></div>';
+  M.innerHTML='<a class="back" href="#">最初の画面に戻る</a><h2 style="margin-top:8px;font-size:26px">'+E(f.name)+'</h2><p class="lead">'+E(f.last)+'分まで。<a href="'+E(f.page)+'" target="_blank" rel="noopener">公表ページ</a>の一覧から集計しました。'+(f.checked?'最後に確認した日：'+E(f.checked):"")+'</p>'+dl([["契約",C(R.length)+"<small>件</small>"],[A.length<R.length?"金額の分かる"+C(A.length)+"件の合計":"合計",yen(sum(R))],["契約の方法","<small>競争入札</small>"+C(R.length-z)+" <small>随意契約</small>"+C(z)]])+'<div class="ctl">'+yearSel(o)+'<a href="detail.html?y='+o.y+'&m='+encodeURIComponent(f.id)+'">月ごとの表を見る</a></div><h2>契約の相手</h2><p class="lead">'+C(x.n)+'の会社・団体のうち、金額の大きい10です。</p>'+x.h+'<h2>契約の一覧</h2><div id="ls"></div>';
   list($("ls"),d,R,o,false,true); bindYear(o); document.title=f.name+" | Fiscal OSINT Japan"; }); }
 function go(){ var o=st(), v=o.q?"q":o.c?"c":o.o?"o":""; document.title="Fiscal OSINT Japan | 国の契約を調べる"; $("ask").className=v?"ask small":"ask"; Q.value=o.q||""; window.scrollTo(0,0); (v==="q"?search:v==="c"?company:v==="o"?office:home)(o); }
 $("sf").onsubmit=function(e){e.preventDefault(); var v=Q.value.trim(); if(!v){Q.focus();return;} var h=link({y:st().y,q:v}); if(location.hash===h) go(); else location.hash=h; Q.blur();};
-$("fchk").textContent=T.checked?"最後に確認した日："+T.checked:"";
+$("fchk").textContent=YS[0]&&T.years[YS[0]].checked?"最後に確認した日："+T.years[YS[0]].checked:"";
 window.addEventListener("hashchange",go); go();
 })();
 </script>
