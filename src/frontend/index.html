@@ -3,7 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>くわしい表 | Fiscal OSINT Japan</title>
+<title>Fiscal OSINT Japan | 国の契約を調べる</title>
+<script>if(/^#(.*&)?[qcoy]=/.test(location.hash)) location.replace("search.html"+location.hash);</script>
+<meta name="description" content="国の役所が公表した契約を、会社名・工事の名前・地名で検索できます。だれが、どの役所から、いくらで受けたか。毎週自動で更新。">
+<link rel="canonical" href="https://nana6fu.github.io/fiscal-osint-japan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fiscal OSINT Japan">
+<meta property="og:title" content="国の契約を調べる">
+<meta property="og:description" content="会社名や工事の名前を入れると、どの役所から、いくらで受けたかが出ます。役所の公表資料だけで集計。">
+<meta property="og:url" content="https://nana6fu.github.io/fiscal-osint-japan/">
+<meta property="og:image" content="https://nana6fu.github.io/fiscal-osint-japan/assets/og2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FiscalOSINT_JP">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Share+Tech+Mono&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1051,23 +1062,23 @@ body { padding-top: var(--nav-h,110px) !important; }
 <body>
 
 <!-- ▼ 企業横断検索（ボタンは上の帯にある） -->
-<div id="cross-panel" style="display:none;position:fixed;right:20px;bottom:20px;width:360px;max-width:calc(100vw - 40px);max-height:min(560px,calc(100vh - 40px));background:#0a0e1a;border:1px solid #1a3a2a;border-radius:12px;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,0.6);flex-direction:column;overflow:hidden;">
+<div id="cross-panel" style="display:none;position:fixed;right:12px;top:calc(var(--nav-h,110px) + 8px);width:440px;max-width:calc(100vw - 24px);max-height:calc(100dvh - var(--nav-h,110px) - 20px);background:#0a0e1a;border:1px solid #1a3a2a;border-radius:12px;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,0.6);flex-direction:column;overflow:hidden;">
   <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #1a2a1a;background:#0d1729;">
     <div>
-      <div style="font-size:14px;color:#4ade80;font-weight:700;">🔍 企業横断検索</div>
-      <div style="font-size:11px;color:#888;margin-top:2px;">収録した省庁・年度の上位の会社から集計</div>
+      <div style="font-size:14px;color:#4ade80;font-weight:700;">🔍 国の契約を検索</div>
+      <div style="font-size:11px;color:#888;margin-top:2px;">会社名・工事の名前・地名で探せます</div>
     </div>
     <button onclick="toggleCrossBot()" style="background:transparent;color:#888;border:none;cursor:pointer;font-size:20px;line-height:1;font-family:inherit;padding:0 4px;">×</button>
   </div>
   <div style="padding:14px 16px;overflow-y:auto;flex:1;">
     <div style="display:flex;gap:6px;">
-      <input type="text" id="cross-q" maxlength="40" placeholder="例：NEC、富士通、東洋建設"
-        style="flex:1;min-width:0;background:#060e06;border:1px solid #30363d;border-radius:5px;padding:9px 11px;color:#e0e0e0;font-size:13px;font-family:inherit;"
+      <input type="text" id="cross-q" maxlength="40" placeholder="例：五洋建設、清掃、横浜" enterkeyhint="search" aria-label="会社名・工事の名前・地名"
+        style="flex:1;min-width:0;background:#060e06;border:1px solid #30363d;border-radius:5px;padding:9px 11px;color:#e0e0e0;font-size:16px;font-family:inherit;"
         onkeydown="if(event.key==='Enter'){event.preventDefault();runCrossSearch();}">
       <button onclick="runCrossSearch()" id="cross-btn"
-        style="background:#1a3a2a;color:#4ade80;border:1px solid #4ade80;padding:9px 14px;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">集計</button>
+        style="background:#1a3a2a;color:#4ade80;border:1px solid #4ade80;padding:9px 14px;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">調べる</button>
     </div>
-    <div style="margin-top:8px;font-size:11px;color:#666;line-height:1.6;">数字はサイト内データの単純集計（AI非使用）。対象外・無関係な入力にはお答えできません。</div>
+    <div style="margin-top:8px;font-size:11px;color:#666;line-height:1.6;">「沖縄 工事」のように、言葉をスペースで区切ると絞りこめます。質問の文章には答えられません。</div>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;" id="cross-chips"></div>
     <div id="cross-result" style="display:none;margin-top:12px;"></div>
   </div>
@@ -1116,12 +1127,11 @@ function toggleCrossBot(){
         <option value="2006">2006年度（平成18年度）</option>
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
-      <button id="cross-fab" type="button" onclick="toggleCrossBot()">🔍 会社名で検索</button>
-      <span class="nt-ver">v38 / 2026.12.27</span>
+      <button id="cross-fab" type="button" onclick="toggleCrossBot()">🔍 契約を検索</button>
+      <span class="nt-ver">v39 / 2026.12.27</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-    <a href="./" style="color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:5px 10px;border-radius:4px;background:#21406b;border:1px solid #4a8aff;white-space:nowrap;">← 入口へ</a>
     <a href="#nav-ministries" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">📋 省庁別</a>
     <a href="#nav-discretionary" style="color:#ffd700;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#2a2510;border:1px solid #ffd700;white-space:nowrap;font-weight:600;transition:all .15s;">随契の割合</a>
     <a href="#nav-defense" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">👥 OB再就職</a>
@@ -1162,6 +1172,13 @@ function toggleCrossBot(){
 </header>
 
 
+<div id="howto"><b>使い方</b>　上の「🔍 契約を検索」に会社名・工事の名前・地名を入れると、どの役所から、いくらで受けたかが出ます。<span class="hx">試す：<button type="button">五洋建設</button><button type="button">清掃</button><button type="button">横浜</button></span></div>
+<style>
+#howto{padding:12px 24px;border-bottom:1px solid #1e2736;background:#0a1712;color:#c9d1d9;font-size:14px;line-height:1.8}
+#howto b{color:#4ade80}#howto .hx{white-space:nowrap;margin-left:10px;color:#98a4b1}
+#howto button{margin-left:6px;padding:3px 11px;border:1px solid #2c6b48;border-radius:4px;background:#12291e;color:#8ff0b4;font:inherit;font-size:13px;cursor:pointer}#howto button:hover{background:#1c4230}
+@media(max-width:768px){#howto{padding:10px 14px;font-size:13.5px}#howto .hx{display:block;margin:4px 0 0}}
+</style>
 <!-- 👋 初めての方へカード（localStorageで非表示制御） -->
 <style>
 .welcome-card{background:#0a0e1a;border:1px solid #2a2f3e;border-left:4px solid #ffd700;border-radius:8px;padding:20px 24px;margin:20px;position:relative;color:#e0e0e0;line-height:1.7;max-width:1200px}
@@ -6918,5 +6935,41 @@ document.addEventListener("DOMContentLoaded", function(){
   if(x){ var g=x.name.split(" ")[0]; if(document.getElementById("grp-"+g)) toggleGroup(g,true); selectMinistry(x); }
 })();
 </script>
+<!-- 契約の全件検索（data/auto/search_fyYYYY.js。くわしい結果は search.html） -->
+<script>
+(function(){
+var YS=[2026,2025], D={}, wait=null, $=function(i){return document.getElementById(i);}, C=function(n){return Number(n).toLocaleString("ja-JP");};
+var E=function(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});};
+function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
+function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(1)+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
+var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ng;document.body.appendChild(s);});}
+function load(){ if(!wait) wait=Promise.all(YS.map(function(y){return Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
+    var d=FOJ_S[y],of=FOJ_TOP.years[y].offices; d.of=of; d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+of[r[0]].name+"|"+r[3]);}); D[y]=d;});})).catch(function(e){wait=null;throw e;}); return wait; }
+window.runCrossSearch=function(){
+  var q=$("cross-q").value.trim(), box=$("cross-result"); box.style.display="block"; if(!q){box.innerHTML='<div style="color:#98a4b1;font-size:13px">言葉を入れてください。</div>';return;}
+  box.innerHTML='<div style="color:#98a4b1;font-size:13px">探しています…</div>';
+  load().then(function(){
+    var P=q.split(/[\s　]+/).filter(Boolean).slice(0,6).map(function(w){return (AL[w.normalize("NFKC").toLowerCase()]||N(w)).split("|").map(N);}), any=0;
+    var h=YS.map(function(y){var d=D[y],R=d.r.filter(function(r){return P.every(function(p){return p.some(function(x){return r.k.indexOf(x)>=0;});});}); any+=R.length;
+      if(!R.length) return '<div class="xs-y"><b>'+y+'年度</b>　見つかりませんでした</div>';
+      var L=R.slice().sort(function(a,b){return (b[4]||0)-(a[4]||0);}).slice(0,4), u="search.html#"+(y===YS[0]?"":"y="+y+"&")+"q="+encodeURIComponent(q);
+      return '<div class="xs-y"><b>'+y+'年度</b>　'+C(R.length)+'件、<span class="xs-a">'+yen(R.reduce(function(a,r){return a+(r[4]||0);},0))+'</span></div><ul class="xs">'+L.map(function(r){return '<li><span>'+E(r[2])+'<small>'+E(d.co[r[1]][0])+'、'+E(d.of[r[0]].name)+'</small></span><span class="xs-a">'+(r[4]==null?"記載なし":yen(r[4]))+'</span></li>';}).join("")+'</ul><a class="xs-m" href="'+u+'">'+y+'年度の'+C(R.length)+'件をくわしく見る →</a>';}).join("");
+    box.innerHTML=h+'<div class="xs-n">'+(any?'金額は、書かれている分の合計です。共同で受けた契約は全社分の額が入ります。2025年度は一部の役所と月が入っていません。':'会社名の一部だけにするか、「株式会社」を取って試してください。')+'</div>';
+  }).catch(function(){box.innerHTML='<div style="color:#e0a0a0;font-size:13px">契約の一覧を読み込めませんでした。通信を確かめて、もう一度押してください。</div>';});
+};
+$("cross-chips").style.display="none";
+[].forEach.call(document.querySelectorAll("#howto button"),function(b){b.onclick=function(){var p=$("cross-panel"); if(p.style.display==="none"||!p.style.display) p.style.display="flex"; $("cross-q").value=b.textContent; runCrossSearch();};});
+document.addEventListener("keydown",function(e){if(e.key==="Escape") $("cross-panel").style.display="none";});
+})();
+</script>
+<style>
+.xs-y{margin-top:14px;padding-top:12px;border-top:1px solid #1e2736;font-size:15px;color:#f0f6fc}.xs-y:first-child{border-top:0;padding-top:0;margin-top:0}
+.xs-a{color:#ffa657;font-weight:700;white-space:nowrap}
+.xs{list-style:none;margin:6px 0 0;padding:0}.xs li{display:flex;gap:12px;justify-content:space-between;padding:7px 0;border-top:1px solid #151d29;font-size:13px;line-height:1.55;color:#c9d1d9}
+.xs li>span:first-child{overflow-wrap:anywhere;min-width:0}.xs small{display:block;color:#8b98a6;font-size:11.5px}
+.xs-m{display:block;margin-top:8px;padding:9px 12px;border:1px solid #4ade80;border-radius:5px;background:#12291e;color:#8ff0b4;font-size:13px;font-weight:700;text-align:center;text-decoration:none}
+.xs-n{margin-top:12px;color:#8b98a6;font-size:11.5px;line-height:1.7}
+</style>
 </body>
 </html>
