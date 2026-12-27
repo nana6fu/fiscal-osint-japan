@@ -1,0 +1,5 @@
+fiscal_year,plan_type,fiscal_loan_oku,industrial_investment_oku,government_guarantee_oku,total_oku,source_url
+R7,initial,7200,1000,6480,14680,https://www.mof.go.jp/policy/filp/plan/fy2027/r09seifuan/zt001.pdf
+R7,revised,26600,3700,25230,55530,https://www.mof.go.jp/policy/filp/plan/fy2027/r09seifuan/zt001.pdf
+R8,initial,42527,1650,41650,85827,https://www.mof.go.jp/policy/filp/plan/fy2027/r09seifuan/zt001.pdf
+R9,plan,30810,1500,32000,64310,https://www.mof.go.jp/policy/filp/plan/fy2027/r09seifuan/zt001.pdf

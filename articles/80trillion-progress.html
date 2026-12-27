@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>80兆円の対米投資は、いまいくらまで進んだのか | Fiscal OSINT Japan</title>
+<meta name="description" content="日米で合意した5,500億ドル（約80兆円）の対米投資を、財務省・経産省・JBICの公表資料で追う。発表済みは最大1,300億ドル、融資契約の上限額は約110億ドル。来年度の財政投融資は今年度の当初計画より25%少ない。">
+<meta property="og:title" content="80兆円の対米投資は、いまいくらまで進んだのか">
+<meta property="og:description" content="日米で合意した5,500億ドル（約80兆円）の対米投資を、財務省・経産省・JBICの公表資料で追う。発表済みは最大1,300億ドル、融資契約の上限額は約110億ドル。来年度の財政投融資は今年度の当初計画より25%少ない。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nana6fu.github.io/fiscal-osint-japan/articles/80trillion-progress.html">
+<link rel="canonical" href="https://nana6fu.github.io/fiscal-osint-japan/articles/80trillion-progress.html">
+<style>
+:root{--bg:#0a0e1a;--card:#0f1729;--card2:#141d35;--accent:#4ade80;--accent2:#fbbf24;--accent3:#ef4444;--text:#e0e0e0;--muted:#888;--border:#2a2f3e;--link:#60a5fa;}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;line-height:1.85;margin:0;padding:0;font-size:16px;}
+.container{max-width:820px;margin:0 auto;padding:24px 20px 80px;}
+header{padding:20px 0 16px;border-bottom:1px solid var(--border);margin-bottom:32px;}
+header .breadcrumb{font-size:12px;color:var(--muted);margin-bottom:8px;}
+header .breadcrumb a{color:var(--link);text-decoration:none;}
+header .lang-switch{float:right;font-size:12px;color:var(--muted);}
+header .lang-switch a{color:var(--link);text-decoration:none;margin-left:8px;}
+header h1{font-size:26px;font-weight:700;line-height:1.45;margin:16px 0 12px;color:#fff;}
+header .sub{font-size:13px;color:var(--muted);margin-bottom:10px;}
+header .series-badge{display:inline-block;background:#1a3a5a;color:#60a5fa;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;margin-right:8px;}
+header .meta{font-size:12px;color:var(--muted);}
+h2{font-size:22px;font-weight:700;color:#fff;margin:48px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--accent);scroll-margin-top:20px;}
+h3{font-size:18px;font-weight:600;color:var(--accent2);margin:32px 0 12px;}
+h4{font-size:16px;font-weight:600;color:#fff;margin:24px 0 8px;}
+p{margin:0 0 16px;}
+a{color:var(--link);}
+a:hover{text-decoration:underline;}
+.lead{font-size:17px;line-height:1.9;color:#ddd;margin:0 0 24px;padding:16px 20px;background:linear-gradient(135deg,#0d1f2d 0%,#1a2a1a 100%);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;}
+.source-box{background:#0d1729;border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:18px 0;font-size:13px;}
+.source-box .label{color:var(--accent);font-weight:600;font-size:12px;margin-bottom:6px;display:block;}
+.source-box a{display:inline-block;margin-top:4px;font-size:12px;word-break:break-all;}
+.fact-box{background:#1a1410;border-left:4px solid var(--accent2);border-radius:0 6px 6px 0;padding:14px 18px;margin:18px 0;font-size:14px;}
+.fact-box strong{color:var(--accent2);}
+.warning-box{background:#1a1010;border-left:4px solid var(--accent3);border-radius:0 6px 6px 0;padding:14px 18px;margin:18px 0;font-size:14px;}
+.warning-box strong{color:var(--accent3);}
+.quote{background:#0d1729;border-left:4px solid var(--muted);padding:12px 18px;margin:16px 0;font-style:normal;color:#bbb;font-size:14px;}
+.quote .attribution{display:block;font-size:12px;color:var(--muted);margin-top:8px;text-align:right;}
+.bs-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:13px;background:#0d1729;border-radius:6px;overflow:hidden;}
+.bs-table th{background:#1a2a4a;color:#fff;padding:10px 12px;text-align:left;font-weight:600;border-bottom:2px solid var(--accent);}
+.bs-table td{padding:10px 12px;border-bottom:1px solid var(--border);}
+.bs-table .num{text-align:right;font-family:Menlo,Monaco,monospace;}
+.bs-table tr:last-child td{border-bottom:none;}
+.bs-table tr.total td{background:#1a2a3a;font-weight:600;}
+.cap{font-size:11px;color:var(--muted);margin-top:4px;}
+.score-A{color:#22c55e;font-weight:700;}
+.score-B{color:#84cc16;font-weight:700;}
+.score-C{color:#eab308;font-weight:700;}
+.score-D{color:#f97316;font-weight:700;}
+.score-E{color:#ef4444;font-weight:700;}
+.score-F{color:#991b1b;font-weight:700;}
+.toc{background:#0d1729;border:1px solid var(--border);border-radius:6px;padding:18px 24px;margin:24px 0 40px;font-size:14px;}
+.toc h3{margin:0 0 12px;font-size:14px;color:var(--accent);border:none;}
+.toc ol{margin:0;padding-left:20px;color:#bbb;}
+.toc li{margin:4px 0;}
+.toc a{color:#bbb;text-decoration:none;}
+.toc a:hover{color:var(--link);}
+.divider{border-top:1px dashed var(--border);margin:40px 0;}
+.author-note{background:linear-gradient(135deg,#1a1410 0%,#0d1729 100%);border:1px solid var(--accent2);border-radius:6px;padding:16px 20px;margin:32px 0;font-size:13px;color:#ddd;}
+.author-note strong{color:var(--accent2);}
+.layer-box{background:#0d1729;border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin:14px 0;}
+.layer-box h4{margin:0 0 8px;color:#fff;font-size:15px;}
+.layer-box .num-big{font-size:18px;font-weight:700;color:var(--accent2);}
+.layer-box .pm{font-size:14px;color:var(--accent3);}
+footer{border-top:1px solid var(--border);margin-top:60px;padding:24px 0;font-size:12px;color:var(--muted);text-align:center;}
+footer a{color:var(--link);}
+.ai-block{background:linear-gradient(135deg,#0d1f2d 0%,#1a2a1a 100%);border:1px solid var(--accent);border-radius:8px;padding:18px 20px;margin:24px 0;}
+.ai-block h4{color:var(--accent);margin:0 0 10px;font-size:14px;}
+.ai-block .ai-btn{display:inline-block;background:#1a3a2a;color:var(--accent);border:1px solid var(--accent);padding:8px 14px;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer;margin:4px;font-family:inherit;transition:all .15s;}
+.ai-block .ai-btn:hover{background:#2a5a3a;}
+.ai-result{display:none;background:#0a0e1a;border-radius:6px;padding:16px 18px;margin-top:12px;font-size:13px;line-height:1.8;white-space:pre-wrap;}
+.ai-result.show{display:block;}
+.ai-result .ai-title{color:var(--accent);font-size:13px;font-weight:600;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.ai-loading{color:var(--muted);font-size:12px;}
+@media (max-width:600px){
+  .container{padding:16px 14px 60px;}
+  header h1{font-size:21px;}
+  h2{font-size:19px;}
+  h3{font-size:16px;}
+  .bs-table{font-size:12px;}
+  .bs-table th,.bs-table td{padding:8px 6px;}
+}
+.tbl{overflow-x:auto;}details{margin:20px 0;}summary{cursor:pointer;color:var(--link);}.bs-table td{vertical-align:top;}ul{padding-left:22px;}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="breadcrumb"><a href="../index.html">← Fiscal OSINT Japan</a> / <a href="./index.html">記事一覧</a></div>
+<h1>80兆円の対米投資は、いまいくらまで進んだのか<br>— 融資契約の上限は5,500億ドルの約2%。来年度の資金枠は減る計画</h1>
+<div class="sub">発表済みは最大1,300億ドル、融資契約の上限は約110億ドル。財務省と経産省、JBICの公表資料で、枠と契約を分けて数える。</div>
+<div class="meta"><span class="series-badge">📚 シリーズ「対米資金フロー」</span>2026年12月27日 公開 / 約3,500字 / 推定読了時間 7分</div>
+</header>
+
+<div class="lead">
+<p>2025年7月、日本は米国と5,500億ドル（当時の換算で約80兆円）の対米投資で合意した。関税を下げてもらう条件の一つだった。本サイトは2026年5月に<a href="80trillion.html">この資金の出どころを追う記事</a>を出した。本記事はその続報である。</p>
+<p><strong>合意から約1年5か月。発表された事業は最大1,300億ドル、実際に結ばれた融資契約の上限額は約110億ドルで、枠の約2%だった。</strong></p>
+<p style="margin:0">少ないから失敗、とは言えない。採算を確かめながら進めれば、時間はかかる。一方で、米国が資金を急ぐよう求めたとの報道もある。本記事は、公表資料で確かめられる金額と、まだ分からない点を分けて記録する。</p>
+</div>
+<div class="toc"><h3>目次</h3><ol><li><a href="#chap1">枠は5,500億ドル、契約は約110億ドル</a></li><li><a href="#chap2">来年度の資金枠は、今年度より減る計画</a></li><li><a href="#chap3">「45日以内」の要求と、合意文書の第7項</a></li><li><a href="#chap4">5月の記事の答え合わせ</a></li><li><a href="#chap5">言えること、言えないこと</a></li></ol></div>
+
+<h2 id="chap1">1. 枠は5,500億ドル、契約は約110億ドル</h2>
+<svg viewBox="0 0 720 210" role="img" aria-label="5,500億ドルの枠に対し、発表済みは最大1,300億ドル、融資契約の上限は約110億ドル、うちJBICは約37億ドル" style="width:100%;height:auto;background:#0d1729;border-radius:6px"><text x="180" y="39" fill="#ddd" font-size="14" text-anchor="end">合意した枠</text><rect x="192" y="20" width="400.0" height="28" rx="2" fill="#60a5fa"/><text x="582" y="39" fill="#0a0e1a" font-size="14" font-weight="700" text-anchor="end">5,500億ドル</text><text x="180" y="85" fill="#ddd" font-size="14" text-anchor="end">発表済み7件（最大）</text><rect x="192" y="66" width="94.5" height="28" rx="2" fill="#60a5fa"/><text x="295" y="85" fill="#fff" font-size="14">1,300億ドル（23.6%）</text><text x="180" y="131" fill="#ddd" font-size="14" text-anchor="end">融資契約の上限（5件）</text><rect x="192" y="112" width="8.0" height="28" rx="2" fill="#fbbf24"/><text x="208" y="131" fill="#fff" font-size="14">約110億ドル（2.0%）</text><text x="180" y="177" fill="#ddd" font-size="14" text-anchor="end">うちJBIC</text><rect x="192" y="158" width="2.7" height="28" rx="2" fill="#fbbf24"/><text x="203" y="177" fill="#fff" font-size="14">約37億ドル（0.7%）</text></svg>
+<p class="cap">融資契約の額は2026年9月末時点。出典：<a href="https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_filp/proceedings/material/zaitoa20261028/zaito20261028_02.pdf" target="_blank" rel="noopener">財務省 財政投融資分科会資料（2026年10月28日）</a>からFiscal OSINT Japanが作成。割合は5,500億ドルに対するもの。</p>
+<p>「80兆円」には、性質の違う金額が混ざりやすい。合意した枠、発表された事業の見込み額、融資契約の上限額は、それぞれ別のものだ。</p>
+<p>発表済みの事業は7件ある。</p>
+<div class="tbl"><table class="bs-table"><tr><th>事業</th><th class=num>見込み額</th><th class=num>融資契約の上限</th><th class=num>うちJBIC</th></tr><tr><td>人工ダイヤモンドの製造</td><td class=num>6</td><td class=num>0.23</td><td class=num>0.07</td></tr><tr><td>原油の輸出施設</td><td class=num>21</td><td class=num>4.15</td><td class=num>1.38</td></tr><tr><td>ガス火力発電（オハイオ州）</td><td class=num>333</td><td class=num>59.17</td><td class=num>19.76</td></tr><tr><td>ガス火力発電（ペンシルベニア州）</td><td class=num>170</td><td class=num>23.97</td><td class=num>8.01</td></tr><tr><td>ガス火力発電（テキサス州）</td><td class=num>160</td><td class=num>22.13</td><td class=num>7.39</td></tr><tr><td>小型原発（テネシー州・アラバマ州）</td><td class=num>最大400</td><td class=num>契約なし</td><td class=num>―</td></tr><tr><td>半導体工場（ニューヨーク州）</td><td class=num>約100（最大210）</td><td class=num>契約なし</td><td class=num>―</td></tr><tr class=total><td>合計</td><td class=num>最大1,300</td><td class=num>109.65</td><td class=num>36.61</td></tr></table></div>
+<p class="cap">単位：億ドル。融資は国際協力銀行（JBIC）と民間銀行の協調融資。契約の状況は2026年9月末時点。</p>
+<p>赤澤経済産業相は12月11日の会見で、積み上がった額を「1,190億ドル」と説明した（<a href="https://www.meti.go.jp/speeches/kaiken/2026/20261211001.html" target="_blank" rel="noopener">経済産業省</a>）。半導体工場を、将来の拡張を含めない約100億ドルで数えると、この額と一致する。これは事業の見込み額の合計で、契約した額や貸し出した額ではない。</p>
+<p>契約額が小さいのは、一度に全額を貸す仕組みではないためでもある。オハイオ州の事業では、4月に約19億ドル、9月に第2回の投資分を加えて約59億ドルと、段階的に増えている（<a href="https://www.jbic.go.jp/ja/information/press/press-2026/press_00080.html" target="_blank" rel="noopener">JBIC</a>）。しかも契約額は上限であり、実際に貸し出した額は、確認した資料には書かれていなかった。</p>
+
+<h2 id="chap2">2. 来年度の資金枠は、今年度より減る計画</h2>
+<p>JBICの資金の柱は「財政投融資」である。国が債券などで集めたお金を、政府系の機関に貸したり出資したりする仕組みだ。12月25日に、令和9年度（2027年度）の計画が公表された。</p>
+<svg viewBox="0 0 720 330" role="img" aria-label="JBIC向け財政投融資。令和7年度当初1.47兆円、改定後5.55兆円、令和8年度当初8.58兆円、令和9年度計画6.43兆円" style="width:100%;height:auto;background:#0d1729;border-radius:6px"><rect x="200" y="14" width="12" height="12" fill="#60a5fa"/><text x="217" y="25" fill="#ddd" font-size="13">財政融資</text><rect x="320" y="14" width="12" height="12" fill="#4ade80"/><text x="337" y="25" fill="#ddd" font-size="13">産業投資</text><rect x="440" y="14" width="12" height="12" fill="#fbbf24"/><text x="457" y="25" fill="#ddd" font-size="13">政府保証</text><rect x="70" y="271.5" width="90" height="18.5" fill="#60a5fa"/><rect x="70" y="269.0" width="90" height="2.6" fill="#4ade80"/><rect x="70" y="252.4" width="90" height="16.6" fill="#fbbf24"/><text x="115" y="244" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">1.47兆円</text><text x="115" y="312" fill="#ddd" font-size="14" text-anchor="middle">R7当初</text><rect x="230" y="221.8" width="90" height="68.2" fill="#60a5fa"/><rect x="230" y="212.3" width="90" height="9.5" fill="#4ade80"/><rect x="230" y="147.7" width="90" height="64.7" fill="#fbbf24"/><text x="275" y="140" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">5.55兆円</text><text x="275" y="312" fill="#ddd" font-size="14" text-anchor="middle">R7改定後</text><rect x="390" y="181.0" width="90" height="109.0" fill="#60a5fa"/><rect x="390" y="176.8" width="90" height="4.2" fill="#4ade80"/><rect x="390" y="70.0" width="90" height="106.8" fill="#fbbf24"/><text x="435" y="62" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">8.58兆円</text><text x="435" y="312" fill="#ddd" font-size="14" text-anchor="middle">R8当初</text><rect x="550" y="211.0" width="90" height="79.0" fill="#60a5fa"/><rect x="550" y="207.2" width="90" height="3.8" fill="#4ade80"/><rect x="550" y="125.2" width="90" height="82.0" fill="#fbbf24"/><text x="595" y="117" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">6.43兆円</text><text x="595" y="312" fill="#ddd" font-size="14" text-anchor="middle">R9計画</text></svg>
+<p class="cap">JBIC向けの財政投融資。対米投資以外の事業に使う分も含む。出典：<a href="https://www.mof.go.jp/policy/filp/plan/fy2027/r09seifuan/zt001.pdf" target="_blank" rel="noopener">財務省 令和9年度財政投融資計画のポイント</a>。</p>
+<p><strong>来年度は6兆4,310億円で、今年度の当初計画8兆5,827億円から25%減る。</strong>それでも、合意前に作られた令和7年度の当初計画1兆4,680億円の4倍を超える。</p>
+<p>なぜ減るのか。財務省は10月の資料で、JBICが見込む来年度の対米事業の規模（約10兆円）について、実施の必要性を踏まえつつ、足元の進み具合を考えた水準にすべきではないかと問いかけている。JBICの要求額そのものも、今年度より少ない6兆6,690億円だった。</p>
+<p>同じ資料は、公表されている情報が限られていることも論点に挙げた。返済の確実さ、日本経済への利益、計画どおり進まない場合の対応について、もっと積極的に開示すべきではないか、という指摘である。</p>
+<p class="cap">なお、この計画には、防衛産業を支える新しい機関（仮称・防衛産業基盤整備機構）への融資95億円も初めて入った。対米投資とは別の事業である。</p>
+
+<h2 id="chap3">3. 「45日以内」の要求と、合意文書の第7項</h2>
+<p>12月9日、英紙フィナンシャル・タイムズは、米国が小型原発と重要鉱物の事業に45日以内の資金拠出を求め、赤澤氏が撤回を求める書簡を2通送ったと報じた（<a href="https://www.arabnews.jp/japan/%E6%97%A5%E6%9C%AC%E5%8E%9F%E5%AD%90%E7%82%89%E3%81%A8%E9%89%B1%E7%89%A9%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E8%B3%87%E9%87%91%E8%A6%81%E8%AB%8B%E3%81%AB%E6%8A%97%E8%AD%B0-3001818" target="_blank" rel="noopener">報道を伝えた記事</a>）。期限はクリスマスの直前とされる。</p>
+<p>赤澤氏は11日の会見で、報道の内容には逐一コメントしないと述べ、書簡の有無を明言しなかった。原発事故が起きた場合については、日本側は資金を貸して元本や利息を受け取る立場であり、事業の実施者ではないので責任は負わない、という理解を示した。</p>
+<p>合意文書には、資金の拠出に関する定めがある（<a href="https://www.cas.go.jp/jp/seisaku/tariff_measures/houmon/pdf/MOU(JP).pdf" target="_blank" rel="noopener">内閣官房の仮訳</a>）。</p>
+<div class="fact-box"><ul style="margin:0"><li><strong>第7項</strong>：大統領が投資先を選んだと日本に通知した後、45営業日以上たった日に、日本は資金を拠出する</li><li><strong>第8項</strong>：日本は拠出しないことも選べる。ただし事前に米国と協議する。拠出しない場合、日本が受け取る分配は「改定配分額」に下がり、米国は関税を課すこともできる</li><li><strong>第21項</strong>：文書に法的拘束力はない</li></ul></div>
+<p>報道の「45日」が第7項の「45営業日」を指すのかは、確認できていない。また、小型原発と重要鉱物の事業で、大統領の選定の通知があったかどうかも、公表資料では分からなかった。</p>
+<p>期限の後にどうなったかも、12月27日の時点で確認できていない。経済産業省が公開している12月15日、18日、22日の会見記録に、この件のやり取りはなかった。</p>
+<p>小型原発への融資には反対もある。日米の11の市民団体は11月、建設費や日程が固まっておらず、返済の見込みを審査する材料が足りないと訴えた（<a href="https://foejapan.org/wpcms/wp-content/uploads/2026/12/261226_mitsuta.pdf" target="_blank" rel="noopener">FoE Japan資料</a>）。赤澤氏は11日の会見で、採算と返済の確実さ、日本への利益などを精査して進めると説明した。</p>
+
+<h2 id="chap4">4. 5月の記事の答え合わせ</h2>
+<p>5月の記事と図解ページには、直すべき点があった。</p>
+<div class="tbl"><table class="bs-table"><tr><th>5月の書き方</th><th>いま分かること</th></tr><tr><td>JBICへの資金は「4.2倍に拡大」</td><td>令和5年度の実績と、令和8年度の計画を比べた倍率だった。実績と計画は性質が違う。同じ数え方（政府保証を除く）の来年度計画は3兆2,310億円で、今年度の当初計画4兆4,177億円より27%減る</td></tr><tr><td>令和8年度の「JBIC受領計」は4兆4,177億円</td><td>受け取った額ではなく、当初計画の額。しかも国からの融資と出資だけで、政府保証の4兆1,650億円を含めると、8兆5,827億円になる</td></tr><tr><td>約7.4兆円は「拠出済み」（図解ページ）</td><td><strong>誤り。</strong>予算や計画の枠であり、拠出した額ではなかった。確認できる対米事業のJBICの融資契約は、上限で約37億ドルである</td></tr><tr><td>21社の一覧、約3,935億ドル</td><td>企業が関心を示した事業の一覧で、決定した投資先ではない。その後に政府が発表した事業は7件</td></tr></table></div>
+<p>図解ページとデータは、本記事と同じ日に訂正した。</p>
+
+<h2 id="chap5">5. 言えること、言えないこと</h2>
+<div class="fact-box"><strong>公表資料で確認できること</strong><ul style="margin:8px 0 0"><li>発表済みは7件、最大1,300億ドルで、枠の約24%</li><li>融資契約の上限は5件で約110億ドル。うちJBICは約37億ドル（9月末時点）</li><li>来年度のJBIC向け財政投融資は、今年度の当初計画より25%少ない</li></ul></div>
+<div class="warning-box"><strong>まだ分からないこと</strong><ul style="margin:8px 0 0"><li>実際に貸し出された金額</li><li>事業がうまくいかなかった場合、損失を誰がどう負担するか</li><li>米国が求めたとされる資金拠出の、期限後の扱い</li><li>日本企業の受注など、日本側の利益がいくらになるか</li></ul></div>
+<p>2029年1月19日の期限まで、残りは約2年である。次に見るべきなのは「何兆円の合意か」ではなく、契約の上限額と、実際に貸した額がどう増えるかだ。本サイトは、財務省とJBICの公表に合わせて数字を更新していく。</p>
+
+<h2>集計方法と出典</h2>
+<ul><li><a href="https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_filp/proceedings/material/zaitoa20261028/zaito20261028_02.pdf" target="_blank" rel="noopener">財務省 財政制度等審議会 財政投融資分科会資料（国際協力銀行、2026年10月28日）</a>：事業ごとの見込み額と契約額、要求額、論点</li><li><a href="https://www.mof.go.jp/policy/filp/plan/fy2027/r09seifuan/zt001.pdf" target="_blank" rel="noopener">財務省 令和9年度財政投融資計画のポイント（2026年12月25日）</a></li><li><a href="https://www.meti.go.jp/files/900017270.pdf" target="_blank" rel="noopener">日米間の戦略的投資に関する共同発表（仮訳、2026年3月19日）</a>：第1陣・第2陣の事業</li><li><a href="https://www.meti.go.jp/speeches/kaiken/2026/20261211001.html" target="_blank" rel="noopener">経済産業相の会見記録（2026年12月11日）</a></li><li>JBICの発表：<a href="https://www.jbic.go.jp/ja/information/press/press-2026/press_00080.html" target="_blank" rel="noopener">オハイオ州</a>、<a href="https://www.jbic.go.jp/ja/information/press/press-2026/press_00054.html" target="_blank" rel="noopener">ペンシルベニア州</a></li><li><a href="https://www.cas.go.jp/jp/seisaku/tariff_measures/houmon/pdf/MOU(JP).pdf" target="_blank" rel="noopener">戦略的投資に関する了解覚書（仮訳）</a></li><li>数字のデータ：<a href="../datasets/us_investment_projects.csv">事業の一覧</a>、<a href="../datasets/jbic_filp_plan.csv">JBIC向け財政投融資</a>（CC0）</li><li>米国がフィナンシャル・タイムズの報じたとおりの要求をしたかは、本サイトでは確認できていない。政府機関や企業への取材もしていない</li></ul>
+<div class="author-note"><strong>AIの利用と訂正について</strong><br>資料の収集、計算、下書きにはAI（Claude）を使い、別のAI（DeepSeek）に査読させた。割合や合計は公表値からプログラムで計算した。誤りの指摘は<a href="https://x.com/FiscalOSINT_JP" target="_blank" rel="noopener">X（@FiscalOSINT_JP）</a>で受け付け、訂正した場合は履歴を残す。</div>
+<footer><p>Fiscal OSINT Japan / シリーズ「対米資金フロー」</p>
+<p>2026年12月27日 公開 / 編集：Saito（SN0W8ALL LLC）</p><p><a href="../index.html">トップに戻る</a> / <a href="./index.html">記事一覧</a></p></footer>
+</div>
+</body>
+</html>

@@ -24,7 +24,7 @@ Recommended (but not required) citation:
 - 出典: 財務省 財政投融資特別会計 決算・予算
 - 関連記事: [80兆円対米投資の財源を、財政投融資特別会計から追跡する](../articles/80trillion.html)
 
-> **注記（2026-10-27 照合）**: jbic_5year.csv の R5・R8 は財務省の財政投融資ページで照合済み（R5 は実績、R8 は計画値）。政府保証（R5 は 4,303 億円）は含みません。R6・R7 は未照合です。
+> **注記（2026-10-27 照合）**: jbic_5year.csv の R5・R8 は財務省の財政投融資ページで照合済み（R5 は実績、R8 は計画値）。政府保証（R5 は 4,303 億円）は含みません。R7（当初・改定後）と R9 は 2026-12-27 に財務省の資料で照合しました。R6 は未照合です。R5・R6 は実績、R7 以降は計画値です。
 > tokkai_zaitou_5year.csv の歳出総額は、財務省のページでは確認できていません（verification_status=未検証）。公開記事には使わないでください。
 
 #### 2. tokkai_zaitou_5year.csv — 財政投融資特別会計 歳出総額 5年推移
@@ -44,6 +44,15 @@ Recommended (but not required) citation:
   - 日本側仮訳: https://www.mof.go.jp/policy/international_policy/convention/dialogue/251028_fact_sheet_2.pdf
   - 米国側 White House Fact Sheet: https://www.whitehouse.gov/fact-sheets/2025/10/28195/
 - 関連記事: [80兆円対米投資の財源を、財政投融資特別会計から追跡する](../articles/80trillion.html)
+
+#### us_investment_projects.csv — 政府が発表した対米投資の7事業
+見込み額と、融資契約の上限額（2026年9月末時点）。単位は億ドル。小型原発と半導体工場は最大額で、融資契約は未締結。
+- 出典: 財務省 財政投融資分科会資料（2026年10月28日）
+- 関連記事: [80兆円の対米投資は、いまいくらまで進んだのか](../articles/80trillion-progress.html)
+
+#### jbic_filp_plan.csv — JBIC向け財政投融資（政府保証を含む）
+令和7年度当初から令和9年度計画まで。単位は億円。
+- 出典: 財務省 令和9年度財政投融資計画のポイント（2026年12月25日）
 
 #### 4. special_account_defense_routes.csv — 防衛費財源 ¥1.84兆の3経路
 令和5年度に外為特会・財投特会から一般会計へ繰り入れられた¥1.84兆円の3経路の内訳と根拠条文。
