@@ -69,7 +69,7 @@ def many(v, nums):
     return "・".join(dict.fromkeys(L)) if len(L) > 1 else ""
 def person(p, h):
     """法人番号がなく、会社や団体の言葉もない「姓 名」だけの相手は、個人とみなす"""
-    return not h and not re.search(CORP + r"|事務所|会|所|社|院|館|店|園|省|庁|局|学|研究|センター|グループ|[市区町村県]$", p) and bool(re.fullmatch(r"[一-龥々ぁ-んァ-ヶ]{1,4}\s?[一-龥々ぁ-んァ-ヶー]{1,6}", p))
+    return not h and not re.search(CORP + r"|事務所|会|所|社|院|館|店|園|省|庁|局|学|研究|センター|グループ|[市区町村県]$", p) and bool(re.fullmatch(r"(?=.*[一-龥])[一-龥々ぁ-んァ-ヶ]{1,4}\s?[一-龥々ぁ-んァ-ヶー]{1,4}|[ァ-ヶー]+(?:・[ァ-ヶー]+)+", p))
 def grids(blob, fname):
     """(見出し, 行番号つきの行, シート名, PDFか) を順に返す"""
     if fname.endswith(".pdf"):

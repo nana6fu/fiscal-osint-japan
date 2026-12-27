@@ -16,13 +16,17 @@ Recommended (but not required) citation:
 
 ### 国の契約一覧（自動更新）
 
-#### contracts_fy2026.csv — デジタル庁・財務省・国土交通省の地方整備局など8か所・防衛省の地方防衛局9か所の契約（令和8年度）
+#### contracts_fy2026.csv — デジタル庁・財務省・厚労省・総務省・農水省・経産省（いずれも本省）・国土交通省の地方整備局など8か所・防衛省の地方防衛局9か所の契約（令和8年度）
 それぞれが毎月公表しているExcelやPDFを、1契約1行にまとめたもの。地方整備局と北海道開発局は工事と業務だけで、物品・役務は入っていません。地方防衛局は公共工事と物品・役務の両方で、公表資料で相手や金額が伏せられているものは空欄か「非公開」としています。中国地方整備局は、公表ページをプログラムで読めないため入っていません。公表資料が出るたびに自動で増えます。集計のプログラムは [auto/update.py](../auto/update.py)、元のファイルは [data/auto/raw](../data/auto/raw) にあります。
 
 - 単位: 円
 - 契約金額が数字で書かれていない契約（単価契約など）は、金額を空欄にし、元の記載を別の列に残しています。推測で補っていません。
-- 複数年の契約は、全期間の金額が入っています。
-- 出典: [デジタル庁](https://www.digital.go.jp/procurement/proper-public-procurement)、[財務省](https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm)、国土交通省 [北海道開発局](https://www.hkd.mlit.go.jp/ky/jg/koujikanri/jtfkjs0000009dk3.html)・[東北](https://www.thr.mlit.go.jp/Bumon/B00013/k00730/nyusatu/keiyakukohyo/top_koujikonsaru.html)・[関東](https://www.ktr.mlit.go.jp/nyuusatu/nyuusatu00002242.html)・[北陸](https://www.hrr.mlit.go.jp/keiyaku/kekka.html)・[中部](https://www.cbr.mlit.go.jp/contract/nyusatsu_result/index.htm)・[近畿](https://www.kkr.mlit.go.jp/n_info/kekka/tekiseika/kensetu/index.html)・[四国](https://www.skr.mlit.go.jp/send/kouhyou/index.html)・[九州](https://www.qsr.mlit.go.jp/nyusatu_joho/keiyaku/kokyochotatsu/youshiki_01.html)の各地方整備局、[防衛省の各地方防衛局](https://www.mod.go.jp/rdb/)（局ごとのページは、csvの「出典ページ」の列にあります）
+- 複数年の契約は、全期間の金額が書かれていることがあります。
+- 「法人番号」は公表資料のままです。「相手方」の名前は、番号や会社名をもとに表記をそろえたものです。個人が相手の契約は、名前を載せていません。
+- 出典: [厚生労働省](https://www.mhlw.go.jp/sinsei/chotatu/zuii/26honsyo.html)、[総務省](https://www.soumu.go.jp/menu_sinsei/cyoutatsu/koukyouchoutatsu.html)、[農林水産省](https://www.maff.go.jp/j/supply/kouhyo/keiyaku/ippan/index.html)、[経済産業省](https://www.meti.go.jp/information_2/publicoffer/R_00_bid_news_list.html)、[デジタル庁](https://www.digital.go.jp/procurement/proper-public-procurement)、[財務省](https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm)、国土交通省 [北海道開発局](https://www.hkd.mlit.go.jp/ky/jg/koujikanri/jtfkjs0000009dk3.html)・[東北](https://www.thr.mlit.go.jp/Bumon/B00013/k00730/nyusatu/keiyakukohyo/top_koujikonsaru.html)・[関東](https://www.ktr.mlit.go.jp/nyuusatu/nyuusatu00002242.html)・[北陸](https://www.hrr.mlit.go.jp/keiyaku/kekka.html)・[中部](https://www.cbr.mlit.go.jp/contract/nyusatsu_result/index.htm)・[近畿](https://www.kkr.mlit.go.jp/n_info/kekka/tekiseika/kensetu/index.html)・[四国](https://www.skr.mlit.go.jp/send/kouhyou/index.html)・[九州](https://www.qsr.mlit.go.jp/nyusatu_joho/keiyaku/kokyochotatsu/youshiki_01.html)の各地方整備局、[防衛省の各地方防衛局](https://www.mod.go.jp/rdb/)（局ごとのページは、csvの「出典ページ」の列にあります）
+
+#### contracts_fy2025.csv — 令和7年度の契約（2026年12月27日に1回だけ集めたもの）
+列は contracts_fy2026.csv と同じです。いまも役所のサイトに残っている資料だけなので、1年分の合計としては使えません。デジタル庁・北海道開発局・関東地方整備局・中国地方整備局・北海道防衛局は入っていません。総務省は12〜3月分、北関東防衛局は1〜3月分だけです。
 
 ### Series 1: 対米資金フロー (US-bound public capital flows)
 

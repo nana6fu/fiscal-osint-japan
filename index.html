@@ -79,6 +79,7 @@ footer p{margin:0 0 8px;max-width:60em}
 <footer><div class="w">
   <p>役所が公表した契約の一覧を、このサイトで集めて並べたものです。会社や役所を評価するものではなく、不正や違法を示すものでもありません。随意契約は、競争入札をせずに相手と契約する方法で、法令で認められています。</p>
   <p>金額は契約した額で、実際に支払った額とは限りません。何年もかかる契約では、全部の期間の額が書かれていることがあります。</p>
+  <p>会社は法人番号でまとめています。番号が書かれていない契約は、名前が同じ会社に合わせました。確かめられないものは分けたままなので、同じ会社が2つに分かれて出ることがあります。</p>
   <p id="fchk"></p>
   <p>誤りを見つけた方は <a href="https://x.com/FiscalOSINT_JP">X（@FiscalOSINT_JP）</a> へ。　元のデータ：<a href="datasets/">CSV</a>（CC0）　運営：SN0W8ALL LLC</p>
 </div></footer>
@@ -87,6 +88,7 @@ footer p{margin:0 0 8px;max-width:60em}
 if(/^#(nav-|kyushu-|reemp|cross-|stage2)/.test(location.hash)) location.replace("detail.html"+location.hash);
 </script>
 <script src="data/auto/top_fy2026.js"></script>
+<script src="data/auto/top_fy2025.js"></script>
 <script>
 (function(){
 var T=window.FOJ_TOP||{years:{}}, YS=Object.keys(T.years).sort().reverse(), M=document.getElementById("main"), Q=document.getElementById("q");
@@ -124,7 +126,7 @@ function list(box,d,R,o,hideCo,hideOff,ws){
         var e=document.createElement("div"); e.className="det"; e.innerHTML='<dl><dt>契約の相手</dt><dd>'+(c[0].charAt(0)==="（"?E(c[0]):'<a href="'+link({y:o.y,c:c.key})+'">'+E(c[0])+'</a>')+'</dd><dt>役所</dt><dd><a href="'+link({y:o.y,o:d.off[r[0]].id})+'">'+E(d.off[r[0]].name)+'</a></dd><dt>契約金額</dt><dd>'+(r[4]==null?E(r[8]||"記載なし")+"（公表資料の書き方のまま）":C(r[4])+"円")+'</dd>'+(r[7]!=null?'<dt>落札率</dt><dd>'+r[7]+'%（予定価格に対する契約金額の割合）</dd>':"")+'<dt>出典</dt><dd><a href="'+E(d.off[r[0]].page)+'" target="_blank" rel="noopener">'+E(d.off[r[0]].name)+'の公表ページ</a>（'+E(r[9].replace(/^(\d+)-0?(\d+)$/,"$1年$2月分"))+'）</dd></dl>'; li.appendChild(e);};
       L.appendChild(li);});
     B.style.display=cur.length>n?"":"none"; box.querySelector(".ct").textContent=C(cur.length)+"件"; }
-  function go(){n=30;cur=R.filter(function(r){return k===""||r[5]===+k;}).slice(); if(so==="d") cur.sort(function(a,b){return a[3]<b[3]?1:a[3]>b[3]?-1:0;}); else cur.sort(function(a,b){return (b[4]||0)-(a[4]||0);}); draw(0);}
+  function go(){n=30;cur=R.filter(function(r){return k===""||r[5]===+k;}).slice(); if(so==="d") cur.sort(function(a,b){var x=/^2/.test(a[3])?a[3]:"",y=/^2/.test(b[3])?b[3]:"";return x<y?1:x>y?-1:0;}); else cur.sort(function(a,b){return (b[4]||0)-(a[4]||0);}); draw(0);}
   box.querySelector(".so").onchange=function(){so=this.value;go();}; box.querySelector(".ki").onchange=function(){k=this.value;go();}; B.onclick=function(){var f=n;n+=30;draw(f);}; go();
 }
 function cos(d,R,o,max,ws,solo){ // 会社ごとの表
@@ -133,18 +135,20 @@ function cos(d,R,o,max,ws,solo){ // 会社ごとの表
   return {n:A.length,h:'<ul class="led">'+A.slice(0,max).map(function(x){return '<li><a class="row" href="'+link({y:o.y,c:x.c.key})+'"><span class="n">'+hl(x.c[0],ws)+'<span class="s">'+C(x.n)+'件'+(x.c[2]?"、相手が複数の契約":"")+'</span></span><span class="y'+(x.a?"":" no")+'">'+(x.a?yen(x.a):"合計額の記載なし")+'</span></a></li>';}).join("")+"</ul>"};
 }
 var dl=function(A){return '<dl class="sum">'+A.map(function(a){return "<div><dt>"+a[0]+"</dt><dd>"+a[1]+"</dd></div>";}).join("")+"</dl>";};
+function past(y){return y!==YS[0];}
+function part(x,y){ if(!past(y)||x.nm>=12||!x.first) return ""; var f=x.first.replace(/^\d+年/,""),l=x.last.replace(/^\d+年/,""); return f===l?f+"分だけ":f==="4月"&&l==="3月"?"契約のあった"+x.nm+"か月分":f+"〜"+l+"分だけ"; }
 function spanTxt(t){return t.span[0]+"〜"+t.span[1].replace(/^\d+年/,function(y){return t.span[0].indexOf(y)===0?"":y;})+"に公表された分";}
 // ---- 最初の画面
 function home(o){
   var t=T.years[o.y]; if(!t){M.innerHTML='<p class="note">データを読み込めませんでした。<a href="detail.html">くわしい表</a>をご覧ください。</p>';return;}
-  $("intro").innerHTML="会社名や工事の名前を入れると、どの役所から、いくらで受けたかが出ます。"+E(t.span[0])+"からの契約"+C(t.n)+"件を収録し、毎週更新しています。";
-  var g=[],ix={}; t.offices.forEach(function(x){var p=x.name.split(" "); if(p.length<2){g.push({n:x.name,a:x.oku,c:x.n,id:x.id});return;} if(!ix[p[0]]) g.push(ix[p[0]]={n:p[0],a:0,c:0,k:[]}); var z=ix[p[0]]; z.a+=x.oku; z.c+=x.n; z.k.push(x);});
+  $("intro").innerHTML="会社名や工事の名前を入れると、どの役所から、いくらで受けたかが出ます。"+E(T.years[YS[YS.length-1]].span[0])+"からの契約を、"+YS.slice().reverse().map(function(y){return y+"年度"+C(T.years[y].n)+"件";}).join("、")+"収録しています。"+YS[0]+"年度の分は毎週更新します。";
+  var g=[],ix={}; t.offices.forEach(function(x){var p=x.name.split(" "); if(p.length<2){g.push({n:x.name,a:x.oku,c:x.n,id:x.id,p:part(x,o.y)});return;} if(!ix[p[0]]) g.push(ix[p[0]]={n:p[0],a:0,c:0,k:[]}); var z=ix[p[0]]; z.a+=x.oku; z.c+=x.n; z.k.push(x);});
   g.sort(function(a,b){return b.a-a.a;}); var mx=g[0].a;
-  M.innerHTML='<h2>役所から見る</h2><p class="lead">'+E(spanTxt(t))+'の、金額の分かる契約の合計です。いま載せているのは'+g.length+'つの省庁の分で、国のすべての契約ではありません。</p>'+(YS.length>1?'<div class="ctl">'+yearSel(o)+'</div>':"")+'<ul class="led" id="of">'+g.map(function(x,i){
-      var inner='<span class="n">'+(x.k?'<span class="tri">▶</span>':"")+E(x.n)+'<span class="s">'+(x.k?x.k.length+"か所、":"")+C(x.c)+'件</span><span class="bar"><i style="width:'+(x.a/mx*100).toFixed(1)+'%"></i></span></span><span class="y">'+yen(x.a*1e8)+'</span>';
-      return "<li>"+(x.k?'<button class="row" type="button" aria-expanded="false" data-i="'+i+'">'+inner+'</button><ul class="sub" hidden>'+x.k.slice().sort(function(a,b){return b.oku-a.oku;}).map(function(z){return '<li><a class="row" href="'+link({y:o.y,o:z.id})+'"><span class="n">'+E(z.name.slice(x.n.length+1))+'<span class="s">'+C(z.n)+'件</span></span><span class="y">'+yen(z.oku*1e8)+'</span></a></li>';}).join("")+"</ul>":'<a class="row" href="'+link({y:o.y,o:x.id})+'">'+inner+"</a>")+"</li>";}).join("")+"</ul>"+
+  M.innerHTML='<h2>役所から見る</h2><p class="lead">'+E(spanTxt(t))+'の、金額の分かる契約の合計です。いま載せているのは'+g.length+'つの省庁の分で、国のすべての契約ではありません。'+(past(o.y)?"<br>"+o.y+"年度は、いまも役所のサイトに残っている資料から集めました。資料がいま公表されていないか、取得できないために、入っていない役所や月があるので、ほかの年度の合計とは比べられません。":"")+'</p>'+(YS.length>1?'<div class="ctl">'+yearSel(o)+'</div>':"")+'<ul class="led" id="of">'+g.map(function(x,i){
+      var inner='<span class="n">'+(x.k?'<span class="tri">▶</span>':"")+E(x.n)+'<span class="s">'+(x.k?x.k.length+"か所、":"")+C(x.c)+'件'+(x.p?"、"+x.p:"")+'</span><span class="bar"><i style="width:'+(x.a/mx*100).toFixed(1)+'%"></i></span></span><span class="y">'+yen(x.a*1e8)+'</span>';
+      return "<li>"+(x.k?'<button class="row" type="button" aria-expanded="false" data-i="'+i+'">'+inner+'</button><ul class="sub" hidden>'+x.k.slice().sort(function(a,b){return b.oku-a.oku;}).map(function(z){return '<li><a class="row" href="'+link({y:o.y,o:z.id})+'"><span class="n">'+E(z.name.slice(x.n.length+1))+'<span class="s">'+C(z.n)+'件'+(part(z,o.y)?"、"+part(z,o.y):"")+'</span></span><span class="y">'+yen(z.oku*1e8)+'</span></a></li>';}).join("")+"</ul>":'<a class="row" href="'+link({y:o.y,o:x.id})+'">'+inner+"</a>")+"</li>";}).join("")+"</ul>"+
     '<h2>数字で見る</h2><p class="lead">押すと、もとになった契約が出ます。</p><ul class="led">'+t.finds.map(function(f){return '<li><a class="row" href="'+link({y:o.y,q:f.q})+'"><span class="n">'+E(f.t)+'<span class="s">'+E(f.d)+'</span></span><span class="y">'+(f.oku!=null?yen(f.oku*1e8):C(f.n)+"<small>件</small>")+'</span></a></li>';}).join("")+"</ul>"+
-    '<h2>ほかの読みもの</h2><ul class="more"><li><a href="articles/80trillion-progress.html">対米投資80兆円は、いまどうなったか</a><span>記事</span></li><li><a href="articles/kinki-single-bid.html">近畿の787件では、応札が1社の落札率は約99%</a><span>記事。近畿地方整備局の令和7年度の業務から</span></li><li><a href="detail.html#nav-defense">公務員はどこに再就職したか</a><span>令和3〜7年度の公表資料から</span></li><li><a href="detail.html">2025年度より前の数字を見る</a><span>くわしい表。年度によって、入っている範囲が違います</span></li></ul>';
+    '<h2>ほかの読みもの</h2><ul class="more"><li><a href="articles/80trillion-progress.html">対米投資80兆円は、いまどうなったか</a><span>記事</span></li><li><a href="articles/kinki-single-bid.html">近畿の787件では、応札が1社の落札率は約99%</a><span>記事。近畿地方整備局の令和7年度の業務から</span></li><li><a href="detail.html#nav-defense">公務員はどこに再就職したか</a><span>令和3〜7年度の公表資料から</span></li><li><a href="detail.html">2006〜2025年度の、これまでの集計を見る</a><span>くわしい表。年度によって、入っている範囲が違います</span></li></ul>';
   [].forEach.call(M.querySelectorAll("#of button"),function(b){b.onclick=function(){var x=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!x);b.nextSibling.hidden=x;};}); bindYear(o);
 }
 var AL={"nec":"日本電気","ntt":"ntt","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
@@ -168,7 +172,7 @@ function company(o){ load(o.y,function(d){
 function office(o){ load(o.y,function(d){
   var i=-1; d.off.some(function(x,j){if(x.id===o.o){i=j;return true;}return false;}); if(i<0){M.innerHTML='<h2>'+o.y+'年度には、この役所の収録がありません</h2><p><a href="#">最初の画面に戻る</a></p>';return;}
   var f=d.off[i],R=d.r.filter(function(r){return r[0]===i;}),A=R.filter(function(r){return r[4]!=null;}),z=R.filter(function(r){return r[5];}).length,x=cos(d,R,o,10);
-  M.innerHTML='<a class="back" href="#">最初の画面に戻る</a><h2 style="margin-top:8px;font-size:26px">'+E(f.name)+'</h2><p class="lead">'+E(f.last)+'分まで。<a href="'+E(f.page)+'" target="_blank" rel="noopener">公表ページ</a>の一覧から集計しました。'+(f.checked?'最後に確認した日：'+E(f.checked):"")+'</p>'+dl([["契約",C(R.length)+"<small>件</small>"],[A.length<R.length?"金額の分かる"+C(A.length)+"件の合計":"合計",yen(sum(R))],["契約の方法","<small>競争入札</small>"+C(R.length-z)+" <small>随意契約</small>"+C(z)]])+'<div class="ctl">'+yearSel(o)+'<a href="detail.html?y='+o.y+'&m='+encodeURIComponent(f.id)+'">月ごとの表を見る</a></div><h2>契約の相手</h2><p class="lead">'+C(x.n)+'の会社・団体のうち、金額の大きい10です。</p>'+x.h+'<h2>契約の一覧</h2><div id="ls"></div>';
+  M.innerHTML='<a class="back" href="#">最初の画面に戻る</a><h2 style="margin-top:8px;font-size:26px">'+E(f.name)+'</h2><p class="lead">'+(past(o.y)?E(f.first)+"〜"+E(f.last)+"分"+(f.nm<12?"（"+f.nm+"か月分）":""):E(f.last)+"分まで")+'。<a href="'+E(f.page)+'" target="_blank" rel="noopener">公表ページ</a>の一覧から集計しました。'+(f.checked?'最後に確認した日：'+E(f.checked):"")+'</p>'+dl([["契約",C(R.length)+"<small>件</small>"],[A.length<R.length?"金額の分かる"+C(A.length)+"件の合計":"合計",yen(sum(R))],["契約の方法","<small>競争入札</small>"+C(R.length-z)+" <small>随意契約</small>"+C(z)]])+'<div class="ctl">'+yearSel(o)+''+(past(o.y)?"":'<a href="detail.html?y='+o.y+'&m='+encodeURIComponent(f.id)+'">月ごとの表を見る</a>')+'</div><h2>契約の相手</h2><p class="lead">'+C(x.n)+'の会社・団体のうち、金額の大きい10です。</p>'+x.h+'<h2>契約の一覧</h2><div id="ls"></div>';
   list($("ls"),d,R,o,false,true); bindYear(o); document.title=f.name+" | Fiscal OSINT Japan"; }); }
 function go(){ var o=st(), v=o.q?"q":o.c?"c":o.o?"o":""; document.title="Fiscal OSINT Japan | 国の契約を調べる"; $("ask").className=v?"ask small":"ask"; Q.value=o.q||""; window.scrollTo(0,0); (v==="q"?search:v==="c"?company:v==="o"?office:home)(o); }
 $("sf").onsubmit=function(e){e.preventDefault(); var v=Q.value.trim(); if(!v){Q.focus();return;} var h=link({y:st().y,q:v}); if(location.hash===h) go(); else location.hash=h; Q.blur();};

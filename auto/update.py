@@ -161,6 +161,7 @@ def fetch(s, S):
                 if n.split(".")[0].endswith(("kouji_bid", "kouji_zuikei")): continue   # 公共工事は、契約がないとファイルも出ないことがある
                 raise
             time.sleep(.6); seen[f"{s}/{n}"] = b
+            if not b and "kouji_zuikei" in n: continue
             if ONLY: (RAW / s).mkdir(parents=True, exist_ok=True); (RAW / s / n).write_bytes(b)
             honsho.load(b, s, n, stop)
         forms = None
@@ -189,6 +190,7 @@ def load(files):
     R = []
     for key, b in sorted(files.items()):
         s, n = key.split("/")
+        if not b and "kouji_zuikei" in n: continue   # 契約がなく、空のファイルが置かれている
         if SRC[s].get("seibi"): rows = seibi.parse(b, s, n, "工事" if "・工事" in n else "業務" if "・業務" in n else "", stop)
         elif SRC[s].get("honsho"): rows = honsho.load(b, s, n, stop)
         elif SRC[s].get("bouei"): rows = bouei.load(b, s, n, stop)
@@ -250,16 +252,40 @@ def nobranch(s):
 oku = lambda v: f"{v/1e8:,.2f}"
 def short(s): return re.sub(r"\s*一式$", "", re.sub(r"\s*\(賃貸借期間.*$", "", s)).replace('"', "”").replace("<", "＜")
 
+def okno(h):
+    """法人番号の検査数字が合うか（合わなければ、公表資料の書き誤り）"""
+    return bool(re.fullmatch(r"\d{13}", h)) and int(h[0]) == 9 - sum(int(c) * (1 if i % 2 == 0 else 2) for i, c in enumerate(reversed(h[1:]))) % 9
+SAME = {"9010601021385": "6010601062093"}   # NTTデータ：2023年7月の分社の前の番号（いまはNTTデータグループの番号）が書かれているもの
+def nk(p):
+    s = nobranch(names(p)[0]); s = re.sub(r"((?:株式会社|\(株\)|\(有\)|有限会社))\s*\S*(?:本部|事業部|支部)$", r"\1", s); s = re.sub(r"^((?:株式会社|\(株\))\S+)\s+\S*(?:本部|事業部|支部)$", r"\1", s)
+    for a, b in (("(株)", "株式会社"), ("(有)", "有限会社"), ("(同)", "合同会社"), ("(一財)", "一般財団法人"), ("(一社)", "一般社団法人"), ("(公財)", "公益財団法人"), ("(公社)", "公益社団法人"), ("・", ""), ("髙", "高"), ("﨑", "崎")): s = s.replace(a, b)
+    return re.sub(r"\s", "", s)
+def resolve(R):
+    """会社ごとにまとめるための番号 h2 を決める。番号のない行は、同じ名前の会社が1つだけで、同じ役所にも出てくるかいくつもの役所に出てくるときだけ、その会社の番号でまとめる"""
+    at = collections.defaultdict(lambda: collections.defaultdict(set)); num = collections.Counter(); rep = collections.Counter()
+    for r in R:
+        h = r["hojin"]; r["h2"] = "" if r["jv"] or (len(h) == 13 and not okno(h)) else h
+        if h in SAME and "データ" in r["party"] and "グループ" not in r["party"]: r["h2"] = SAME[h]
+        if len(r["h2"]) == 13: at[nk(r["party"])][r["h2"]].add(r["src"]); num[nk(r["party"]), r["h2"]] += 1
+    for r in R:
+        if r["h2"] or r["jv"] or r["party"].startswith(("（", "個人（")): continue
+        k = nk(r["party"]); c = at.get(k, {}); top = sorted(c, key=lambda h: -num[k, h])
+        if top and (len(top) == 1 or (num[k, top[0]] >= 5 and sum(num[k, h] for h in top[1:]) <= 2)):   # ほかの番号が1〜2行だけのときは、多いほうを採る
+            h, s = top[0], c[top[0]]
+            if r["src"] in s or len(s) >= 3 or (len(s) == 2 and num[k, h] >= 10): r["h2"] = h; rep["まとめた"] += 1
+    print("番号のない行のうち、同じ会社にまとめたもの", rep["まとめた"], "番号の書き誤り", sum(len(r["hojin"]) == 13 and not okno(r["hojin"]) for r in R))
 def build(R, now, log, checked):
     cnt = collections.defaultdict(collections.Counter)
     JV = re.compile(r"共同企業体|共同体|JV|\(共\)")   # 共同体に代表1社の法人番号だけが書かれていても、その会社1社の契約として扱わない
     for r in R:
         r["jv"] = r["jv0"] if "jv0" in r else r["src"] not in ("daj", "mof") and bool(JV.search(r["party"]))
+    resolve(R)
+    for r in R:
         if r["jv"]: continue
-        if len(r["hojin"]) == 13: cnt[r["hojin"]][re.sub(r"(?<=[^\x00-\x7f])\s+(?=[^\x00-\x7f])", "", nobranch(names(r["party"])[0]))] += 1
+        if len(r["h2"]) == 13: cnt[r["h2"]][re.sub(r"(?<=[^\x00-\x7f])\s+(?=[^\x00-\x7f])", "", nobranch(names(r["party"])[0]))] += 1
     best = {h: c.most_common(1)[0][0] for h, c in cnt.items()}
     def label(r):
-        h, n = r["hojin"], names(r["party"])
+        h, n = r["h2"], names(r["party"])
         if r["jv"]: return r["party"].replace("<", "＜")
         if "koji" in r: return best[h] if len(h) == 13 else r["party"]
         if len(h) == 13: return best[h]
@@ -281,7 +307,7 @@ def build(R, now, log, checked):
             works = sum(r["works"] for r in X); a1 = sum(r["date"] == f"{Y}-04-01" for r in X)
             G = collections.defaultdict(list)
             for r in A:
-                if not r["party"].startswith(("（", "個人（")): G[r["party"] if r["jv"] else r["hojin"] or r["party"]].append(r)   # 相手が分からない契約は、会社の表に入れない
+                if not r["party"].startswith(("（", "個人（")): G[r["party"] if r["jv"] else r["h2"] or nk(r["party"])].append(r)   # 相手が分からない契約は、会社の表に入れない
             big = sorted(A, key=lambda r: -r["amount"])[:5]
             npub = sum(r["amount"] is None and not r["raw"].startswith("単価契約") for r in X) if S.get("bouei") else 0
             F = [f"<strong>令和{Y-2018}年度（{span}）：{len(X):,}件</strong>。" + (f"うち金額の分かる{len(A):,}件の合計は" if no else "合計は") + f"<strong>{oku(T)}億円</strong>。" + ("1年分がそろった数字。" if full else "まだ年度の途中の数字。") + ("、".join(([f"{S['nonum']}契約{no-npub}件"] if no - npub else []) + ([f"金額が公表されていない契約{npub}件"] if npub else [])) + f"は、合計に入れていない。{S['extra']}" if no else "") + ("" if full else S.get("late", "")),
@@ -304,7 +330,7 @@ def build(R, now, log, checked):
             L.append(dict(id=s, name=S["name"], checked=checked.get(s, ""), alert=False, tag=span + ("" if full else "・途中経過"), total=[round(T/1e8, 2), f"金額の分かる契約の合計（{'1年分' if full else str(ms[0][1])+'〜'+str(ms[-1][1])+'月公表分' if len(ms)>1 else str(ms[0][1])+'月公表分'}）"],
                 note=f"{S['name']}が{S.get('what', '毎月公表している契約の一覧')}（{span}）を、このサイトで1件ずつ集計した。金額は公表資料の「{S.get('col', '契約金額')}」のとおりで、複数年の契約では、全期間の額が書かれていることがある。この期間に支払った額ではない。随意契約は競争入札によらない契約で、それだけで問題があることを意味しない。" + S.get("scope", "") + ("" if full else "年度の途中なので、ほかの年度の合計とは比べられない。"),
                 primary_facts=[dict(text=t, src=key) for t in F], houjin=H,
-                houjin_note=f"金額の大きい{len(H)}社・団体だけを表示。出典：{S['name']}の公表資料（{span}）。" + S.get("jv", "法人番号でまとめた。共同で受けた契約は法人別に分けず「共同」とした。"), months=M,
+                houjin_note=f"金額の大きい{len(H)}社・団体だけを表示。出典：{S['name']}の公表資料（{span}）。" + S.get("jv", "法人番号でまとめ、番号のない契約は同じ名前の会社に合わせた。共同で受けた契約は法人別に分けず「共同」とした。"), months=M,
                 accounts=[dict(name=k, amount_oku=round(KS[k]/1e8, 2), alert=False, note=f"{span}。{len(v):,}件。うち合計に入れたのは{sum(r['amount'] is not None for r in v):,}件。", contract=k, src_key=key, src_url=S["page"]) for k, v in K.items()]))
         years[str(Y)] = L
     js = "/* 自動更新で作られるファイル。手で直さない。 */\nwindow.FOJ_AUTO=" + json.dumps(dict(checked=now.strftime("%Y年%-m月%-d日"), log=log[-12:], sources=sources, years=years), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n"
@@ -324,11 +350,11 @@ def entry(R, years, label, now):
     for Y, L in years.items():
         X = [r for r in R if str(fy(r["y"], r["m"])) == Y]; ids = [m["id"] for m in L]; cos = {}; rows = []
         for r in X:
-            hid = r["party"].startswith(("（", "個人（")); key = r["party"][:2] if hid else r["party"] if r["jv"] else r["hojin"] or r["party"]
-            if key not in cos: cos[key] = [len(cos), ("（個人。名前は載せていません）" if r["party"].startswith("個人") else "（相手は公表資料に書かれていない）") if hid else label(r), key if re.fullmatch(r"\d{13}", key) else "", 1 if r["jv"] or len(r["hojin"]) > 13 else 0]
+            hid = r["party"].startswith(("（", "個人（")); key = r["party"][:2] if hid else r["party"] if r["jv"] else r["h2"] or nk(r["party"])
+            if key not in cos: cos[key] = [len(cos), ("（個人。名前は載せていません）" if r["party"].startswith("個人") else "（相手は公表資料に書かれていない）") if hid else label(r), key if re.fullmatch(r"\d{13}", key) else "", 1 if r["jv"] or len(r["h2"]) > 13 else 0]
             rows.append([ids.index(r["src"]), cos[key][0], r["name"], r["date"], None if r["amount"] is None else round(r["amount"]), 1 if r["kind"] == "随意契約" else 0, 1 if r["works"] else 0, round(r["rate"] * 100, 1) if r["rate"] else None, r["raw"], f"{r['y']}-{r['m']:02d}"])
         rows.sort(key=lambda x: -(x[4] or 0))
-        offs = [dict(id=m["id"], name=m["name"], oku=m["total"][0], n=sum(x["n"] for x in m["months"]), page=SRC[m["id"]]["page"], last=m["months"][-1]["label"], checked=m["checked"]) for m in L]
+        offs = [dict(id=m["id"], name=m["name"], oku=m["total"][0], n=sum(x["n"] for x in m["months"]), page=SRC[m["id"]]["page"], last=m["months"][-1]["label"], first=m["months"][0]["label"], nm=len(m["months"]), checked=m["checked"]) for m in L]
         out[f"search_fy{Y}.js"] = f"window.FOJ_S=window.FOJ_S||{{}};FOJ_S[{Y}]=" + dump(dict(co=[c[1:] for c in cos.values()], r=rows)) + ";\n"
         ym = sorted({(r["y"], r["m"]) for r in X}); A = [r for r in X if r["amount"] is not None]; finds = []
         if A:
