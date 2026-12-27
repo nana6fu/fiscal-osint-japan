@@ -17,7 +17,7 @@
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif}
 
 /* HEADER */
-header{padding:14px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#0d1117;position:sticky;top:0;z-index:100}
+header{padding:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#0d1117;position:sticky;top:0;z-index:100}
 .header-left h1{font-size:15px;font-weight:900;color:var(--text-bright)}
 .header-left h1 span{color:var(--red)}
 .header-left p{font-size:10px;color:var(--text-dim);margin-top:2px;font-family:var(--font-mono)}
@@ -43,10 +43,18 @@ a.badge:hover{background:#2a3548;color:#fff !important;cursor:pointer}
 .sum-alert{position:absolute;top:8px;right:8px;font-size:9px;color:var(--red);border:1px solid var(--red-dim);padding:1px 5px;border-radius:2px;font-family:var(--font-mono);background:#1a0508}
 
 /* LAYOUT */
-.layout{display:flex;height:calc(100vh - 152px)}
+.layout{display:flex;align-items:flex-start;border-bottom:1px solid var(--border)}
 
 /* LEFT SIDEBAR */
-.ministry-list{width:220px;flex-shrink:0;border-right:1px solid var(--border);overflow-y:auto;padding:10px 0}
+.ministry-list{width:230px;flex-shrink:0;border-right:1px solid var(--border);overflow-y:auto;padding:10px 0;position:sticky;top:var(--nav-h,110px);max-height:calc(100vh - var(--nav-h,110px))}
+.min-note{font-size:11px;color:#8b949e;line-height:1.6;padding:2px 14px 8px}
+.min-group{padding:10px 14px;cursor:pointer;border-left:3px solid transparent}
+.min-group:hover{background:#0d1117}
+.min-group .arw{display:inline-block;color:#8b949e;font-size:10px;width:14px;transition:transform .15s}
+.min-group.open .arw{transform:rotate(90deg)}
+.min-item.child{padding-left:28px;padding-top:6px;padding-bottom:6px}
+.min-item.child .min-name{font-weight:500}
+.min-item.hid{display:none!important}
 .ministry-list::-webkit-scrollbar{width:3px}
 .ministry-list::-webkit-scrollbar-thumb{background:#30363d;border-radius:2px}
 .min-item{padding:9px 14px;cursor:pointer;border-left:3px solid transparent;transition:all .15s}
@@ -54,14 +62,14 @@ a.badge:hover{background:#2a3548;color:#fff !important;cursor:pointer}
 .min-item.active{background:#0d1117;border-left-color:var(--red)}
 .min-item.alert{border-left-color:var(--red-dim)}
 .min-item.alert.active{border-left-color:var(--red)}
-.min-name{font-size:12px;font-weight:700;color:var(--text-bright)}
+.min-name{font-size:13px;font-weight:700;color:var(--text-bright)}
 .min-item.alert .min-name{color:var(--red)}
-.min-count{font-size:10px;color:var(--text-dim);margin-top:1px;font-family:var(--font-mono)}
-.min-total{font-size:11px;color:var(--yellow);font-family:var(--font-mono);font-weight:700;margin-top:1px}
+.min-count{font-size:11px;color:var(--text-dim);margin-top:1px;font-family:var(--font-mono)}
+.min-total{font-size:12px;white-space:nowrap;color:var(--yellow);font-family:var(--font-mono);font-weight:700;margin-top:1px}
 .min-tag{display:inline-block;font-size:9px;padding:1px 5px;border-radius:2px;margin-top:3px;font-family:var(--font-mono);background:#1a0508;color:var(--red);border:1px solid var(--red-dim)}
 
 /* CENTER */
-.account-area{flex:1;overflow-y:auto;padding:14px 18px}
+.account-area{flex:1;min-width:0;padding:14px 18px 28px}
 .account-area::-webkit-scrollbar{width:3px}
 .account-area::-webkit-scrollbar-thumb{background:#30363d;border-radius:2px}
 .ministry-header{margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -98,12 +106,16 @@ a.badge:hover{background:#2a3548;color:#fff !important;cursor:pointer}
 .overview-title{font-size:10px;color:var(--text-dim);font-family:var(--font-mono);margin-bottom:8px}
 
 /* 8法人テーブル */
-.houjin-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
-.houjin-table th{background:#0a1a0a;color:#4a8a4a;font-family:var(--font-mono);font-size:9px;padding:6px 8px;text-align:left;border-bottom:1px solid #1a3a1a}
+.houjin-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;line-height:1.6}
+.tblwrap{overflow-x:auto}
+.houjin-table th{background:#0a1a0a;color:#4a8a4a;font-family:var(--font-mono);font-size:11px;padding:6px 8px;text-align:left;border-bottom:1px solid #1a3a1a;white-space:nowrap}
 .houjin-table td{padding:6px 8px;border-bottom:1px solid #0d1a0d;color:var(--text);vertical-align:top}
 .houjin-table tr:hover td{background:#0a160a}
-.houjin-table td.amount{color:var(--red);font-family:var(--font-mono);font-weight:700}
-.houjin-table td.region{color:var(--text-dim);font-size:10px}
+.houjin-table td.amount{color:var(--red);font-family:var(--font-mono);font-weight:700;white-space:nowrap;text-align:right}
+.houjin-table th.amount{text-align:right}
+.houjin-table td.kb{white-space:nowrap}
+.houjin-table .sub{display:block;font-size:11px;color:var(--text-dim)}
+.houjin-table td.region{color:#8b949e;font-size:12px}
 
 .accounts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-bottom:20px}
 .acc-card{background:#0d1117;border:1px solid var(--border);border-radius:6px;padding:12px 14px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
@@ -123,7 +135,7 @@ a.badge:hover{background:#2a3548;color:#fff !important;cursor:pointer}
 .acc-flag{position:absolute;top:7px;right:7px;font-size:9px;color:var(--red);font-family:var(--font-mono);background:#1a0508;border:1px solid var(--red-dim);padding:1px 5px;border-radius:2px}
 
 /* RIGHT PANEL */
-.dpanel{width:0;flex-shrink:0;overflow:hidden;border-left:1px solid var(--border);background:#0a0e14;transition:width .3s}
+.dpanel{width:0;flex-shrink:0;overflow:hidden;border-left:1px solid var(--border);background:#0a0e14;transition:width .3s;position:sticky;top:var(--nav-h,110px);height:calc(100vh - var(--nav-h,110px))}
 .dpanel.open{width:320px}
 .dpanel-inner{width:320px;padding:18px;overflow-y:auto;height:100%;position:relative}
 .dpanel-inner::-webkit-scrollbar{width:3px}
@@ -195,18 +207,27 @@ footer{font-size:10px;color:#30363d;padding:5px 24px;border-top:1px solid #0d111
 /* MOBILE */
 @media(max-width:768px){
   .summary{grid-template-columns:repeat(2,1fr)}
-  .layout{flex-direction:column;height:auto}
-  .ministry-list{width:100%;border-right:none;border-bottom:1px solid var(--border);display:flex;flex-wrap:nowrap;overflow-x:auto;padding:8px;gap:6px}
+  .layout{flex-direction:column;align-items:stretch}
+  .ministry-list{position:static;max-height:none;width:100%;border-right:none;border-bottom:1px solid var(--border);display:flex;flex-wrap:nowrap;overflow-x:auto;padding:8px;gap:6px}
   .min-item{flex-shrink:0;border-left:none;border-bottom:3px solid transparent;padding:6px 10px;border-radius:4px;background:#0d1117}
   .min-item.active{border-bottom-color:var(--red)}
   .min-item.alert{border-bottom-color:var(--red-dim)}
   .min-tag{display:none}
+  .min-note{display:none}
+  .min-group{flex-shrink:0;border-left:none;border-bottom:3px solid transparent;padding:6px 10px;border-radius:4px;background:#111a26}
+  .min-item.child{padding:6px 10px}
   .account-area{padding:10px}
-  .dpanel{position:fixed;bottom:0;left:0;right:0;width:100%!important;height:0;border-left:none;border-top:1px solid var(--border);z-index:1000;transition:height .3s}
+  .dpanel{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%!important;height:0;border-left:none;border-top:1px solid var(--border);z-index:1000;transition:height .3s}
   .dpanel.open{height:70vh;width:100%!important}
   .dpanel-inner{width:100%;height:100%;overflow-y:auto}
   .accounts-grid{grid-template-columns:1fr}
-  .houjin-table{font-size:10px}
+  .houjin-table{font-size:12px}
+  .houjin-table th,.houjin-table td{padding:6px 5px}
+  .houjin-main td{display:block;padding:2px 5px;border-bottom:none}
+  .houjin-main tr{display:block;border-bottom:1px solid #1a3a1a;padding:8px 0}
+  .houjin-main tr:first-child{display:none}
+  .houjin-main td.amount{text-align:left}
+  .houjin-main td.kb .sub{display:inline;margin-left:6px}
 }
 .cost-box{background:#0a0a14;border:1px solid #2a2a4a;border-radius:5px;padding:10px;margin-bottom:12px}
 .cost-title{font-size:10px;color:#6a6aaa;font-family:var(--font-mono);margin-bottom:8px}
@@ -991,31 +1012,45 @@ footer{font-size:10px;color:#30363d;padding:5px 24px;border-top:1px solid #0d111
 </style>
 
 
+<style id="nav-top-style">
+#page-nav{padding:8px 0 !important}
+#nav-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+#nav-top .nt-name{flex:1;min-width:230px}
+#nav-top .nt-ver{color:#8b949e;font-size:11px;white-space:nowrap}
+#cross-fab{background:#1a3a2a;border:1px solid #4ade80;color:#4ade80;font-size:12px;font-weight:600;padding:6px 12px;border-radius:4px;cursor:pointer;white-space:nowrap;font-family:inherit}
+#cross-fab:hover{background:#235239;color:#fff}
+.yr-note{max-width:1400px;margin:26px auto 0;padding:0 20px;color:#8b949e;font-size:13px;line-height:1.7}
+@media(max-width:768px){
+  #nav-top{gap:6px;margin-bottom:6px}
+  #nav-top .nt-name{flex-basis:100%;min-width:0}
+  #nav-top .nt-name div,#nav-top .nt-ver{display:none}
+  #page-nav a[href]{padding:4px 8px !important}
+  #page-nav .nav-links{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none}
+  #page-nav .nav-links::-webkit-scrollbar{display:none}
+}
+</style>
 <style id="nav-body-padding">
 html { scroll-behavior: smooth; }
-body { padding-top: 150px !important; }
+body { padding-top: var(--nav-h,110px) !important; }
 
 /* ナビアンカーへのスクロール時、固定ナビバー分のオフセットを確保 */
 #nav-overview, #nav-ministries, #nav-discretionary, #nav-defense, #nav-companies, #nav-ob {
-  scroll-margin-top: 70px;
+  top: 0 !important;
+  scroll-margin-top: calc(var(--nav-h,110px) + 12px);
 }
 
 @media (max-width: 768px) {
-  body { padding-top: 90px !important; }
   #page-nav > div { padding: 0 12px !important; gap: 4px !important; }
   #page-nav a { font-size: 11px !important; padding: 4px 8px !important; }
   #nav-overview, #nav-ministries, #nav-discretionary, #nav-defense, #nav-companies, #nav-ob {
-    scroll-margin-top: 100px;
+    scroll-margin-top: calc(var(--nav-h,110px) + 12px);
   }
 }
 </style>
 </head>
 <body>
 
-<!-- ▼ フローティング企業横断検索ボット -->
-<div id="cross-fab" onclick="toggleCrossBot()" title="企業横断検索"
-  style="position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#1a3a2a;border:2px solid #4ade80;color:#4ade80;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9998;box-shadow:0 4px 16px rgba(0,0,0,0.5);transition:transform .15s;">🔍</div>
-
+<!-- ▼ 企業横断検索（ボタンは上の帯にある） -->
 <div id="cross-panel" style="display:none;position:fixed;right:20px;bottom:20px;width:360px;max-width:calc(100vw - 40px);max-height:min(560px,calc(100vh - 40px));background:#0a0e1a;border:1px solid #1a3a2a;border-radius:12px;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,0.6);flex-direction:column;overflow:hidden;">
   <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #1a2a1a;background:#0d1729;">
     <div>
@@ -1042,14 +1077,14 @@ function toggleCrossBot(){
   var fab=document.getElementById('cross-fab');
   var panel=document.getElementById('cross-panel');
   if(panel.style.display==='none'||!panel.style.display){
-    panel.style.display='flex'; fab.style.display='none';
+    panel.style.display='flex';
     setTimeout(function(){var q=document.getElementById('cross-q'); if(q) q.focus();},100);
   }else{
-    panel.style.display='none'; fab.style.display='flex';
+    panel.style.display='none'; fab.style.display='';
   }
 }
 </script>
-<!-- /フローティング企業横断検索ボット -->
+<!-- /企業横断検索 -->
 
 <header>
   <div class="header-left">
@@ -1067,25 +1102,12 @@ function toggleCrossBot(){
   padding:10px 0;
 ">
   <div style="max-width:1400px;margin:0 auto;padding:0 20px;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;">
-    <!-- 上段：メディア名＋サブタイトル -->
-    <div style="padding:4px 0 8px;border-bottom:1px solid #1f2937;margin-bottom:8px;">
+    <!-- 上段：メディア名・年度・検索 -->
+    <div id="nav-top">
+      <div class="nt-name">
       <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a>
       <div style="color:#8b949e;font-size:11px;margin-top:2px;line-height:1.4;">国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達</div>
-    </div>
-    <!-- 下段：ナビゲーション -->
-    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-    <a href="#nav-ministries" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">📋 省庁別</a>
-    <a href="#nav-discretionary" style="color:#ffd700;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#2a2510;border:1px solid #ffd700;white-space:nowrap;font-weight:600;transition:all .15s;">随契の割合</a>
-    <a href="#nav-defense" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">👥 OB再就職</a>
-    <a href="#nav-companies" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">🏢 受注上位企業</a>
-    <a href="#nav-ob" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">📈 再就職先と受注額</a>
-    <a href="articles/" style="color:#4a8aff;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;transition:all .15s;">📝 記事</a>
-    <a href="articles/en/index.html" style="color:#86efac;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#0d3a1f;border:1px solid #4ade80;white-space:nowrap;transition:all .15s;">🌐 EN</a>
-    <span style="flex:1"></span>
-    <span style="color:#8b949e;font-size:11px;">v33 / 2026.12.27</span>
-    </div>
-    <!-- 3段目：年度切替＋機能ボタン群（スティッキー） -->
-    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:8px;border-top:1px solid #1f2937;">
+      </div>
       <select id="yearSel" style="background:#0d1117;color:#c9d1d9;border:1px solid #30363d;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">
         <option value="2026">2026年度（令和8年度）</option>
         <option value="2025" selected>2025年度（令和7年度）</option>
@@ -1094,11 +1116,21 @@ function toggleCrossBot(){
         <option value="2006">2006年度（平成18年度）</option>
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
-      <span style="color:#86b9ff;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a2a3a;border:1px solid #3a5a8a;white-space:nowrap;">入札・契約の公開データ</span>
-      <span style="color:#86b9ff;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a2a3a;border:1px solid #3a5a8a;white-space:nowrap;">公開情報のみ使用</span>
-      <a href="us-investment.html" style="color:#4a8aff;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;text-decoration:none;transition:all .15s;">→ 80兆対米投資</a>
-      <a href="hanahaku.html" style="color:#ff6b9d;font-size:12px;padding:5px 10px;border-radius:4px;background:#3a1a2a;border:1px solid #ff6b9d;white-space:nowrap;text-decoration:none;transition:all .15s;">🌸 横浜花博</a>
-      <a href="datasets/" style="color:#4a8aff;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;text-decoration:none;transition:all .15s;">📊 datasets</a>
+      <button id="cross-fab" type="button" onclick="toggleCrossBot()">🔍 会社名で検索</button>
+      <span class="nt-ver">v34 / 2026.12.27</span>
+    </div>
+    <!-- 下段：ナビゲーション -->
+    <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+    <a href="#nav-ministries" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">📋 省庁別</a>
+    <a href="#nav-discretionary" style="color:#ffd700;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#2a2510;border:1px solid #ffd700;white-space:nowrap;font-weight:600;transition:all .15s;">随契の割合</a>
+    <a href="#nav-defense" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">👥 OB再就職</a>
+    <a href="#nav-companies" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">🏢 受注上位企業</a>
+    <a href="#nav-ob" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">📈 再就職先と受注額</a>
+    <a href="articles/" style="color:#4a8aff;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;transition:all .15s;">📝 記事</a>
+    <a href="articles/en/index.html" style="color:#86efac;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#0d3a1f;border:1px solid #4ade80;white-space:nowrap;transition:all .15s;">🌐 EN</a>
+    <a href="us-investment.html" style="color:#4a8aff;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;text-decoration:none;transition:all .15s;">→ 80兆対米投資</a>
+    <a href="hanahaku.html" style="color:#ff6b9d;font-size:12px;padding:5px 10px;border-radius:4px;background:#3a1a2a;border:1px solid #ff6b9d;white-space:nowrap;text-decoration:none;transition:all .15s;">🌸 横浜花博</a>
+    <a href="datasets/" style="color:#4a8aff;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;text-decoration:none;transition:all .15s;">📊 datasets</a>
     </div>
   </div>
 </nav>
@@ -1116,6 +1148,13 @@ function toggleCrossBot(){
 <!-- 概況セクションのアンカー -->
 <div id="nav-overview" style="position:relative;top:-60px;"></div>
 
+<script>
+(function(){
+  var nav=document.getElementById("page-nav");
+  function fit(){ document.documentElement.style.setProperty("--nav-h", nav.offsetHeight+"px"); }
+  fit(); window.addEventListener("resize",fit); window.addEventListener("load",fit);
+})();
+</script>
 <p id="headerSrc" style="display:none">国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達</p>
   </div>
 
@@ -1200,6 +1239,8 @@ function closeWelcomeCard(){
   </div>
 </div>
 
+<p class="yr-note">ここから下は、テーマ別の集計です。上の年度の切り替えでは変わりません。それぞれの見出しに、何年度の数字かを書いています。</p>
+
 <!-- ===== 随意契約クロス分析（v22 2026/05/24） ===== -->
 <div id="nav-discretionary" style="position:relative;top:-70px;"></div>
 <section id="discretionary-cross-section" style="max-width:1400px;margin:32px auto 0;padding:0 20px;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;">
@@ -1208,7 +1249,7 @@ function closeWelcomeCard(){
     
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap;">
       <h2 style="margin:0;font-size:22px;color:#ffd700;font-weight:800;letter-spacing:.3px;">随意契約の割合（省庁別）</h2>
-      <span style="font-size:11px;color:#0a0e1a;background:#ffd700;padding:3px 10px;border-radius:4px;font-weight:700;letter-spacing:1px;">NEW</span>
+      <span style="font-size:12px;color:#0a0e1a;background:#ffd700;padding:3px 10px;border-radius:4px;font-weight:700;white-space:nowrap;">令和7年度</span>
     </div>
     <p style="margin:0 0 18px;color:#aaa;font-size:14px;line-height:1.7;">各省庁が公表した令和7年度の契約一覧から、随意契約の件数の割合を計算した参考値です。<strong style="color:#fff;">割合が高いことは、問題があることを意味しません。</strong>省庁ごとに集計の範囲が違うため、順位としては比べられません。省庁別ページの件数とは、集計した時期と範囲（100万円以上に限るかなど）が違います。</p>
 
@@ -1538,6 +1579,12 @@ function closeWelcomeCard(){
 .reemp-tab-btn:hover:not(.active){background:#161b22}
 .reemp-tab-btn.active{background:#1f6feb;border-color:#1f6feb;color:#fff}
 .reemp-year-sel{background:#161b22;border:1px solid #30363d;color:#f0f6fc;padding:6px 10px;border-radius:6px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.reemp-k{display:flex;align-items:center;gap:10px;font-size:12px;padding:3px 0}
+.reemp-kn{width:230px;flex-shrink:0;color:#c9d1d9}
+.reemp-kb{flex:1;max-width:460px;height:10px;background:#161b22;border-radius:3px;overflow:hidden}
+.reemp-kb i{display:block;height:10px;background:#4a8aff}
+.reemp-kv{width:60px;text-align:right;color:#c9d1d9;white-space:nowrap}
+@media(max-width:600px){.reemp-kn{width:46%}}
 .reemp-year-sel:focus{outline:none;border-color:#58a6ff}
 
 /* Nav links (clickable badges) - 枠線太く+ホバーエフェクトでリンクと識別 */
@@ -1565,10 +1612,11 @@ function closeWelcomeCard(){
     <h2 style="font-size:20px;color:#f0f6fc;margin:0 0 6px;font-weight:600">国家公務員 再就職データ</h2>
     <div style="margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:13px;color:#8b949e">年度：</span><select id="reempYearSel" class="reemp-year-sel" style="min-width:180px"></select></div>
     <div style="color:#8b949e;font-size:12px;margin-bottom:16px" id="reempPeriod"></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:32px" id="reempStats"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px" id="reempStats"></div>
     <div style="background:#0d1117;border-left:3px solid #58a6ff;padding:12px 16px;font-size:13px;color:#8b949e;margin-bottom:24px;line-height:1.7" id="reempNote"></div>
+    <div id="reempKubun" style="margin-bottom:28px"></div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;border-bottom:1px solid #30363d;padding-bottom:12px" id="reempTabs"></div>
-    <div style="font-size:12px;color:#6e7681;margin-bottom:12px">▶ 各カードをクリックすると再就職先の詳細が表示されます</div>
+    <div style="font-size:12px;color:#6e7681;margin-bottom:12px">違う再就職先が3か所以上あった人の一覧です。名前を押すと、再就職先が出ます</div>
     <div id="reempPersons"></div>
     <div style="margin-top:32px;padding:16px;background:#0d1117;border:1px solid #30363d;border-radius:6px;font-size:13px;color:#8b949e" id="reempSource"></div>
   </div>
@@ -1593,23 +1641,30 @@ function closeWelcomeCard(){
 
   // 注記（年度共通）
   document.getElementById("reempNote").innerHTML =
-    '📋 本データは <a href="'+DATA.source_url+'" target="_blank" rel="noopener" style="color:#58a6ff">'+DATA.source_label+'</a> から抽出。情報公開請求不要で公表されている事実情報です。<br>※ '+DATA.note;
+    '法律にもとづいて内閣人事局が公表した資料をもとに、同じ人と同じ再就職先をまとめて数えたものです。<strong style="color:#c9d1d9">再就職の届出や公表は法律で決められた手続きで、再就職先が多いことは、違法や不正を意味しません。</strong>';
 
   function renderYear(yearKey){
     var yearData = DATA.data[yearKey];
     var M = yearData.meta;
     document.getElementById("reempPeriod").textContent = "対象期間：" + M.period;
 
+    var pct=function(n){return (n/M.unique_persons*100).toFixed(1)+"%";};
     var stats=[
-      {label:"届出件数", val:num(M.total_filings)+"件", color:"#c9d1d9"},
-      {label:"対象人数", val:num(M.unique_persons)+"人", color:"#c9d1d9"},
-      {label:"複数（2社+）", val:num(M.multi_2plus)+"人", sub:(M.multi_2plus/M.unique_persons*100).toFixed(1)+"%", color:"#d29922"},
-      {label:"3社以上", val:num(M.multi_3plus)+"人", sub:(M.multi_3plus/M.unique_persons*100).toFixed(1)+"%", color:"#f85149"},
-      {label:"4社以上", val:num(M.multi_4plus)+"人", color:"#f85149"},
-      {label:"5社以上", val:num(M.multi_5plus)+"人", color:"#f85149"}
+      {label:"公表された総数", val:num(M.total_all)+"件"},
+      {label:"うち人数を数えた届出", val:num(M.total_filings)+"件", sub:"再就職した後の届出。警察官の"+num(M.police)+"件は除く"},
+      {label:"届出をした人", val:num(M.unique_persons)+"人"},
+      {label:"再就職先が2か所以上", val:num(M.places_2plus)+"人", sub:pct(M.places_2plus)},
+      {label:"再就職先が3か所以上", val:num(M.places_3plus)+"人", sub:pct(M.places_3plus)},
+      {label:"再就職先が5か所以上", val:num(M.places_5plus)+"人"}
     ];
     document.getElementById("reempStats").innerHTML = stats.map(function(s){
-      return '<div style="background:#161b22;border:1px solid #30363d;border-radius:6px;padding:12px"><div style="font-size:11px;color:#6e7681;letter-spacing:1px;margin-bottom:5px">'+s.label+'</div><div style="font-size:18px;font-weight:600;color:'+s.color+'">'+s.val+'</div>'+(s.sub?'<div style="font-size:11px;color:#6e7681;margin-top:4px">'+s.sub+'</div>':'')+'</div>';
+      return '<div style="background:#161b22;border:1px solid #30363d;border-radius:6px;padding:12px"><div style="font-size:12px;color:#8b949e;margin-bottom:5px">'+s.label+'</div><div style="font-size:18px;font-weight:600;color:#f0f6fc">'+s.val+'</div>'+(s.sub?'<div style="font-size:11px;color:#8b949e;margin-top:3px">'+s.sub+'</div>':'')+'</div>';
+    }).join("");
+
+    // 再就職先の区分（公表された総数の内訳）
+    var ks=M.kubun.slice().sort(function(a,b){return b[1]-a[1];}), kmax=ks[0][1];
+    document.getElementById("reempKubun").innerHTML='<div style="font-size:13px;font-weight:600;color:#f0f6fc;margin-bottom:8px">どんなところに再就職したか（'+num(M.total_all)+'件の内訳）</div>'+ks.map(function(k){
+      return '<div class="reemp-k"><span class="reemp-kn">'+k[0]+'</span><span class="reemp-kb"><i style="width:'+(k[1]/kmax*100).toFixed(1)+'%"></i></span><span class="reemp-kv">'+num(k[1])+'件</span></div>';
     }).join("");
 
     var ministries = Object.keys(yearData.ministries);
@@ -1629,9 +1684,9 @@ function closeWelcomeCard(){
 
     document.getElementById("reempSource").innerHTML =
       '<strong style="color:#c9d1d9">出典：</strong>'+
-      '<a href="'+DATA.source_url+'" target="_blank" rel="noopener" style="color:#58a6ff">'+DATA.source_label+'</a> '+
-      '<span style="color:#6e7681">／ 内閣官房内閣人事局</span>'+
-      '<div style="margin-top:8px;font-size:11px;color:#6e7681">対象：3社以上の再就職届出があった人物のみ（'+M.multi_3plus+'人）／ 2社のみの再就職者（'+(M.multi_2plus-M.multi_3plus)+'人）と単独再就職者は本一覧には含まれません。</div>';
+      '<a href="'+M.url+'" target="_blank" rel="noopener" style="color:#58a6ff">内閣人事局 国家公務員の再就職状況の公表（'+M.period+'）</a>'+
+      ' ／ <a href="'+DATA.source_url+'" target="_blank" rel="noopener" style="color:#58a6ff">ほかの年度の一覧</a>'+
+      '<div style="margin-top:8px;font-size:12px;line-height:1.8">【数え方】対象は、管理職の職員だった人などが離職し、再就職した後に出した届出です。在職中に再就職の約束をしたときの通知（'+num(M.in_office)+'件）と、離職した後、再就職の前に出す届出（'+num(M.before)+'件）、警視正以上の都道府県警察の警察官が再就職の後に出した届出（'+num(M.police)+'件）は、人数の集計に入れていません。自衛隊員の再就職は、別の法律で公表されているため、ここには入っていません。<br>同じ会社で役職が変わったときの届出は、1か所と数えます。名前の違う会社は、グループ会社でも別々に数えます。氏名が同じで官職なども合うものを同じ人として数えており、元の資料の書き方しだいで、わずかにずれることがあります。<br>上の一覧に載せているのは、違う再就職先が3か所以上あった人（'+num(M.places_3plus)+'人）だけです。<br>【訂正 2026年12月27日】以前は、届出が3件以上ある人を「3社以上」と表示していました。同じ会社での役職変更なども別の会社として数えていたため、数え方を直し、全年度を元の資料から作り直しました。</div>';
   }
 
   function selectMinistry(yearKey, m){
@@ -1647,12 +1702,11 @@ function closeWelcomeCard(){
     var persons = DATA.data[yearKey].ministries[m] || [];
     var c = document.getElementById("reempPersons");
     c.innerHTML = persons.map(function(p){
-      var destCount = p.destinations.length;
-      var alertColor = destCount>=5 ? "#f85149" : (destCount>=4 ? "#d29922" : "#58a6ff");
+      var alertColor = "#1f6feb";
       var destHtml = p.destinations.map(function(d){
         return '<div style="display:flex;gap:10px;padding:10px 0;border-top:1px dashed #30363d;font-size:13px;line-height:1.5"><span style="color:#6e7681;flex-shrink:0">→</span><div style="flex:1"><div style="color:#c9d1d9">'+esc(d.name)+'<span style="color:#8b949e"> / '+esc(d.title)+'</span></div><div style="color:#6e7681;font-size:11px;margin-top:2px">'+esc(d.business)+'</div></div></div>';
       }).join("");
-      return '<div class="reemp-card" style="border-left:3px solid '+alertColor+'"><div class="reemp-header"><div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px"><span class="reemp-arrow">▶</span><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600;color:#f0f6fc">'+esc(p.name)+'</div><div style="font-size:12px;color:#8b949e;margin-top:3px">元 '+esc(p.post)+'</div></div></div><div style="background:'+alertColor+';color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0">再就職 '+destCount+'社</div></div><div class="reemp-body"><div class="reemp-body-inner">'+destHtml+'</div></div></div>';
+      return '<div class="reemp-card" style="border-left:3px solid '+alertColor+'"><div class="reemp-header"><div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px"><span class="reemp-arrow">▶</span><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600;color:#f0f6fc">'+esc(p.name)+'</div><div style="font-size:12px;color:#8b949e;margin-top:3px">元 '+esc(p.post)+'</div></div></div><div style="background:'+alertColor+';color:#fff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0">再就職先 '+p.places+'か所</div></div><div class="reemp-body"><div class="reemp-body-inner">'+destHtml+'</div></div></div>';
     }).join("");
 
     Array.prototype.forEach.call(c.querySelectorAll(".reemp-header"), function(h){
@@ -2781,25 +2835,49 @@ function renderChiseiTable(m){
   return html;
 }
 
+var OPEN_GROUPS={};
 function renderMinistries(){
   var el=document.getElementById("ministryList");
   el.innerHTML="";
+  // 「国土交通省 ○○局」のように同じ省の機関が3つ以上あるときは、省の見出しでまとめる
+  var cnt={}; MINISTRIES_ACTIVE.forEach(function(m){ var g=m.name.split(" "); if(g.length>1&&m.months) cnt[g[0]]=(cnt[g[0]]||0)+1; });
+  if(MINISTRIES_ACTIVE.some(function(m){return m.months;})){
+    var nt=document.createElement("div"); nt.className="min-note"; nt.textContent="金額は、公表された契約のうち金額の分かるものの合計。年度の途中の数字です。"; el.appendChild(nt);
+  }
   MINISTRIES_ACTIVE.forEach(function(m){
+    var g=m.name.split(" ")[0], child=cnt[g]>=3&&m.name!==g;
+    if(child&&!document.getElementById("grp-"+g)){
+      var ms=MINISTRIES_ACTIVE.filter(function(x){return x.name.split(" ")[0]===g&&x.name!==g;});
+      var sum=ms.reduce(function(s,x){return s+Math.round(ministryTotal(x)[0]*100);},0)/100;
+      var h=document.createElement("div"); h.className="min-group"; h.id="grp-"+g;
+      h.innerHTML='<div class="min-name"><span class="arw">▶</span>'+g+'</div><div class="min-count">'+ms.length+'か所の合計</div><div class="min-total">'+(sum>=10000?Math.floor(sum/10000)+'兆'+Math.round(sum%10000).toLocaleString()+'億円':fmtAmount(sum))+'</div>';
+      h.onclick=function(){ toggleGroup(g,!OPEN_GROUPS[g]); };
+      el.appendChild(h);
+    }
     var div=document.createElement("div");
-    div.className="min-item"+(m.alert?" alert":"");
+    div.className="min-item"+(m.alert?" alert":"")+(child?" child":"");
+    if(child) div.dataset.g=g;
     div.id="min-"+m.id;
-    var tot=ministryTotal(m);
+    var tot=ministryTotal(m), per=m.months&&tot?(/（(.+?)公表分）/.exec(tot[1])||[])[1]:"";
     div.innerHTML=
-      '<div class="min-name">'+m.name+'</div>'+
-      
-      '<div class="min-count">'+(tot?tot[1]:'項目別に掲載')+'</div>'+
+      '<div class="min-name">'+(child?m.name.slice(g.length+1):m.name)+'</div>'+
+      '<div class="min-count">'+(per?per+"分":(tot?tot[1]:'項目別に掲載'))+'</div>'+
       (tot?'<div class="min-total">'+fmtAmount(tot[0])+'</div>':'')+
       "";
-    div.onclick=function(){selectMinistry(m);};
+    div.onclick=function(){
+      selectMinistry(m);
+      var ly=document.querySelector(".layout"), nh=document.getElementById("page-nav").offsetHeight, y=ly.getBoundingClientRect().top+window.scrollY-nh;
+      if(window.scrollY>y) window.scrollTo(0,y);
+    };
     el.appendChild(div);
   });
-  var yr = document.getElementById("yearSel").value;
+  Object.keys(cnt).forEach(function(g){ if(cnt[g]>=3) toggleGroup(g,!!OPEN_GROUPS[g]); });
   if(typeof appendModMinistryItem === "function") appendModMinistryItem();
+}
+function toggleGroup(g,open){
+  OPEN_GROUPS[g]=open;
+  var h=document.getElementById("grp-"+g); if(h) h.classList.toggle("open",open);
+  document.querySelectorAll(".min-item.child").forEach(function(e){ if(e.dataset.g===g) e.classList.toggle("hid",!open); });
 }
 
 function selectMinistry(m){
@@ -2915,12 +2993,12 @@ function renderAccounts(m){
     html+='<div class="primary-box" style="margin-bottom:14px">';
     var FY={2006:"平成18年度",2023:"令和5年度",2024:"令和6年度",2025:"令和7年度",2026:"令和8年度"}[currentYear]||"令和"+(currentYear-2018)+"年度";
     html+='<div class="primary-box-title">主な受注先（'+m.name+'・'+FY+(m.id==="mlit_r7_kanto"?'・関東地方整備局のみ':'')+'）</div>';
-    html+='<table class="houjin-table">';
-    html+='<tr><th>名称</th><th>区分</th><th>内容</th><th>金額</th></tr>';
+    html+='<table class="houjin-table houjin-main">';
+    html+='<tr><th>名称</th><th>区分</th><th>内容</th><th class="amount">金額</th></tr>';
     m.houjin.forEach(function(h){
       html+='<tr>';
       html+='<td>'+h.name+'</td>';
-      html+='<td class="region">'+h.region+'</td>';
+      html+='<td class="region kb">'+String(h.region).replace(/^([\d,]+件)（(競争[\d,]+・随意[\d,]+)）$/,'$1<span class="sub">$2</span>')+'</td>';
       html+='<td class="region">'+(h.gyomu||"内容は当サイトで確認中")+"</td>";
       html+='<td class="amount">'+(h.amount_oku?h.amount_oku.toLocaleString()+"億円":"—")+"</td>";
       html+='</tr>';
@@ -2934,11 +3012,11 @@ function renderAccounts(m){
   if(m.months && m.months.length){
     var mx=Math.max.apply(null,m.months.map(function(x){return x.oku;}))||1;
     html+='<div class="primary-box" style="margin-bottom:14px"><div class="primary-box-title">月ごとの契約（'+m.name+'・'+(m.months.length)+'か月分）</div>';
-    html+='<table class="houjin-table"><tr><th>月</th><th>件数</th><th>金額の分かる契約の合計</th><th>競争入札</th><th>随意契約</th></tr>';
+    html+='<div class="tblwrap"><table class="houjin-table"><tr><th>月</th><th>件数</th><th>金額の分かる契約の合計</th><th>競争入札</th><th>随意契約</th></tr>';
     m.months.forEach(function(x){
-      html+='<tr><td style="white-space:nowrap">'+x.label+'</td><td class="region">'+x.n+'件</td><td style="white-space:nowrap">'+x.oku.toFixed(2)+'億円<span style="display:inline-block;height:8px;background:#4a8aff;vertical-align:middle;margin-left:6px;width:'+Math.max(1,Math.round(x.oku/mx*90))+'px"></span></td><td class="region">'+x.comp.toFixed(2)+'億円</td><td class="region">'+x.zuii.toFixed(2)+'億円</td></tr>';
+      html+='<tr><td style="white-space:nowrap">'+x.label+'</td><td class="region kb">'+x.n.toLocaleString()+'件</td><td style="white-space:nowrap">'+x.oku.toFixed(2)+'億円<span style="display:inline-block;height:8px;background:#4a8aff;vertical-align:middle;margin-left:6px;width:'+Math.max(1,Math.round(x.oku/mx*90))+'px"></span></td><td class="region kb">'+x.comp.toFixed(2)+'億円</td><td class="region kb">'+x.zuii.toFixed(2)+'億円</td></tr>';
     });
-    html+='</table><div class="primary-src">この表と上の数字は、公表資料が出るたびに自動で更新しています（最後に確認した日：'+(m.checked||AUTO.checked)+'）。四捨五入のため、足した数字が0.01億円ほどずれることがあります。契約の一覧：<a href="datasets/contracts_fy'+currentYear+'.csv">CSV</a></div>';
+    html+='</table></div><div class="primary-src">この表と上の数字は、公表資料が出るたびに自動で更新しています（最後に確認した日：'+(m.checked||AUTO.checked)+'）。四捨五入のため、足した数字が0.01億円ほどずれることがあります。契約の一覧：<a href="datasets/contracts_fy'+currentYear+'.csv">CSV</a></div>';
     var lg=(AUTO.log||[]).filter(function(x){return x.indexOf(m.name)>=0;});
     if(lg.length) html+='<div class="primary-src">訂正の記録：'+lg.join('<br>')+'</div>';
     html+='</div>';
