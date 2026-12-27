@@ -9,7 +9,8 @@ U.SRC["cgr"] = dict(U.SRC["thr"], name="国土交通省 中国地方整備局", 
 for k, n, u in (("ktr", "関東地方整備局", "https://www.ktr.mlit.go.jp/"), ("hkd", "北海道開発局", "https://www.hkd.mlit.go.jp/")): U.SRC[k] = dict(U.SRC["thr"], name="国土交通省 " + n, page=u, src=f"国土交通省 {n} 入札結果")
 FACT = "<strong>元の資料</strong>：この局の分は、2026年春に集めた「入札結果」の一覧から作った。ほかの局の「契約の公表」の一覧とは資料が違う。金額は税抜きで書かれているため、1.1倍して税込みにそろえた。"
 for k in ("ktr", "cgr", "hkd"): U.SRC[k].update(fact=FACT, extra="", nonum="総額の書かれていない")
-order = ["mof", "mhlw", "soumu", "maff", "meti", "hkd", "thr", "ktr", "hrr", "cbr", "kkr", "cgr", "skr", "qsr"]; U.SRC = {**{k: U.SRC[k] for k in order}, **{k: v for k, v in U.SRC.items() if k not in order}}
+U.SRC["atla"].update(fact="<strong>役所がまとめた実績との比較</strong>：防衛装備庁が別に公表している「中央調達における令和7年度調達実績」は6,660件・4兆7,887億円。このサイトの集計のほうが52件・約596億円少ない。1件ずつの公表に出ていない契約があるとみられるが、差の内訳は公表資料からは分からない。")
+order = list(U.ORDER); order.insert(order.index("skr"), "cgr"); U.SRC = {k: U.SRC[k] for k in order}
 def legacy(k, d):
     L = json.load(open(P / f"mlit_{d}_dl/{d}_r7_all_full.json"))["all_cases"]; out = []
     for i, r in enumerate(L):
@@ -18,17 +19,21 @@ def legacy(k, d):
                         amount=round(r["contract_amount_excl"] * 1.1), raw="", rate=r["rate_pct"] / 100 if r["rate_pct"] else None, note="", row=i + 1))
     return out
 def main():
-    now = datetime.datetime.now(U.JST); st = json.loads(U.STATE.read_text()); R = []
+    now = datetime.datetime.now(U.JST); st = json.loads(U.STATE.read_text()); R = []; new = f"{now:%Y年%-m月%-d日}"
     for s in U.SRC:
         if s in ("ktr", "cgr", "hkd"): R += legacy(s, {"ktr": "kanto", "cgr": "chugoku", "hkd": "hokkaido"}[s]); continue
         f = {f"{s}/{p.name}": p.read_bytes() for p in (U.RAW / s).glob("*") if p.suffix in (".xlsx", ".xls", ".pdf")}
         if f: R += U.load(f)
     # 手元の資料には、同じ年度の外の契約が混ざっていないか
     R = [r for r in R if U.fy(r["y"], r["m"]) == 2025]; U.problems.clear()
-    ck = dict(st["sources"], ktr="2026年5月", cgr="2026年5月", hkd="2026年5月")
+    ck = dict(st["sources"], ktr="2026年5月", cgr="2026年5月", hkd="2026年5月", **{k: new for k in U.kakusho.SRC})
     js, csvs, ent = U.build(R, now, [], ck)
     print("問題", U.problems); W = U.W
-    (W / "contracts_fy2025.js").write_text(js, encoding="utf-8")
+    d = json.loads(js[js.index("{"):js.rindex("}") + 1]); L = d["years"]["2025"]   # 終わった年度なので closed の印をつけ、出典の名前を 2026年度の分とぶつからないようにする
+    for m in L: m["closed"] = 1
+    e = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    s = re.sub(r'("src(?:_key)?":"\w+?_auto)"', r'\g<1>25"', e(L))
+    (W / "contracts_fy2025.js").write_text('/* 終わった年度のデータ（auto/legacy2025.py で作成。自動更新の対象外） */\n(function(A){A.years["2025"]=' + s + ";\nvar s=" + e({k + "25": v for k, v in d["sources"].items()}) + ";for(var k in s)A.sources[k]=s[k];})(window.FOJ_AUTO=window.FOJ_AUTO||{years:{},sources:{},log:[]});\n", encoding="utf-8")
     for k, x in ent.items(): (W / k).write_text(x, encoding="utf-8")
     for y, t in csvs.items(): (W / f"contracts_fy{y}.csv").write_text(t, encoding="utf-8")
     print(len(R), "件", U.oku(sum(r["amount"] or 0 for r in R)))

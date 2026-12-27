@@ -6,7 +6,7 @@
 import collections, csv, datetime, html, io, json, os, pathlib, re, sys, time, unicodedata, urllib.parse, urllib.request, warnings
 import openpyxl, pdfplumber
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import seibi, bouei, honsho
+import seibi, bouei, honsho, kakusho
 warnings.filterwarnings("ignore")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/auto/raw"; STATE = ROOT / "data/auto/state.json"; JS = ROOT / "data/auto/contracts.js"
@@ -35,6 +35,9 @@ _k = SRC.pop("ktr"); SRC.update(seibi.SRC); SRC["ktr"] = _k
 SRC = {k: SRC[k] for k in ("daj", "mof", "hkd", "thr", "ktr", "hrr", "cbr", "kkr", "skr", "qsr")}
 SRC.update({k: bouei.conf(k) for k in ("mhkd", "mthk", "mnkt", "mskt", "mkkc", "mtok", "mcgs", "mkys", "mokn")})   # 画面に並べる順
 SRC = {**{k: SRC[k] for k in ("daj", "mof")}, **{k: honsho.conf(k) for k in honsho.SRC}, **{k: v for k, v in SRC.items() if k not in ("daj", "mof")}}
+SRC.update({k: kakusho.conf(k) for k in kakusho.SRC})
+ORDER = ["cao", "npa", "cfa", "daj", "soumu", "mof", "mext", "mhlw", "maff", "meti", "hkd", "thr", "ktr", "hrr", "cbr", "kkr", "skr", "qsr", "env", "naik", "atla", "mhkd", "mthk", "mnkt", "mskt", "mkkc", "mtok", "mcgs", "mkys", "mokn", "court"]   # 画面に並べる順（国の組織の並び順）
+assert set(ORDER) == set(SRC); SRC = {k: SRC[k] for k in ORDER}
 UA = {"User-Agent": "Mozilla/5.0 (compatible; FiscalOSINTJapan/1.0; +https://github.com/nana6fu/fiscal-osint-japan)"}
 problems = []
 SOFT = re.compile("落札率と金額が合わない|契約金額が予定価格より大きい|法人番号が13桁ではない|契約日がおかしい|契約日が読めない|契約が0件|そろっていない|2回載っている|いつもある一覧がない")
@@ -154,6 +157,17 @@ def fetch(s, S):
             if k in seen and seen[k] != b: stop(f"{k}: 同じ月・同じ様式のファイルが2つある（{urls[k]} と {u}）")
             seen[k] = b; urls[k] = u
         forms = None
+    elif S.get("kakusho"):
+        Y = ONLY or fy(now.year, now.month)
+        for y in ([Y] if ONLY else [Y] + ([Y - 1] if 4 <= now.month <= 7 and Y > FIRST[0] else [])):
+            try: L = kakusho.links(s, get, FIRST, y)
+            except RuntimeError:
+                if y == Y and 4 <= now.month <= 8 and Y > FIRST[0]: continue   # 新しい年度のページがまだ無い
+                raise
+            for u, n in L: seen[f"{s}/{n}"] = get(u); time.sleep(.6); kakusho.load(seen[f"{s}/{n}"], s, n, stop)
+        if ONLY:
+            for k, b in seen.items(): (RAW / s).mkdir(parents=True, exist_ok=True); (RAW / k).write_bytes(b)
+        forms = None
     elif S.get("honsho"):
         for u, n in honsho.links(s, get, FIRST, now):
             try: b = get(u)
@@ -188,10 +202,11 @@ def fetch(s, S):
 
 def load(files):
     R = []
-    for key, b in sorted(files.items()):
+    for key, b in sorted(kakusho.pick(files).items()):
         s, n = key.split("/")
         if not b and "kouji_zuikei" in n: continue   # 契約がなく、空のファイルが置かれている
         if SRC[s].get("seibi"): rows = seibi.parse(b, s, n, "工事" if "・工事" in n else "業務" if "・業務" in n else "", stop)
+        elif SRC[s].get("kakusho"): rows = kakusho.load(b, s, n, stop)
         elif SRC[s].get("honsho"): rows = honsho.load(b, s, n, stop)
         elif SRC[s].get("bouei"): rows = bouei.load(b, s, n, stop)
         else: rows = (parse_ktr(b, n) if s == "ktr" else parse(b, s, f"tekiseika{n[:6]}-x" if s == "mof" else key))[3]
@@ -204,7 +219,7 @@ def load(files):
             if a and p and t and abs(a / p - t) > 0.005: r["rate"] = None; r["note"] = (r["note"] + f" 公表資料の落札率{t*100:.1f}%は、金額と予定価格の割合に合わない").strip()
             if len(r["hojin"]) % 13: r["hojin"] = ""
             if not re.fullmatch(r"\d{4}-\d\d-\d\d", r["date"]): r["date"] = "日付は不明"
-    return honsho.dedupe(R) if R and R[0]["src"] == "mhlw" else R
+    return honsho.dedupe(R) if R and R[0]["src"] == "mhlw" else kakusho.dedupe(R) if R and R[0]["src"] == "mext" else R
 
 def verify(R, files, old, only):
     today = datetime.datetime.now(JST).date()
@@ -214,6 +229,7 @@ def verify(R, files, old, only):
         if not ONLY and (today.year * 12 + today.month) - (last[0] * 12 + last[1]) > 5: stop(f"{S['name']}: {last[0]}年{last[1]}月分より後が半年近く出ていない（年度が変わって、公表ページの場所が変わった可能性）")
         if S.get("seibi"): seibi.verify(s, [k.split("/")[1] for k in files], R, stop); continue
         if S.get("bouei"): continue
+        if S.get("kakusho"): kakusho.verify(s, [k.split("/")[1] for k in files], R, FIRST, stop); continue
         if S.get("honsho"): honsho.verify(s, [k.split("/")[1] for k in files], R, FIRST, stop); continue
         ms = sorted({(int(k.split("/")[1][:4]), int(k.split("/")[1][4:6])) for k in files if k.startswith(s + "/")})
         if not ms: continue
@@ -227,9 +243,9 @@ def verify(R, files, old, only):
         w = f"{SRC[r['src']]['name']} {r['y']}年{r['m']}月分 {r['row']}行目「{r['name'][:25]}」"
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", r["date"]) or not (f"{fy(r['y'], r['m'])-1}-04-01" <= r["date"] <= str(today)): stop(f"{w}: 契約日がおかしい（{r['date']}）")
         if r["amount"] is not None:
-            if r["amount"] < 0 or r["amount"] > (2e11 if SRC[only].get("bouei") or SRC[only].get("honsho") else 5e10): stop(f"{w}: 契約金額が大きすぎるか、マイナス（{r['amount']:,.0f}円）")
-            if r["plan"] and r["amount"] > r["plan"] * 1.001: stop(f"{w}: 契約金額が予定価格より大きい")
-            if r["plan"] and r["rate"] and abs(r["amount"] / r["plan"] - r["rate"]) > 0.005 and not SRC[only].get("seibi") and "分担" not in r["note"]: stop(f"{w}: 落札率と金額が合わない")
+            if r["amount"] < 0 or r["amount"] > (5e11 if only == "atla" else 2e11 if SRC[only].get("bouei") or SRC[only].get("honsho") or SRC[only].get("kakusho") else 5e10): stop(f"{w}: 契約金額が大きすぎるか、マイナス（{r['amount']:,.0f}円）")
+            if r["plan"] and r["amount"] > r["plan"] * 1.001 and "公表資料のとおり" not in r["note"]: stop(f"{w}: 契約金額が予定価格より大きい")
+            if r["plan"] and r["rate"] and abs(r["amount"] / r["plan"] - r["rate"]) > 0.005 and not SRC[only].get("seibi") and not SRC[only].get("kakusho") and "分担" not in r["note"]: stop(f"{w}: 落札率と金額が合わない")
         elif not r["raw"]: stop(f"{w}: 契約金額が空欄")
     # 前回より減っていないか（公表後の訂正はあり得るので、小さな変化は通して記録する）
     log = []
@@ -328,7 +344,7 @@ def build(R, now, log, checked):
                 Z = [r for r in X if (r["y"], r["m"]) == (y, m)]
                 M.append(dict(label=f"{y}年{m}月", n=len(Z), oku=round(sum(r["amount"] or 0 for r in Z)/1e8, 2), comp=round(sum(r["amount"] or 0 for r in Z if r["kind"] == "競争入札")/1e8, 2), zuii=round(sum(r["amount"] or 0 for r in Z if r["kind"] == "随意契約")/1e8, 2)))
             L.append(dict(id=s, name=S["name"], checked=checked.get(s, ""), alert=False, tag=span + ("" if full else "・途中経過"), total=[round(T/1e8, 2), f"金額の分かる契約の合計（{'1年分' if full else str(ms[0][1])+'〜'+str(ms[-1][1])+'月公表分' if len(ms)>1 else str(ms[0][1])+'月公表分'}）"],
-                note=f"{S['name']}が{S.get('what', '毎月公表している契約の一覧')}（{span}）を、このサイトで1件ずつ集計した。金額は公表資料の「{S.get('col', '契約金額')}」のとおりで、複数年の契約では、全期間の額が書かれていることがある。この期間に支払った額ではない。随意契約は競争入札によらない契約で、それだけで問題があることを意味しない。" + S.get("scope", "") + ("" if full else "年度の途中なので、ほかの年度の合計とは比べられない。"),
+                note=f"{S['name']}が{S.get('what', '毎月公表している契約の一覧')}（{span}）を、このサイトで1件ずつ集計した。金額は公表資料の「{S.get('col', '契約金額')}」のとおりで、複数年の契約では、全期間の額が書かれていることがある。この期間に支払った額ではない。金額は四捨五入しているので、内訳を足しても合計とわずかに違うことがある。随意契約は競争入札によらない契約で、それだけで問題があることを意味しない。" + S.get("scope", "") + ("" if full else "年度の途中なので、ほかの年度の合計とは比べられない。"),
                 primary_facts=[dict(text=t, src=key) for t in F], houjin=H,
                 houjin_note=f"金額の大きい{len(H)}社・団体だけを表示。出典：{S['name']}の公表資料（{span}）。" + S.get("jv", "法人番号でまとめ、番号のない契約は同じ名前の会社に合わせた。共同で受けた契約は法人別に分けず「共同」とした。"), months=M,
                 accounts=[dict(name=k, amount_oku=round(KS[k]/1e8, 2), alert=False, note=f"{span}。{len(v):,}件。うち合計に入れたのは{sum(r['amount'] is not None for r in v):,}件。", contract=k, src_key=key, src_url=S["page"]) for k, v in K.items()]))
