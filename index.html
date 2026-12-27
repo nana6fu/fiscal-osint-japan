@@ -1082,7 +1082,7 @@ function toggleCrossBot(){
     <a href="articles/" style="color:#4a8aff;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;transition:all .15s;">📝 記事</a>
     <a href="articles/en/index.html" style="color:#86efac;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#0d3a1f;border:1px solid #4ade80;white-space:nowrap;transition:all .15s;">🌐 EN</a>
     <span style="flex:1"></span>
-    <span style="color:#8b949e;font-size:11px;">v24 / 2026.12.27</span>
+    <span style="color:#8b949e;font-size:11px;">v25 / 2026.12.27</span>
     </div>
     <!-- 3段目：年度切替＋機能ボタン群（スティッキー） -->
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:8px;border-top:1px solid #1f2937;">
@@ -1925,7 +1925,7 @@ function closeWelcomeCard(){
     </div>
 
     <div style="background:rgba(0,0,0,.3);border-radius:6px;padding:14px;margin-bottom:10px;font-size:12px;color:#ddd;line-height:1.7">
-      <strong style="color:#5fa8d9">構造：</strong>佐世保基地のR7調達で「施設総合設計」と「技術協力業務」が同年度に発注。落札率はそれぞれ99.9%と100%。ほかの局では、技術協力業務の翌年度以降に、同じ施工者と工事の随意契約を結んだ例がある。
+      <strong style="color:#5fa8d9">構造：</strong>佐世保基地のR7調達で「施設総合設計」と「技術協力業務」が同年度に発注。落札率はそれぞれ99.9%と100%。ほかの局では、技術協力業務の後に、工事を随意契約で発注した例がある。
     </div>
 
     <div style="background:rgba(20,30,40,.4);border-left:3px solid #5fa8d9;border-radius:4px;padding:10px;margin-bottom:10px;font-size:11px;color:#ddd;line-height:1.7">
@@ -6493,7 +6493,7 @@ var CROSS_COMPANIES_R7 = {
      ministries:[
        {name:"デジタル庁", oku:39.7, gyomu:"GSS関連等"},
        {name:"厚生労働省", oku:47.7, gyomu:"厚労省関連¥48億等"}
-     ], alert:true, note:"⚠ R6で4ヶ月指名停止歴あり（無断再委託）、要追跡"},
+     ], alert:true, note:""},
     {name:"日本マイクロソフト株式会社", total_oku:79.30, ministry_count:1,
      ministries:[{name:"デジタル庁", oku:79.30, gyomu:"クラウド・ライセンス関連"}], alert:false, note:""},
     {name:"株式会社三菱総合研究所", total_oku:72.90, ministry_count:2,
@@ -6515,7 +6515,7 @@ var CROSS_COMPANIES_R7 = {
   groups: [
     {name:"NEC関連グループ", total_oku:764.94,
      parts:[{n:"日本電気株式会社", oku:697.34}, {n:"NECフィールディング株式会社", oku:67.60}],
-     note:"NEC本体（4省庁全部）+ NECフィールディング（デジタル庁子会社）。R7主要4省庁の17%。"},
+     note:"NEC本体（4省庁全部）+ NECフィールディング（デジタル庁向けの受注）。R7主要4省庁の17%。"},
     {name:"NTTグループ", total_oku:575.26,
      parts:[{n:"株式会社NTTデータ", oku:402.04}, {n:"NTT東日本", oku:149.70}, {n:"NTTコミュニケーションズ", oku:23.52}],
      note:"NTTデータ+東日本+コミュニケーションズ。デジタル庁・厚労省・財務省にまたがる。"},
@@ -6538,7 +6538,7 @@ function renderCrossCompanies() {
   var h = '';
   h += '<div style="background:rgba(255,90,90,0.08);border:1px solid #c44;border-radius:8px;padding:20px 24px;margin-top:36px;">';
   h += '<h2 style="color:#ff8080;font-size:22px;margin:0 0 6px 0;">🏢 受注額の多い企業（R7主要4省庁・IT系）</h2>';
-  h += '<div style="color:#bbb;font-size:13px;margin-bottom:18px;line-height:1.6;">省庁ごとに見えなかった「単一企業の総受注額」を横串で集計。デジタル庁・総務省・厚労省・財務省の合計¥' + d.totals.ministries_total + '億のうち、<strong style="color:#ffd966;">IT上位7社で¥' + d.totals.top7_it.toFixed(0) + '億（' + d.totals.top7_pct + '%）</strong>を占める構造。</div>';
+  h += '<div style="color:#bbb;font-size:13px;margin-bottom:18px;line-height:1.6;">省庁ごとに見えなかった「単一企業の総受注額」を横串で集計。デジタル庁・総務省・厚労省・財務省の合計¥' + d.totals.ministries_total + '億のうち、<strong style="color:#ffd966;">IT上位7社で¥' + d.totals.top7_it.toFixed(0) + '億（' + d.totals.top7_pct + '%）</strong>を占めます。<strong style="color:#ffcc66">金額は原本と再照合していない参考値です（2026年12月27日時点）。</strong></div>';
   
   h += '<h3 style="color:#ffcc66;font-size:15px;margin:20px 0 8px 0;">▼ 個別企業 Top 12（IT省庁横断）</h3>';
   h += '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:760px;">';
@@ -6969,7 +6969,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <div>
           <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:2px;">NEC × 経済産業省</div>
-          <div style="color:#888;font-size:11px;">再就職の公表あり（2人）</div>
+          <div style="color:#888;font-size:11px;">再就職の公表あり（1人）</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span style="font-size:10px;color:#888;">R5</span>
@@ -7037,7 +7037,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <div>
           <div style="color:#fff;font-size:15px;font-weight:700;margin-bottom:2px;">日立製作所 × 経済産業省</div>
-          <div style="color:#888;font-size:11px;">再就職の公表あり（2人）</div>
+          <div style="color:#888;font-size:11px;">再就職の公表あり（1人）</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <span style="font-size:10px;color:#888;">R5</span>
