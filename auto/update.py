@@ -160,7 +160,9 @@ def fetch(s, S):
             except RuntimeError:
                 if n.split(".")[0].endswith(("kouji_bid", "kouji_zuikei")): continue   # 公共工事は、契約がないとファイルも出ないことがある
                 raise
-            time.sleep(.6); honsho.load(b, s, n, stop); seen[f"{s}/{n}"] = b
+            time.sleep(.6); seen[f"{s}/{n}"] = b
+            if ONLY: (RAW / s).mkdir(parents=True, exist_ok=True); (RAW / s / n).write_bytes(b)
+            honsho.load(b, s, n, stop)
         forms = None
     else:
         page = get(S["page"]).decode("utf-8", "replace")
@@ -344,9 +346,11 @@ def main():
     now = datetime.datetime.now(JST); STOP.unlink(missing_ok=True); off = "--offline" in sys.argv; today = now.strftime("%Y年%-m月%-d日")
     old = json.loads(STATE.read_text()) if STATE.exists() else {}; checked = old.get("sources", {}); log = old.get("log", []); R = []; held = []; save = {}
     for s, S in SRC.items():
+        if os.environ.get("FOJ_SRC") and s not in os.environ["FOJ_SRC"].split(","): off_s = True
+        else: off_s = off
         before = {f"{s}/{p.name}": p.read_bytes() for p in (RAW / s).glob("*") if p.suffix in (".xlsx", ".xls", ".pdf")}; problems.clear(); rows = lg = None; new = {}
         try:
-            new = {} if off else fetch(s, S)
+            new = {} if off_s else fetch(s, S)
             files = {**before, **new}
             if files and not problems: rows = load(files); lg = verify(rows, files, old, s)
         except Exception as e: stop(f"{S['name']}: {type(e).__name__}: {e}")

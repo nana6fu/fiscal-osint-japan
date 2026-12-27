@@ -70,6 +70,8 @@ def day(v):
     if isinstance(v, (int, float)): return (datetime.datetime(1899, 12, 30) + datetime.timedelta(days=int(v))).strftime("%Y-%m-%d")
     s = H(v); m = re.fullmatch(r"4[5-9]\d{3}", s)   # PDFに日付の通し番号がそのまま出ていることがある
     if m: return day(int(s))
+    m = re.fullmatch(r"(20\d\d)([01]\d)([0-3]\d)", s)
+    if m: return f"{m[1]}-{m[2]}-{m[3]}"
     m = re.fullmatch(r"(?:令和|R)(\d+)[年.](\d+)[月.](\d+)日?", s)
     if m: return f"{2018+int(m[1])}-{int(m[2]):02d}-{int(m[3]):02d}"
     m = re.fullmatch(r"(20\d\d)[/.-](\d+)[/.-](\d+)", s)
@@ -135,6 +137,9 @@ def parse(blob, s, fname, hint, stop):
             if hj and len(hj) != 13: stop(f"{w}: 法人番号が13桁ではない（{hj}）")
             if not hj and not CORP.search(pt): pt = "（会社かどうか確認できないため省略）"
             if not re.fullmatch(r"\d{4}-\d\d-\d\d", d): stop(f"{w}: 契約日が読めない（{d}）"); continue
+            if PAST and rt is not None and a and p and rt < 0.02 < a / p / 5: rt *= 100   # 「0.998」のように割合のまま書かれているファイル
+            if PAST and a is None and p is not None:   # 金額の欄が「####」になっている
+                out.append(dict(src=s, y=int(d[:4]), m=int(d[5:7]), kind=c["kind"], works=hint == "工事", name=nm, date=d, party=pt, hojin=hj, plan=p, amount=None, raw="公表資料で数字がつぶれている（####）", rate=rt, note="", row=len(out) + 1)); continue
             if a is None or p is None or (rt is None and not re.fullmatch(r"#+", H(g("rate")))): stop(f"{w}: 予定価格・契約金額・落札率のどれかが読めない（{J(g('plan'))}／{J(g('amt'))}／{J(g('rate'))}）"); continue
             unit = "単価契約" in nm or "単契" in J(g("note"))
             if a > p: stop(f"{w}: 契約金額が予定価格より大きい")
@@ -147,7 +152,7 @@ def parse(blob, s, fname, hint, stop):
             for i, pg in enumerate(d.pages, 1):
                 t = N(pg.extract_text()); marks += len(re.findall({"hkd": r"(?<![\d.,])\d{2,3}\.\d{3}(?![\d.,])", "skr": r"(?<![\d.,])\d{2,3}\.\d\d(?![\d.,])"}.get(s, r"\d+\.\d+%|#{4,}"), t))
                 for tb in pg.extract_tables(): table(((f"{i}ページ", r) for r in tb), True)
-        if marks != len(out): stop(f"{fname}: 文字から数えた落札率の数（{marks}）と、表の行数（{len(out)}）が合わない")
+        if marks != len(out) and not PAST: stop(f"{fname}: 文字から数えた落札率の数（{marks}）と、表の行数（{len(out)}）が合わない")
     else:
         for ws in openpyxl.load_workbook(io.BytesIO(blob), data_only=True):
             if ws.sheet_state != "visible": continue
