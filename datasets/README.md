@@ -22,7 +22,7 @@ Recommended (but not required) citation:
 - 単位: 円
 - 契約金額が数字で書かれていない契約（単価契約など）は、金額を空欄にし、元の記載を別の列に残しています。推測で補っていません。
 - 複数年の契約は、全期間の金額が入っています。
-- 出典: [デジタル庁](https://www.digital.go.jp/procurement/proper-public-procurement)、[財務省](https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm)、国土交通省 [北海道開発局](https://www.hkd.mlit.go.jp/ky/jg/koujikanri/jtfkjs0000009dk3.html)・[東北](https://www.thr.mlit.go.jp/Bumon/B00013/k00730/nyusatu/keiyakukohyo/top.html)・[関東](https://www.ktr.mlit.go.jp/nyuusatu/nyuusatu00002242.html)・[北陸](https://www.hrr.mlit.go.jp/keiyaku/kekka.html)・[中部](https://www.cbr.mlit.go.jp/contract/nyusatsu_result/index.htm)・[近畿](https://www.kkr.mlit.go.jp/n_info/kekka/tekiseika/kensetu/index.html)・[四国](https://www.skr.mlit.go.jp/send/kouhyou/index.html)・[九州](https://www.qsr.mlit.go.jp/nyusatu_joho/keiyaku/kokyochotatsu/youshiki_01.html)の各地方整備局
+- 出典: [デジタル庁](https://www.digital.go.jp/procurement/proper-public-procurement)、[財務省](https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm)、国土交通省 [北海道開発局](https://www.hkd.mlit.go.jp/ky/jg/koujikanri/jtfkjs0000009dk3.html)・[東北](https://www.thr.mlit.go.jp/Bumon/B00013/k00730/nyusatu/keiyakukohyo/top_koujikonsaru.html)・[関東](https://www.ktr.mlit.go.jp/nyuusatu/nyuusatu00002242.html)・[北陸](https://www.hrr.mlit.go.jp/keiyaku/kekka.html)・[中部](https://www.cbr.mlit.go.jp/contract/nyusatsu_result/index.htm)・[近畿](https://www.kkr.mlit.go.jp/n_info/kekka/tekiseika/kensetu/index.html)・[四国](https://www.skr.mlit.go.jp/send/kouhyou/index.html)・[九州](https://www.qsr.mlit.go.jp/nyusatu_joho/keiyaku/kokyochotatsu/youshiki_01.html)の各地方整備局
 
 ### Series 1: 対米資金フロー (US-bound public capital flows)
 

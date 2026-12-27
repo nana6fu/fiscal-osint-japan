@@ -16,7 +16,7 @@ def _s(name, page, jv=JV1, **k):
     return dict(name=name, page=page, src=f"{name} 公共調達の適正化に係る情報の公表（工事・業務）", top=15, nonum=NONUM, extra="", what=WHAT, scope=SCOPE, jv=jv, seibi=True, **k)
 SRC = {
   "hkd": _s("国土交通省 北海道開発局", "https://www.hkd.mlit.go.jp/ky/jg/koujikanri/jtfkjs0000009dk3.html", files=22, late="部署ごとに別のファイルで公表されていて、最後の月はまだ全部の部署がそろっていないことがある。"),
-  "thr": _s("国土交通省 東北地方整備局", "https://www.thr.mlit.go.jp/Bumon/B00013/k00730/nyusatu/keiyakukohyo/top.html", JV2, need={"競争入札・工事", "競争入札・業務", "随意契約・業務"}, fact=FACT),
+  "thr": _s("国土交通省 東北地方整備局", "https://www.thr.mlit.go.jp/Bumon/B00013/k00730/nyusatu/keiyakukohyo/top_koujikonsaru.html", JV2, need={"競争入札・工事", "競争入札・業務", "随意契約・業務"}, fact=FACT),
   "hrr": _s("国土交通省 北陸地方整備局", "https://www.hrr.mlit.go.jp/keiyaku/kekka.html", files=2, col="当初契約額", tol=0.0011, late="年度の分が、競争入札と随意契約の2つのExcelにまとめて公表されていて、最後の月はまだ全部そろっていないことがある。"),
   "cbr": _s("国土交通省 中部地方整備局", "https://www.cbr.mlit.go.jp/contract/nyusatsu_result/index.htm", need={"競争入札・工事", "競争入札・業務", "随意契約・工事", "随意契約・業務"}, fact=FACT),
   "kkr": _s("国土交通省 近畿地方整備局", "https://www.kkr.mlit.go.jp/n_info/kekka/tekiseika/kensetu/index.html", JV2, need={"競争入札", "随意契約"}),
@@ -32,13 +32,15 @@ def dec(b):
     return b.decode("utf-8", "replace")
 def anchors(page, base):
     page = re.sub(r"<!--.*?-->", "", page, flags=re.S)
-    return [(urllib.parse.urljoin(base, html.unescape(u.strip())), J(html.unescape(re.sub(r"<[^>]+>", " ", t)))) for u, t in re.findall(r'<a\s[^>]*?href\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a>', page, re.S | re.I)]
+    return [(urllib.parse.urljoin(base, html.unescape(u.strip())), J(html.unescape(re.sub(r"<[^>]+>", " ", t)))) for q, u0, t in re.findall(r'<a\s[^>]*?href\s*=\s*(?:["\']([^"\']+)["\']|([^\s"\'>]+))[^>]*>(.*?)</a>', page, re.S | re.I) for u in [q or u0]]
 def links(s, get, FY, first):
     """(URL, 区分のヒント) の一覧。区分のヒントは「工事」「業務」か空。"""
     P = lambda u: anchors(dec(get(u)), u); ok = lambda y, m: (y, m) >= first; o = []
     if s == "hkd": o = [(u, "") for u, t in P(SRC[s]["page"]) if u.endswith(".pdf") and re.match("競争入札|随意契約", t)]
     elif s == "thr":
-        for u, t in P(SRC[s]["page"]):
+        # このページは <a> が閉じられていないので、href だけを拾う
+        for h in re.findall(r'href\s*=\s*"([^"]+\.xlsx)"', re.sub(r"<!--.*?-->", "", dec(get(SRC[s]["page"])), flags=re.S), re.I):
+            u = urllib.parse.quote(urllib.parse.urljoin(SRC[s]["page"], html.unescape(h)), safe=":/%")
             m = re.search(r"/(\d\d)(\d\d)_公共調達の適正化\((工事|業務)・(競争|随意契約)\)\.xlsx$", unicodedata.normalize("NFKC", urllib.parse.unquote(u)))
             if m and ok(2000 + int(m[1]), int(m[2])): o.append((u, m[3]))
     elif s == "hrr": o = [(u, "") for u, t in P(SRC[s]["page"]) if re.search(rf"/kouji_konsaru_(kyousou|zuikei){FY}\.xlsx$", u)]
