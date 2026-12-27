@@ -64,10 +64,13 @@ def links(s, get, FY, first):
                 if m and u.endswith(".pdf") and ok(2018 + int(m[1]), int(m[2])): o.append((u, ""))
     return list(dict.fromkeys(o))
 
+PAST = False   # 終わった年度を1回だけ集めるときに True。元の資料の書き誤りがある行も、分かる形にして残す
 def day(v):
     if isinstance(v, (datetime.datetime, datetime.date)): return v.strftime("%Y-%m-%d")
     if isinstance(v, (int, float)): return (datetime.datetime(1899, 12, 30) + datetime.timedelta(days=int(v))).strftime("%Y-%m-%d")
-    s = H(v); m = re.fullmatch(r"(?:令和|R)(\d+)[年.](\d+)[月.](\d+)日?", s)
+    s = H(v); m = re.fullmatch(r"4[5-9]\d{3}", s)   # PDFに日付の通し番号がそのまま出ていることがある
+    if m: return day(int(s))
+    m = re.fullmatch(r"(?:令和|R)(\d+)[年.](\d+)[月.](\d+)日?", s)
     if m: return f"{2018+int(m[1])}-{int(m[2]):02d}-{int(m[3]):02d}"
     m = re.fullmatch(r"(20\d\d)[/.-](\d+)[/.-](\d+)", s)
     return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else s

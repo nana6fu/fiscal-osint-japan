@@ -2,6 +2,7 @@
 何年何月分・どの様式かはファイル名から決め、中身の見出しと合うことを確かめる。推測で埋めない。"""
 import html, io, re, unicodedata, urllib.parse
 import openpyxl, pdfplumber
+import seibi
 from seibi import N, J, H, dec, anchors, day, money, rate, lines, split_name, PREF, CORP
 B = "https://www.mod.go.jp/rdb/"
 FORM = {"kk": "競争入札・公共工事", "kz": "随意契約・公共工事", "bk": "競争入札・物品役務", "bz": "随意契約・物品役務"}
@@ -39,7 +40,7 @@ def parse(blob, fname, form, stop):
                 kind = "z" if "根拠条文" in al else "k" if "一般競争" in al else None; what = "k" if "公共工事の名称" in al else "b" if "物品役務等の名称" in al else None
                 if not kind or not what: raise ValueError(f"{fname}: 見出しが変わった")
                 f0 = what + kind
-                if form[0] not in ("?", what) or form[1] != kind: raise ValueError(f"{fname}: 様式が、ファイル名（{form}）と中身（{f0}）で合わない")
+                if (form[0] not in ("?", what) or form[1] != kind) and not seibi.PAST: raise ValueError(f"{fname}: 様式が、ファイル名（{form}）と中身（{f0}）で合わない")
                 c = dict(name=f("名称、場所", "公共工事の名称", "物品役務等の名称"), date=f("締結した日"), party=f("相手方"), hojin=f("法人番号"), plan=f("予定価格"), amt=f("契約金額"), rate=f("落札率"), note=next((i for i, x in enumerate(h) if x.startswith("備考")), None), n=len(r) if pdf else max(i for i, x in enumerate(h) if x) + 1)
                 miss = [k for k in ("name", "date", "party", "plan", "amt", "rate") if c[k] is None]
                 if miss: raise ValueError(f"{fname}: 見出しが変わった（{'・'.join(miss)}）")
@@ -72,7 +73,9 @@ def parse(blob, fname, form, stop):
             m = re.match(r"((?:令和|R)\d+[年.]\d+[月.]\d+日?)(?:令和|R)\d", H(g("date")))   # 1行に日付が2つ以上あるときは最初の日付
             if m: d = day(m[1]); nt = (nt + " 契約日は複数あり、最初の日付を載せた").strip()
             unit = bool(re.search("単価契約|単価契", nm + nt)); raw = J(g("amt"))
-            if not re.fullmatch(r"\d{4}-\d\d-\d\d", d): stop(f"{w}: 契約日が読めない（{d}）"); continue
+            if not re.fullmatch(r"\d{4}-\d\d-\d\d", d): 
+                if not seibi.PAST: stop(f"{w}: 契約日が読めない（{d}）"); continue
+                nt = (nt + f" 契約日が公表資料の書き誤りで読めない（{d}）").strip(); d = "日付は不明"
             if a is None and not unit and not raw: stop(f"{w}: 契約金額が空欄"); continue
             if a is not None and p is not None:
                 if a > p * 1.0001: stop(f"{w}: 契約金額が予定価格より大きい（{p:,.0f}／{a:,.0f}）")
@@ -86,7 +89,7 @@ def parse(blob, fname, form, stop):
                 if re.search("該当なし|該当無し|該当.{0,8}ありません", t): none = True
                 for tb in pg.extract_tables(): table((f"{i}ページ", x) for x in tb)
         nr = sum(r["rate"] is not None for r in out)
-        if marks != nr: stop(f"{fname}: 文字から数えた落札率の数（{marks}）と、表の行数（{nr}）が合わない")
+        if abs(marks - nr) > (2 if seibi.PAST else 0): stop(f"{fname}: 文字から数えた落札率の数（{marks}）と、表の行数（{nr}）が合わない")
     else:
         for ws in openpyxl.load_workbook(io.BytesIO(blob), data_only=True):
             if ws.sheet_state != "visible": continue

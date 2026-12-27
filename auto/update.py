@@ -14,7 +14,7 @@ STOP = ROOT / "auto/stop.txt"
 FIRST = (2026, 4)          # この月より前は集めない
 ONLY = int(os.environ.get("FOJ_FY") or 0)   # 終わった年度を1回だけ集めるとき（例: FOJ_FY=2025）。ふだんは使わない
 if ONLY:
-    W = pathlib.Path(os.environ["FOJ_WORK"]); RAW = W / "raw"; STATE = W / "state.json"; JS = W / f"contracts_fy{ONLY}.js"; STOP = W / "stop.txt"; FIRST = (ONLY, 4)
+    W = pathlib.Path(os.environ["FOJ_WORK"]); seibi.PAST = True; RAW = W / "raw"; STATE = W / "state.json"; JS = W / f"contracts_fy{ONLY}.js"; STOP = W / "stop.txt"; FIRST = (ONLY, 4)
 JST = datetime.timezone(datetime.timedelta(hours=9))
 SRC = {
   "daj": dict(name="デジタル庁", page="https://www.digital.go.jp/procurement/proper-public-procurement", top=15,
@@ -37,7 +37,9 @@ SRC.update({k: bouei.conf(k) for k in ("mhkd", "mthk", "mnkt", "mskt", "mkkc", "
 SRC = {**{k: SRC[k] for k in ("daj", "mof")}, **{k: honsho.conf(k) for k in honsho.SRC}, **{k: v for k, v in SRC.items() if k not in ("daj", "mof")}}
 UA = {"User-Agent": "Mozilla/5.0 (compatible; FiscalOSINTJapan/1.0; +https://github.com/nana6fu/fiscal-osint-japan)"}
 problems = []
-def stop(msg): problems.append(msg)
+SOFT = re.compile("落札率と金額が合わない|契約金額が予定価格より大きい|法人番号が13桁ではない|契約日がおかしい|契約日が読めない|契約が0件|そろっていない|2回載っている|いつもある一覧がない")
+soft = []
+def stop(msg): (soft if ONLY and SOFT.search(msg) else problems).append(msg)   # 終わった年度では、元の資料の書き誤りは印をつけて通す
 N = lambda s: unicodedata.normalize("NFKC", str(s if s is not None else "")).strip()
 one = lambda s: re.sub(r"\s+", " ", N(s))
 
@@ -191,7 +193,13 @@ def load(files):
         else: rows = (parse_ktr(b, n) if s == "ktr" else parse(b, s, f"tekiseika{n[:6]}-x" if s == "mof" else key))[3]
         for r in rows: r["file"] = key
         R += rows
-    if ONLY: R = [r for r in R if fy(r["y"], r["m"]) == ONLY]
+    if ONLY:
+        R = [r for r in R if fy(r["y"], r["m"]) == ONLY]
+        for r in R:
+            a, p, t = r["amount"], r["plan"], r["rate"]
+            if a and p and t and abs(a / p - t) > 0.005: r["rate"] = None; r["note"] = (r["note"] + f" 公表資料の落札率{t*100:.1f}%は、金額と予定価格の割合に合わない").strip()
+            if len(r["hojin"]) % 13: r["hojin"] = ""
+            if not re.fullmatch(r"\d{4}-\d\d-\d\d", r["date"]): r["date"] = "日付は不明"
     return honsho.dedupe(R) if R and R[0]["src"] == "mhlw" else R
 
 def verify(R, files, old, only):
@@ -336,12 +344,13 @@ def main():
     now = datetime.datetime.now(JST); STOP.unlink(missing_ok=True); off = "--offline" in sys.argv; today = now.strftime("%Y年%-m月%-d日")
     old = json.loads(STATE.read_text()) if STATE.exists() else {}; checked = old.get("sources", {}); log = old.get("log", []); R = []; held = []; save = {}
     for s, S in SRC.items():
-        before = {f"{s}/{p.name}": p.read_bytes() for p in (RAW / s).glob("*") if p.suffix in (".xlsx", ".xls", ".pdf")}; problems.clear(); rows = lg = None
+        before = {f"{s}/{p.name}": p.read_bytes() for p in (RAW / s).glob("*") if p.suffix in (".xlsx", ".xls", ".pdf")}; problems.clear(); rows = lg = None; new = {}
         try:
             new = {} if off else fetch(s, S)
             files = {**before, **new}
             if files and not problems: rows = load(files); lg = verify(rows, files, old, s)
         except Exception as e: stop(f"{S['name']}: {type(e).__name__}: {e}")
+        if ONLY and new: save.update(new)
         if problems:   # この省庁・局だけ前回のままにする
             held.append((S["name"], list(problems))); problems.clear(); rows = load(before) if before else []; problems.clear()
         else:
@@ -360,6 +369,7 @@ def main():
     for Y, t in csvs.items(): ((W if ONLY else ROOT / "datasets") / f"contracts_fy{Y}.csv").write_text(t, encoding="utf-8")
     mon = collections.defaultdict(lambda: [0, 0])
     for r in R: v = mon[f"{r['src']}:{r['y']}{r['m']:02d}"]; v[0] += 1; v[1] += r["amount"] or 0
+    if ONLY: (W / "soft.txt").write_text("\n".join(soft), encoding="utf-8")
     STATE.write_text(json.dumps(dict(checked=now.isoformat(timespec="seconds"), sources=checked, months={k: [a, round(b)] for k, (a, b) in sorted(mon.items())}, log=log[-50:]), ensure_ascii=False, indent=1) + "\n")
     print("完了", len(R), "件", oku(sum(r["amount"] or 0 for r in R)), "億円")
 if __name__ == "__main__": main()

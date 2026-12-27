@@ -174,6 +174,12 @@ def links(s, get, FIRST, now):
             out += [(x, f"r{y-2018}_{x.split('honsyo_')[1]}") for x in L if not (x.endswith(".pdf") and x[:-4] in X)]
     elif s == "meti":
         for y in range(max(FIRST[0], Y - 1), Y + 1):
+            if y < Y:   # 前の年度は「これまでの契約」のページから
+                u = f"https://www.meti.go.jp/information_2/data/r{y-2018}contract.html"
+                for x in dict.fromkeys(re.findall(r'href="([^"]+/(?:buppin|itaku|kouji)[^"/]*\.(?:xlsx?|pdf))"', dec(get(u)))):
+                    k = re.search(r"(buppin|itaku|kouji)\w*?(bid|zuikei|zuii)", x)
+                    if k: out.append((urllib.parse.urljoin(u, x), f"r{y-2018}_{k[1]}_{k[2]}.{x.rsplit('.', 1)[1]}"))
+                continue
             for k in ("buppin_bid", "itaku_bid", "kouji_bid", "buppin_zuikei", "itaku_zuikei", "kouji_zuikei"): out.append((f"https://www.meti.go.jp/information_2/downloadfiles/{k}_r{y-2018}.xlsx", f"r{y-2018}_{k}.xlsx"))
     else:
         h = re.sub(r"<!--.*?-->", "", dec(get(page)), flags=re.S); T = re.sub(r"\s+", " ", re.sub(r"<(?!a |/a)[^>]+>", "\x01", h)); kind = "k"; cur = None; n = 0
