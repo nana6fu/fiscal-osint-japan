@@ -156,10 +156,11 @@ def links(s, get, FIRST, Y):
             sub = [u for u, t in A if t in (f"令和{k}年度", f"令和{k}年度契約")]
             if not sub: raise RuntimeError(f"{n}: 令和{k}年度のページが見つからない")
             page = sub[0]
-        t = _txt(get(page)); t = re.sub(r"<(?!a\s|/a)[^>]+>", " ", t, flags=re.S); fy = kai = q = None; kai = "ippan"; kd = None
-        pat = r"<a\s[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>|令和\s*[\d０-９]+\s*年度|第\s*[1-4１-４]\s*四半期|特別会計|競争入札に係る情報|随意契約に係る情報"
+        t = _txt(get(page)); t = re.sub(r"<(?!a\s|/a)[^>]+>", " ", t, flags=re.S); fy = kai = q = None; kai = "ippan"; kd = None; kj = ""
+        pat = r"<a\s[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>|令和\s*[\d０-９]+\s*年度|第\s*[1-4１-４]\s*四半期|特別会計|(?:競争入札|随意契約)に係る情報の公表[(（][^)）]*[)）]"
         for m in re.finditer(pat, t, re.S):
             x = J(re.sub(r"<[^>]+>", "", m[2] if m[1] else m[0]))
+            if s == "cfa" and re.search("(?:競争入札|随意契約)に係る情報", x): kj = "_kouji" if "公共工事" in x else ""; kd = "kyoso" if "競争入札" in x else "zui"
             if m[1]:
                 u = urllib.parse.urljoin(page, html.unescape(m[1]))
                 if "競争入札" in x: kd = "kyoso"
@@ -167,7 +168,7 @@ def links(s, get, FIRST, Y):
                 elif "競争性のない" in x: kd = "zui_nashi"
                 elif "随意契約" in x: kd = "zui"
                 if not u.endswith(".xlsx") or not kd: continue
-                if s == "cfa": out.append((u, f"r{k}_{kai}_{kd}.xlsx"))
+                if s == "cfa": out.append((u, f"r{k}_{kai}_{kd}{kj}.xlsx"))
                 elif s == "env": out.append((u, f"r{k}_{kd}_{'kouji' if '公共工事' in x else 'buppin'}.xlsx"))
                 elif fy == k: out.append((u, f"r{k}_{'q' + q if q else 'all'}_{kd}.xlsx"))
             elif re.match(r"令和\d+年度", x): fy = int(re.search(r"\d+", x)[0]); q = None
@@ -177,7 +178,10 @@ def links(s, get, FIRST, Y):
     if len(set(names)) != len(names): raise ValueError(f"{n}: 同じ区分のファイルが2つある（{'・'.join(sorted(x for x in set(names) if names.count(x) > 1))}）")
     return out
 def pick(files):
-    """文科省は年度が終わると四半期ごとの一覧が1年分の一覧に変わる。両方あるときは1年分だけを使う"""
+    """文科省は年度が終わると四半期ごとの一覧が1年分の一覧に変わる。両方あるときは1年分だけを使う。
+    警察庁は、新しい一覧（07kyousou）に古い一覧（07_buppin_kyousou）の中身が全部入っているので、両方あるときは新しいほうだけを使う"""
+    old = lambda k: re.match(r"npa/(r\d+_\d\d)_buppin_(kyousou|zuikei)\.", k)
+    files = {k: v for k, v in files.items() if not (old(k) and f"npa/{old(k)[1]}{old(k)[2]}.xlsx" in files)}
     full = {re.match(r"(.*/r\d+)_all_", k)[1] for k in files if re.match(r".*/r\d+_all_", k)}
     return {k: v for k, v in files.items() if not (re.match(r"mext/r\d+_q\d_", k) and re.match(r"(.*/r\d+)_", k)[1] in full)}
 def verify(s, names, R, FIRST, stop):

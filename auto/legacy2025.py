@@ -9,7 +9,7 @@ U.SRC["cgr"] = dict(U.SRC["thr"], name="国土交通省 中国地方整備局", 
 for k, n, u in (("ktr", "関東地方整備局", "https://www.ktr.mlit.go.jp/"), ("hkd", "北海道開発局", "https://www.hkd.mlit.go.jp/")): U.SRC[k] = dict(U.SRC["thr"], name="国土交通省 " + n, page=u, src=f"国土交通省 {n} 入札結果")
 FACT = "<strong>元の資料</strong>：この局の分は、2026年春に集めた「入札結果」の一覧から作った。ほかの局の「契約の公表」の一覧とは資料が違う。金額は税抜きで書かれているため、1.1倍して税込みにそろえた。"
 for k in ("ktr", "cgr", "hkd"): U.SRC[k].update(fact=FACT, extra="", nonum="総額の書かれていない")
-order = ["mof", "mhlw", "soumu", "maff", "meti", "hkd", "thr", "ktr", "hrr", "cbr", "kkr", "cgr", "skr", "qsr"]; U.SRC = {**{k: U.SRC[k] for k in order}, **{k: v for k, v in U.SRC.items() if k not in order}}
+order = list(U.ORDER); order.insert(order.index("skr"), "cgr"); U.SRC = {k: U.SRC[k] for k in order}
 def legacy(k, d):
     L = json.load(open(P / f"mlit_{d}_dl/{d}_r7_all_full.json"))["all_cases"]; out = []
     for i, r in enumerate(L):
@@ -18,14 +18,14 @@ def legacy(k, d):
                         amount=round(r["contract_amount_excl"] * 1.1), raw="", rate=r["rate_pct"] / 100 if r["rate_pct"] else None, note="", row=i + 1))
     return out
 def main():
-    now = datetime.datetime.now(U.JST); st = json.loads(U.STATE.read_text()); R = []
+    now = datetime.datetime.now(U.JST); st = json.loads(U.STATE.read_text()); R = []; new = f"{now:%Y年%-m月%-d日}"
     for s in U.SRC:
         if s in ("ktr", "cgr", "hkd"): R += legacy(s, {"ktr": "kanto", "cgr": "chugoku", "hkd": "hokkaido"}[s]); continue
         f = {f"{s}/{p.name}": p.read_bytes() for p in (U.RAW / s).glob("*") if p.suffix in (".xlsx", ".xls", ".pdf")}
         if f: R += U.load(f)
     # 手元の資料には、同じ年度の外の契約が混ざっていないか
     R = [r for r in R if U.fy(r["y"], r["m"]) == 2025]; U.problems.clear()
-    ck = dict(st["sources"], ktr="2026年5月", cgr="2026年5月", hkd="2026年5月")
+    ck = dict(st["sources"], ktr="2026年5月", cgr="2026年5月", hkd="2026年5月", **{k: new for k in U.kakusho.SRC})
     js, csvs, ent = U.build(R, now, [], ck)
     print("問題", U.problems); W = U.W
     (W / "contracts_fy2025.js").write_text(js, encoding="utf-8")
