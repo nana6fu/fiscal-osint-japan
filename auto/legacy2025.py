@@ -1,0 +1,35 @@
+"""2025年度だけ：いま役所のサイトから取り直せない3つの局（関東・中国・北海道）の入札結果を、2026年春に集めた手元の資料（mlit_*_dl/*_r7_all_full.json）から足し、
+search_fy2025.js・top_fy2025.js・contracts_fy2025.csv・auto2025.js を作る。1回だけ使う。
+使い方: FOJ_FY=2025 FOJ_WORK=<集めた資料の置き場> python3 auto/legacy2025.py
+手元の資料の契約金額は税抜き。ほかの局の7,500件あまりで、1.1倍すると公表資料の契約金額（税込み）と合うことを確かめた。"""
+import datetime, json, re, unicodedata, sys
+import update as U
+P = U.ROOT; NF = lambda s: re.sub(r"\s+", " ", unicodedata.normalize("NFKC", s or "")).strip()
+U.SRC["cgr"] = dict(U.SRC["thr"], name="国土交通省 中国地方整備局", page="https://www.cgr.mlit.go.jp/", src="国土交通省 中国地方整備局 入札結果")
+for k, n, u in (("ktr", "関東地方整備局", "https://www.ktr.mlit.go.jp/"), ("hkd", "北海道開発局", "https://www.hkd.mlit.go.jp/")): U.SRC[k] = dict(U.SRC["thr"], name="国土交通省 " + n, page=u, src=f"国土交通省 {n} 入札結果")
+FACT = "<strong>元の資料</strong>：この局の分は、2026年春に集めた「入札結果」の一覧から作った。ほかの局の「契約の公表」の一覧とは資料が違う。金額は税抜きで書かれているため、1.1倍して税込みにそろえた。"
+for k in ("ktr", "cgr", "hkd"): U.SRC[k].update(fact=FACT, extra="", nonum="総額の書かれていない")
+order = ["mof", "mhlw", "soumu", "maff", "meti", "hkd", "thr", "ktr", "hrr", "cbr", "kkr", "cgr", "skr", "qsr"]; U.SRC = {**{k: U.SRC[k] for k in order}, **{k: v for k, v in U.SRC.items() if k not in order}}
+def legacy(k, d):
+    L = json.load(open(P / f"mlit_{d}_dl/{d}_r7_all_full.json"))["all_cases"]; out = []
+    for i, r in enumerate(L):
+        y, m = map(int, r["contract_date"].split("-")[:2]); zu = "随意契約" in r["method"] or "プロポーザル" in r["method"]
+        out.append(dict(src=k, y=y, m=m, kind="随意契約" if zu else "競争入札", works=r["kind"] == "工事", name=NF(r["project"]), date=r["contract_date"], party=NF(r["company"]), hojin="", plan=round(r["predicted_excl"] * 1.1) if r["predicted_excl"] else None,
+                        amount=round(r["contract_amount_excl"] * 1.1), raw="", rate=r["rate_pct"] / 100 if r["rate_pct"] else None, note="", row=i + 1))
+    return out
+def main():
+    now = datetime.datetime.now(U.JST); st = json.loads(U.STATE.read_text()); R = []
+    for s in U.SRC:
+        if s in ("ktr", "cgr", "hkd"): R += legacy(s, {"ktr": "kanto", "cgr": "chugoku", "hkd": "hokkaido"}[s]); continue
+        f = {f"{s}/{p.name}": p.read_bytes() for p in (U.RAW / s).glob("*") if p.suffix in (".xlsx", ".xls", ".pdf")}
+        if f: R += U.load(f)
+    # 手元の資料には、同じ年度の外の契約が混ざっていないか
+    R = [r for r in R if U.fy(r["y"], r["m"]) == 2025]; U.problems.clear()
+    ck = dict(st["sources"], ktr="2026年5月", cgr="2026年5月", hkd="2026年5月")
+    js, csvs, ent = U.build(R, now, [], ck)
+    print("問題", U.problems); W = U.W
+    (W / "contracts_fy2025.js").write_text(js, encoding="utf-8")
+    for k, x in ent.items(): (W / k).write_text(x, encoding="utf-8")
+    for y, t in csvs.items(): (W / f"contracts_fy{y}.csv").write_text(t, encoding="utf-8")
+    print(len(R), "件", U.oku(sum(r["amount"] or 0 for r in R)))
+if __name__ == "__main__": main()

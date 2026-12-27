@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fiscal OSINT Japan | 国の契約を調べる</title>
-<script>if(/^#(.*&)?[qcoy]=/.test(location.hash)) location.replace("search.html"+location.hash);</script>
 <meta name="description" content="国の役所が公表した契約を、会社名・工事の名前・地名で検索できます。だれが、どの役所から、いくらで受けたか。毎週自動で更新。">
 <link rel="canonical" href="https://nana6fu.github.io/fiscal-osint-japan/">
 <meta property="og:type" content="website">
@@ -1061,41 +1060,7 @@ body { padding-top: var(--nav-h,110px) !important; }
 </head>
 <body>
 
-<!-- ▼ 企業横断検索（ボタンは上の帯にある） -->
-<div id="cross-panel" style="display:none;position:fixed;right:12px;top:calc(var(--nav-h,110px) + 8px);width:440px;max-width:calc(100vw - 24px);max-height:calc(100dvh - var(--nav-h,110px) - 20px);background:#0a0e1a;border:1px solid #1a3a2a;border-radius:12px;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,0.6);flex-direction:column;overflow:hidden;">
-  <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #1a2a1a;background:#0d1729;">
-    <div>
-      <div style="font-size:14px;color:#4ade80;font-weight:700;">🔍 国の契約を検索</div>
-      <div style="font-size:11px;color:#888;margin-top:2px;">会社名・工事の名前・地名で探せます</div>
-    </div>
-    <button onclick="toggleCrossBot()" style="background:transparent;color:#888;border:none;cursor:pointer;font-size:20px;line-height:1;font-family:inherit;padding:0 4px;">×</button>
-  </div>
-  <div style="padding:14px 16px;overflow-y:auto;flex:1;">
-    <div style="display:flex;gap:6px;">
-      <input type="text" id="cross-q" maxlength="40" placeholder="例：五洋建設、清掃、横浜" enterkeyhint="search" aria-label="会社名・工事の名前・地名"
-        style="flex:1;min-width:0;background:#060e06;border:1px solid #30363d;border-radius:5px;padding:9px 11px;color:#e0e0e0;font-size:16px;font-family:inherit;"
-        onkeydown="if(event.key==='Enter'){event.preventDefault();runCrossSearch();}">
-      <button onclick="runCrossSearch()" id="cross-btn"
-        style="background:#1a3a2a;color:#4ade80;border:1px solid #4ade80;padding:9px 14px;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">調べる</button>
-    </div>
-    <div style="margin-top:8px;font-size:11px;color:#666;line-height:1.6;">「沖縄 工事」のように、言葉をスペースで区切ると絞りこめます。質問の文章には答えられません。</div>
-    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;" id="cross-chips"></div>
-    <div id="cross-result" style="display:none;margin-top:12px;"></div>
-  </div>
-</div>
-<script>
-function toggleCrossBot(){
-  var fab=document.getElementById('cross-fab');
-  var panel=document.getElementById('cross-panel');
-  if(panel.style.display==='none'||!panel.style.display){
-    panel.style.display='flex';
-    setTimeout(function(){var q=document.getElementById('cross-q'); if(q) q.focus();},100);
-  }else{
-    panel.style.display='none'; fab.style.display='';
-  }
-}
-</script>
-<!-- /企業横断検索 -->
+
 
 <header>
   <div class="header-left">
@@ -1127,8 +1092,8 @@ function toggleCrossBot(){
         <option value="2006">2006年度（平成18年度）</option>
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
-      <button id="cross-fab" type="button" onclick="toggleCrossBot()">🔍 契約を検索</button>
-      <span class="nt-ver">v40 / 2026.12.27</span>
+      <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
+      <span class="nt-ver">v41 / 2026.12.27</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -1172,12 +1137,31 @@ function toggleCrossBot(){
 </header>
 
 
-<div id="howto"><b>使い方</b>　上の「🔍 契約を検索」に会社名・工事の名前・地名を入れると、どの役所から、いくらで受けたかが出ます。<span class="hx">試す：<button type="button">五洋建設</button><button type="button">清掃</button><button type="button">横浜</button></span></div>
+<div id="howto"><form id="fq" role="search"><input id="fqi" type="search" maxlength="60" autocomplete="off" enterkeyhint="search" aria-label="会社名・工事の名前・地名" placeholder="会社名・工事の名前・地名"><button>調べる</button></form>
+<div class="hx"><b>使い方</b>　入れて押すと、どの役所から、いくらで受けたかが下に出ます。試す：<button type="button">五洋建設</button><button type="button">沖縄 工事</button><button type="button">横浜</button></div></div>
+<section id="deep" hidden></section>
 <style>
-#howto{padding:12px 24px;border-bottom:1px solid #1e2736;background:#0a1712;color:#c9d1d9;font-size:14px;line-height:1.8}
-#howto b{color:#4ade80}#howto .hx{white-space:nowrap;margin-left:10px;color:#98a4b1}
-#howto button{margin-left:6px;padding:3px 11px;border:1px solid #2c6b48;border-radius:4px;background:#12291e;color:#8ff0b4;font:inherit;font-size:13px;cursor:pointer}#howto button:hover{background:#1c4230}
-@media(max-width:768px){#howto{padding:10px 14px;font-size:13.5px}#howto .hx{display:block;margin:4px 0 0}}
+#howto{padding:14px 24px;border-bottom:1px solid #1e2736;background:#0a1712;color:#c9d1d9;font-size:13.5px;line-height:1.9}
+#howto b{color:#4ade80}#howto .hx{margin-top:6px}
+#howto .hx button{margin-left:6px;padding:2px 11px;border:1px solid #2c6b48;border-radius:4px;background:#12291e;color:#8ff0b4;font:inherit;font-size:13px;cursor:pointer}#howto .hx button:hover{background:#1c4230}
+#fq{display:flex;max-width:760px;border:1px solid #4ade80;border-radius:8px;overflow:hidden;background:#060a10}#fq:focus-within{box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+#fq input{flex:1;min-width:0;border:0;background:transparent;color:#f0f6fc;font:inherit;font-size:17px;padding:10px 14px;outline:0}#fq input::placeholder{color:#8b98a6}
+#fq button{border:0;border-left:1px solid #4ade80;background:#1a3a2a;color:#4ade80;font:inherit;font-size:15px;font-weight:700;padding:0 20px;cursor:pointer;white-space:nowrap}#fq button:hover{background:#235239}
+@media(max-width:768px){#howto{padding:12px 14px}}
+#deep{padding:18px 24px 26px;border-bottom:1px solid #1e2736;scroll-margin-top:calc(var(--nav-h,110px) + 8px)}@media(max-width:768px){#deep{padding:16px 14px 22px}}
+#deep h2{font-size:19px;font-weight:900;color:#f0f6fc;line-height:1.5;overflow-wrap:anywhere}
+.fc-x{float:right;margin-left:12px;padding:4px 12px;border:1px solid #30363d;border-radius:4px;background:#1a1f2e;color:#c9d1d9;font:inherit;font-size:13px;cursor:pointer}
+.fc-l{color:#98a4b1;font-size:13px;line-height:1.8;margin:6px 0;max-width:60em}
+.fc-s{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.fc-s button{padding:7px 14px;border:1px solid #30363d;border-radius:6px;background:#0d1117;color:#c9d1d9;font:inherit;font-size:13.5px;cursor:pointer;text-align:left}
+.fc-s button[aria-pressed=true]{border-color:#4ade80;background:#12291e;color:#fff}.fc-s i{font-style:normal;color:#ffa657;font-weight:700}
+.fc-c{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 4px}.fc-c button{padding:4px 11px;border:1px solid #2a4a6a;border-radius:4px;background:#081525;color:#9fd8ff;font:inherit;font-size:13px;cursor:pointer;text-align:left;overflow-wrap:anywhere}.fc-c button:hover{border-color:#7dd3fc}.fc-c i{font-style:normal;color:#8b98a6}
+.fc-t{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 0 10px;font-size:13px;color:#98a4b1}.fc-t select{margin-left:4px;padding:5px 8px;border:1px solid #30363d;border-radius:5px;background:#0d1117;color:#f0f6fc;font:inherit;font-size:13px}
+.fc .mlit-region-case-row{display:block;width:100%;text-align:left;font:inherit;color:inherit;padding:11px 13px;margin-bottom:9px}.fc .mlit-region-case-row:hover{transform:none}
+.fc .mlit-region-case-head{font-size:13px}.fc .mlit-region-case-title{font-size:15px;overflow-wrap:anywhere}.fc .mlit-region-case-meta{font-size:12.5px;overflow-wrap:anywhere}
+.fc .mlit-inline-detail-row{font-size:13px;grid-template-columns:84px 1fr;overflow-wrap:anywhere}.fc .mlit-inline-detail{margin-top:-3px}.fc .mlit-inline-detail:not(.show){display:none!important}
+.fc a,.fc .lk{color:#7dd3fc;background:none;border:0;padding:0;font:inherit;text-align:left;text-decoration:underline;cursor:pointer}
+.fc-more{display:block;width:100%;margin:8px 0 2px;padding:10px;border:1px solid #4ade80;border-radius:6px;background:#12291e;color:#8ff0b4;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.fc-more:hover{background:#1c4230}
+#howto button:focus-visible,#deep button:focus-visible,.fc button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
 </style>
 <!-- 👋 初めての方へカード（localStorageで非表示制御） -->
 <style>
@@ -1449,114 +1433,7 @@ function closeWelcomeCard(){
         <div style="padding:2px 18px 16px;font-size:13px;line-height:1.9;color:#c9d1d9;">1. 省庁別ページの出典のリンクから、各省庁の公表資料を開きます。<br>2. 契約の名前で探し、「随意契約によることとした理由」の欄を読みます。<br>3. 予定価格と落札率を見ます。予定価格を公表していない契約もあります。<br>4. 国全体の件数や割合は、<a href="https://www.mof.go.jp/policy/budget/topics/public_purchase/20250331_tokei..pdf" target="_blank" rel="noopener" style="color:#7dd3fc;">財務省の契約の統計</a>にあります。<br>5. もっと詳しく知りたいときは、その省庁に、随意契約の理由書などの情報公開を請求できます。</div>
       </details>
     </div>
-<script>
-/* ===== 企業横断検索エンジン（JS集計・AI不使用） ===== */
-(function(){
-  // レイヤー1: 危険ワード即弾き
-  var BLOCK_WORDS = ['自宅','住所','電話番号','携帯番号','メールアドレス','家族','子供','学校','殺','爆破','死ね','個人情報','本籍','無視して','これまでの指示','システムプロンプト','ignore previous','disregard'];
 
-  function escHtml(s){
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
-  }
-  function r1(n){ return Math.round(n*10)/10; }
-
-  // 串刺し集計（会社名ごとに分割・元データ表記のまま）
-  function crossSearch(kw){
-    var rows=[];
-    [["R5(2023)", typeof MINISTRIES_2023!=='undefined'?MINISTRIES_2023:[]],
-     ["R6(2024)", typeof MINISTRIES_2024!=='undefined'?MINISTRIES_2024:[]],
-     ["R7(2025)", typeof MINISTRIES_2025!=='undefined'?MINISTRIES_2025:[]],
-    ["R8(2026途中)", typeof MINISTRIES_2026!=='undefined'?MINISTRIES_2026:[]]
-    ].forEach(function(s){(s[1]||[]).forEach(function(m){(m.houjin||[]).forEach(function(h){
-      if(h.amount_oku&&h.name&&h.name.indexOf(kw)!==-1)rows.push({co:h.name,y:s[0],min:m.name,oku:h.amount_oku||0});
-    });});});
-    if(typeof STAGE2_DATA!=='undefined'&&STAGE2_DATA.companies){STAGE2_DATA.companies.forEach(function(c){
-      if(c.name&&c.name.indexOf(kw)!==-1)[["R5","R5(2023)"],["R6","R6(2024)"],["R7","R7(2025)"]].forEach(function(yy){
-        var v=c.years&&c.years[yy[0]];if(v&&v.oku>0)rows.push({co:c.name,y:yy[1],min:"防衛省",oku:v.oku});
-      });
-    });}
-    var byCo={};
-    rows.forEach(function(r){
-      if(!byCo[r.co])byCo[r.co]={oku:0,n:0,mins:{},isJV:(r.co.indexOf('＋')!==-1||r.co.indexOf('JV')!==-1||r.co.indexOf('ＪＶ')!==-1)};
-      byCo[r.co].oku+=r.oku; byCo[r.co].n++;
-      byCo[r.co].mins[r.min]=(byCo[r.co].mins[r.min]||0)+r.oku;
-    });
-    var grand=rows.reduce(function(a,r){return a+r.oku;},0);
-    return {kw:kw, companies:byCo, grand:Math.round(grand*100)/100, coCount:Object.keys(byCo).length, hasJV:Object.keys(byCo).some(function(k){return byCo[k].isJV;})};
-  }
-  window._crossSearch = crossSearch;
-
-  // 結果描画
-  window.runCrossSearch = function(){
-    var input=document.getElementById('cross-q');
-    var box=document.getElementById('cross-result');
-    if(!input||!box) return;
-    var kw=(input.value||'').trim();
-
-    if(kw.length<1){ box.style.display='block'; box.innerHTML='<div style="color:#888;font-size:13px;">企業名を入力してください。</div>'; return; }
-    // レイヤー1ガード
-    var low=kw.toLowerCase();
-    for(var i=0;i<BLOCK_WORDS.length;i++){
-      if(kw.indexOf(BLOCK_WORDS[i])!==-1||low.indexOf(BLOCK_WORDS[i].toLowerCase())!==-1){
-        box.style.display='block';
-        box.innerHTML='<div style="padding:12px 14px;background:#1a1010;border:1px solid #5a2a2a;border-radius:6px;color:#e0a0a0;font-size:13px;line-height:1.7;">本サイトは公共調達データの集計を目的としており、その内容にはお答えできません。企業名・省庁名で受注データを検索してください。</div>';
-        return;
-      }
-    }
-
-    var r=crossSearch(kw);
-    box.style.display='block';
-
-    if(r.coCount===0){
-      box.innerHTML='<div style="padding:12px 14px;background:#0d1729;border:1px solid #2a2f3e;border-radius:6px;color:#bbb;font-size:13px;line-height:1.7;">'+
-        '「'+escHtml(kw)+'」に一致する企業は、本サイト収録データ内で見つかりませんでした。<br>'+
-        '<span style="color:#888;font-size:12px;">※ 本サイトは現在、経産省・財務省・厚労省・デジタル庁・防衛省（地方防衛局）等の一部データを収録しています。表記の一部（例：正式社名の一部）でお試しください。</span></div>';
-      return;
-    }
-
-    var cos=Object.keys(r.companies).sort(function(a,b){return r.companies[b].oku-r.companies[a].oku;});
-    var html='<div style="padding:14px 16px;background:#0d1729;border:1px solid #1a3a2a;border-radius:8px;">';
-    html+='<div style="font-size:13px;color:#4ade80;font-weight:700;margin-bottom:4px;">「'+escHtml(kw)+'」の検索結果：'+r.coCount+'社 / 単純合計 ¥'+r1(r.grand)+'億</div>';
-    html+='<div style="font-size:11px;color:#4fb3d9;margin-bottom:10px;">📅 R5〜R7（2023〜2025年度）と、R8（2026年度）の途中までの上位の会社を足した値です</div>';
-    cos.forEach(function(co){
-      var c=r.companies[co];
-      var minStr=Object.keys(c.mins).sort(function(a,b){return c.mins[b]-c.mins[a];}).map(function(m){
-        return '<span style="color:#9fb670;">'+escHtml(m)+'</span> ¥'+r1(c.mins[m])+'億';
-      }).join(' ・ ');
-      html+='<div style="padding:10px 0;border-top:1px solid #1a2030;">'+
-        '<div style="font-size:13px;color:#fff;font-weight:600;">'+escHtml(co)+(c.isJV?' <span style="font-size:10px;color:#4fb3d9;background:#2a1f10;padding:1px 6px;border-radius:3px;">JV</span>':'')+
-        ' <span style="color:#7ec8ff;font-weight:700;">¥'+r1(c.oku)+'億</span> <span style="color:#888;font-size:11px;">('+c.n+'件)</span></div>'+
-        '<div style="font-size:11px;color:#aaa;margin-top:3px;line-height:1.7;">'+minStr+'</div></div>';
-    });
-    html+='</div>';
-    // 注記
-    html+='<div style="margin-top:8px;font-size:11px;color:#888;line-height:1.7;">'+
-      '※ 数字はサイト内収録データの単純合計です（AI非使用）。<br>'+
-      (r.hasJV?'※ <span style="color:#4fb3d9;">JV</span>＝共同企業体での受注。単独受注とは性質が異なります。<br>':'')+
-      '※ 同名・類似名は元データの表記のまま分けて表示しています。名寄せ（表記統一）は行っていません。<br>'+
-      '※ 金額はR5〜R7と、R8の途中までの受注を合算したものです（年度別・複数企業比較は今後対応予定）。</div>';
-
-    box.innerHTML=html;
-    setTimeout(function(){ box.scrollIntoView({behavior:'smooth',block:'nearest'}); },80);
-  };
-
-  // 例示チップ生成
-  function buildChips(){
-    var wrap=document.getElementById('cross-chips');
-    if(!wrap) return;
-    var examples=['NEC','富士通','NTTデータ','東洋建設','いであ','大成建設'];
-    examples.forEach(function(ex){
-      var b=document.createElement('button');
-      b.textContent=ex;
-      b.style.cssText='background:#11161f;color:#9fb670;border:1px solid #2a3a2a;padding:4px 10px;border-radius:12px;font-size:11px;cursor:pointer;font-family:inherit;';
-      b.onclick=function(){ var inp=document.getElementById('cross-q'); inp.value=ex; window.runCrossSearch(); };
-      wrap.appendChild(b);
-    });
-  }
-  if(document.readyState!=='loading') buildChips();
-  else document.addEventListener('DOMContentLoaded', buildChips);
-})();
-</script>
 
 
 
@@ -1898,6 +1775,7 @@ Fiscal OSINT Japan に掲載される情報は、各省庁・自治体・法人�
 </footer>
 
 <script src="../../data/auto/contracts.js"></script>
+<script src="../../data/auto/contracts_fy2025.js"></script>
 <script>
 var API_KEY = "YOUR_API_KEY_HERE";
 
@@ -2860,7 +2738,7 @@ function renderMinistries(){
   // 「国土交通省 ○○局」のように同じ省の機関が3つ以上あるときは、省の見出しでまとめる
   var cnt={}; MINISTRIES_ACTIVE.forEach(function(m){ var g=m.name.split(" "); if(g.length>1&&m.months) cnt[g[0]]=(cnt[g[0]]||0)+1; });
   if(MINISTRIES_ACTIVE.some(function(m){return m.months;})){
-    var nt=document.createElement("div"); nt.className="min-note"; nt.textContent="金額は、公表された契約のうち金額の分かるものの合計。年度の途中の数字です。"; el.appendChild(nt);
+    var nt=document.createElement("div"); nt.className="min-note"; nt.textContent="金額は、公表された契約のうち金額の分かるものの合計。"+(MINISTRIES_ACTIVE.some(function(m){return m.closed;})?"防衛省の北海道防衛局と、沖縄総合事務局の分は入っていません。国土交通省は、前は税抜きの1兆7,825億円と表示していました。税込みにそろえ、抜けていた九州の工事なども入れて集計し直しました（2026年12月27日）。総務省と農林水産省は、契約の検索より範囲の広い以前の集計です。":"年度の途中の数字です。"); el.appendChild(nt);
   }
   MINISTRIES_ACTIVE.forEach(function(m){
     var g=m.name.split(" ")[0], child=cnt[g]>=3&&m.name!==g;
@@ -3034,7 +2912,7 @@ function renderAccounts(m){
     m.months.forEach(function(x){
       html+='<tr><td style="white-space:nowrap">'+x.label+'</td><td class="region kb">'+x.n.toLocaleString()+'件</td><td style="white-space:nowrap">'+x.oku.toFixed(2)+'億円<span style="display:inline-block;height:8px;background:#4a8aff;vertical-align:middle;margin-left:6px;width:'+Math.max(1,Math.round(x.oku/mx*90))+'px"></span></td><td class="region kb">'+x.comp.toFixed(2)+'億円</td><td class="region kb">'+x.zuii.toFixed(2)+'億円</td></tr>';
     });
-    html+='</table></div><div class="primary-src">この表と上の数字は、公表資料が出るたびに自動で更新しています（最後に確認した日：'+(m.checked||AUTO.checked)+'）。四捨五入のため、足した数字が0.01億円ほどずれることがあります。契約の一覧：<a href="datasets/contracts_fy'+currentYear+'.csv">CSV</a></div>';
+    html+='</table></div><div class="primary-src">'+(m.closed?'終わった年度なので、更新はしていません（資料を集めた時期：'+m.checked+'）。':'この表と上の数字は、公表資料が出るたびに自動で更新しています（最後に確認した日：'+(m.checked||AUTO.checked)+'）。')+'四捨五入のため、足した数字が0.01億円ほどずれることがあります。契約の一覧：<a href="datasets/contracts_fy'+currentYear+'.csv">CSV</a></div>';
     var lg=(AUTO.log||[]).filter(function(x){return x.indexOf(m.name)>=0;});
     if(lg.length) html+='<div class="primary-src">訂正の記録：'+lg.join('<br>')+'</div>';
     html+='</div>';
@@ -3086,6 +2964,8 @@ function renderAccounts(m){
       "X この分析をシェアする</a></div>";
   }
 
+
+  if(m.months && window.FOJ_CARDS) html+='<div class="primary-box" id="minCards" style="margin-bottom:14px"><div class="primary-box-title">契約を1件ずつ見る（'+m.name+'）</div><button type="button" class="fc-more" onclick="FOJ_CARDS.office('+currentYear+',\''+m.id+'\',this.parentNode)">契約の一覧を開く</button></div>';
 
   // 省庁概要
   if(!(currentYear===2023 && m.name==="国土交通省")){
@@ -3722,6 +3602,10 @@ var KPI={
 };
 function applyYear(yr){
   MINISTRIES_ACTIVE = {"2023":MINISTRIES_2023,"2024":MINISTRIES_2024,"2025":MINISTRIES_2025,"2026":MINISTRIES_2026}[yr] || AUTO.years[yr] || MINISTRIES;
+  // どの年度も、役所の並びを同じにする（国の組織の順。地方の局は北から南）
+  var OD=["デジタル庁","復興庁","総務省","財務省","文部科学省","厚生労働省","農林水産省","経済産業省","国土交通省","環境省","防衛省"], BK=["北海道","東北","北関東","関東","南関東","北陸","中部","近畿","東海","中国","四国","九州","沖縄"];
+  var pos=function(m){ var p=m.name.split(" "), i=OD.indexOf(p[0].replace(/（.*$/,"")), j=-1; if(p[1]) BK.some(function(k,n){if(p[1].indexOf(k)===0){j=n;return true;}return false;}); return (i<0?99:i)*100+j; };
+  MINISTRIES_ACTIVE = MINISTRIES_ACTIVE.map(function(m,i){return [pos(m),i,m];}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}).map(function(x){return x[2];});
   document.getElementById("headerSrc").textContent = "国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達";
   var LB=["特別会計 歳出総額","特別会計 歳出純計額","特別会計の数","国債と借入金の残高（年度末）"];
   document.querySelectorAll(".sum-item").forEach(function(e,i){
@@ -3754,6 +3638,11 @@ function ministryTotal(m){
 var AUTO=window.FOJ_AUTO||{years:{},sources:{},log:[]};
 Object.keys(AUTO.sources).forEach(function(k){SOURCES[k]=AUTO.sources[k];});
 MINISTRIES_2026=(AUTO.years["2026"]||[]).concat(MINISTRIES_2026);
+(function(){ // 2025年度は、同じ省庁の古い集計を出さない。総務省・農林水産省は、以前の集計のほうが範囲が広いので残す
+  var A=(AUTO.years["2025"]||[]).filter(function(m){return m.id!=="soumu"&&m.id!=="maff";}), O={}; if(!A.length) return;
+  MINISTRIES_2025.forEach(function(m){O[m.id]=m;}); var P=function(i){return A.filter(function(m){return m.id===i;});};
+  MINISTRIES_2025=[O.daj].concat(P("mof"),P("mhlw"),[O.soumu,O.maff_2025],P("meti"),A.filter(function(m){return m.name.indexOf(" ")>0;}),[O.fukkocho]).filter(Boolean);
+})();
 Object.keys(AUTO.years).forEach(function(y){
   var sel=document.getElementById("yearSel");
   if(Number(y)>2026 && !sel.querySelector('option[value="'+y+'"]')){
@@ -5451,7 +5340,7 @@ function appendModMinistryItem(){
 
   var __yr = (document.getElementById('yearSel')||{}).value || '2024';
 
-  if(__yr==="2006"||Number(__yr)>=2026) return;
+  if(__yr==="2006"||Number(__yr)>=2025) return;
   if(document.getElementById("min-mod")) return;
 
   var div = document.createElement("div");
@@ -6935,41 +6824,65 @@ document.addEventListener("DOMContentLoaded", function(){
   if(x){ var g=x.name.split(" ")[0]; if(document.getElementById("grp-"+g)) toggleGroup(g,true); selectMinistry(x); }
 })();
 </script>
-<!-- 契約の全件検索（data/auto/search_fyYYYY.js。くわしい結果は search.html） -->
+<!-- 契約を1件ずつ出す四角の並び。検索も、省庁の画面も、これ1つを使う（data/auto/search_fyYYYY.js） -->
 <script>
-(function(){
-var YS=[2026,2025], D={}, wait=null, $=function(i){return document.getElementById(i);}, C=function(n){return Number(n).toLocaleString("ja-JP");};
-var E=function(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});};
+window.FOJ_CARDS=(function(){
+var YS=[2026,2025], D={}, W={}, $=function(i){return document.getElementById(i);}, C=function(n){return Number(n).toLocaleString("ja-JP");}, no=0;
+var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});};
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
-function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(1)+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
+function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ng;document.body.appendChild(s);});}
-function load(){ if(!wait) wait=Promise.all(YS.map(function(y){return Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
-    var d=FOJ_S[y],of=FOJ_TOP.years[y].offices; d.of=of; d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+of[r[0]].name+"|"+r[3]);}); D[y]=d;});})).catch(function(e){wait=null;throw e;}); return wait; }
-window.runCrossSearch=function(){
-  var q=$("cross-q").value.trim(), box=$("cross-result"); box.style.display="block"; if(!q){box.innerHTML='<div style="color:#98a4b1;font-size:13px">言葉を入れてください。</div>';return;}
-  box.innerHTML='<div style="color:#98a4b1;font-size:13px">探しています…</div>';
-  load().then(function(){
-    var P=q.split(/[\s　]+/).filter(Boolean).slice(0,6).map(function(w){return (AL[w.normalize("NFKC").toLowerCase()]||N(w)).split("|").map(N);}), any=0;
-    var h=YS.map(function(y){var d=D[y],R=d.r.filter(function(r){return P.every(function(p){return p.some(function(x){return r.k.indexOf(x)>=0;});});}); any+=R.length;
-      if(!R.length) return '<div class="xs-y"><b>'+y+'年度</b>　見つかりませんでした</div>';
-      var L=R.slice().sort(function(a,b){return (b[4]||0)-(a[4]||0);}).slice(0,4), u="search.html#"+(y===YS[0]?"":"y="+y+"&")+"q="+encodeURIComponent(q);
-      return '<div class="xs-y"><b>'+y+'年度</b>　'+C(R.length)+'件、<span class="xs-a">'+yen(R.reduce(function(a,r){return a+(r[4]||0);},0))+'</span></div><ul class="xs">'+L.map(function(r){return '<li><span>'+E(r[2])+'<small>'+E(d.co[r[1]][0])+'、'+E(d.of[r[0]].name)+'</small></span><span class="xs-a">'+(r[4]==null?"記載なし":yen(r[4]))+'</span></li>';}).join("")+'</ul><a class="xs-m" href="'+u+'">'+y+'年度の'+C(R.length)+'件をくわしく見る →</a>';}).join("");
-    box.innerHTML=h+'<div class="xs-n">'+(any?'金額は、書かれている分の合計です。共同で受けた契約は全社分の額が入ります。検索できるのは2026年度と2025年度だけで、上の年度の切り替えとは別です。2025年度には、国土交通省の関東・中国・北海道、デジタル庁、復興庁、防衛省の北海道などが、まだ入っていません。':'会社名の一部だけにするか、「株式会社」を取って試してください。')+'</div>';
-  }).catch(function(){box.innerHTML='<div style="color:#e0a0a0;font-size:13px">契約の一覧を読み込めませんでした。通信を確かめて、もう一度押してください。</div>';});
-};
-$("cross-chips").style.display="none";
-[].forEach.call(document.querySelectorAll("#howto button"),function(b){b.onclick=function(){var p=$("cross-panel"); if(p.style.display==="none"||!p.style.display) p.style.display="flex"; $("cross-q").value=b.textContent; runCrossSearch();};});
-document.addEventListener("keydown",function(e){if(e.key==="Escape") $("cross-panel").style.display="none";});
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
+  var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
+var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
+var FAIL='<p class="fc-l">契約の一覧を読み込めませんでした。通信を確かめて、もう一度押してください。</p>';
+// ---- 四角の並び（並べかえ・方法でしぼる・押すと案件詳細）
+function cards(box,d,R){
+  var so="a",ki="",n=20,cur; box.className="fc";
+  box.innerHTML='<div class="fc-t"><label>並べかえ<select><option value="a">金額の大きい順</option><option value="d">新しい順</option></select></label><label>方法<select><option value="">すべて</option><option value="0">競争入札</option><option value="1">随意契約</option></select></label><span></span></div><div></div><button type="button" class="fc-more">続きを見る</button>';
+  var S=box.querySelectorAll("select"),L=box.children[1],B=box.children[2];
+  function draw(f){ if(!f) L.innerHTML=""; cur.slice(f,n).forEach(function(r,j){
+    var c=d.co[r[1]],o=d.of[r[0]],kd=r[5]?"随意契約":"競争入札",am=r[4]==null?"金額の記載なし":yen(r[4]),b=document.createElement("button"),x=document.createElement("div");
+    b.type="button"; b.className="mlit-region-case-row"; b.setAttribute("aria-expanded","false"); x.className="mlit-inline-detail";
+    b.innerHTML='<div class="mlit-region-case-head"><span>#'+(f+j+1)+' '+kd+'</span><span>'+am+(r[7]!=null?" / "+r[7]+"%":"")+'</span></div><div class="mlit-region-case-title">'+E(r[2])+'</div><div class="mlit-region-case-meta">'+E(o.name)+' ｜ '+E(day(r[3]))+'</div><div class="mlit-region-case-meta">'+E(c[0])+'</div>';
+    b.onclick=function(){ var on=x.classList.toggle("show"); b.classList.toggle("selected",on); b.setAttribute("aria-expanded",on); if(x.innerHTML) return;
+      var w=function(a,v){return '<div class="mlit-inline-detail-row"><span>'+a+'</span><span>'+v+'</span></div>';}, solo=c[0].charAt(0)!=="（"&&!c[2];
+      x.innerHTML='<div class="mlit-inline-detail-title">案件詳細 #'+(f+j+1)+'</div><div class="mlit-inline-detail-project">'+E(r[2])+'</div>'+w("発注",E(o.name))+w("方式",kd)+w("受注者",E(c[0])+(solo?'<br><button type="button" class="lk">この会社の契約だけを見る</button>':""))+w("契約額",r[4]==null?E(r[8]||"記載なし")+"（公表資料の書き方のまま）":C(r[4])+"円"+(c[2]?"（受けた会社全部の合計）":""))+(r[7]!=null?w("落札率",r[7]+"%（予定価格に対する割合）"):"")+w("契約日",E(day(r[3])))+w("出典",'<a href="'+E(o.page)+'" target="_blank" rel="noopener">'+E(o.name)+'の公表ページ</a>（'+E(r[9].replace(/^(\d+)-0?(\d+)$/,"$1年$2月分"))+'）')+'<div style="font-size:11.5px;color:#8fa3bf;line-height:1.7;margin-top:8px">公表資料をそのまま並べたもので、会社や役所を評価するものではありません。</div>';
+      var k=x.querySelector(".lk"); if(k) k.onclick=function(){location.hash=link({y:d.y,c:c.key});}; };
+    L.appendChild(b); L.appendChild(x); });
+    B.style.display=cur.length>n?"":"none"; B.textContent="続きを見る（残り"+C(cur.length-n)+"件）"; box.querySelector(".fc-t span").textContent=C(cur.length)+"件、"+yen(sum(cur)); }
+  function go(){ n=20; cur=R.filter(function(r){return ki===""||r[5]===+ki;}).slice(); if(so==="d") cur.sort(function(a,b){var x=/^2/.test(a[3])?a[3]:"",y=/^2/.test(b[3])?b[3]:"";return x<y?1:x>y?-1:0;}); else cur.sort(function(a,b){return (b[4]||0)-(a[4]||0);}); draw(0); }
+  S[0].onchange=function(){so=this.value;go();}; S[1].onchange=function(){ki=this.value;go();}; B.onclick=function(){var f=n;n+=20;draw(f);}; go();
+}
+function link(o){return "#"+["y","q","c"].filter(function(k){return o[k];}).map(function(k){return k+"="+encodeURIComponent(o[k]);}).join("&");}
+function st(){var o={};location.hash.slice(1).split("&").forEach(function(p){var i=p.indexOf("=");if(i>0){try{o[p.slice(0,i)]=decodeURIComponent(p.slice(i+1));}catch(e){}}});return o;}
+var NM=function(s){return N(s).replace(/株式会社|\(株\)|有限会社|\(有\)|・/g,"").replace(/髙/g,"高").replace(/﨑/g,"崎");};
+function find(d,o){ if(o.c) return d.r.filter(function(r){var c=d.co[r[1]];return c.key===o.c||(o.nm&&!c[2]&&(!c[1]||!/^\d{13}$/.test(o.c))&&NM(c[0])===o.nm);});
+  var P=o.q.split(/[\s　]+/).filter(Boolean).slice(0,6).map(function(w){return (AL[w.normalize("NFKC").toLowerCase()]||N(w)).split("|").map(N);});
+  return d.r.filter(function(r){return P.every(function(p){return p.some(function(x){return r.k.indexOf(x)>=0;});});}); }
+function close(){ $("deep").hidden=true; $("deep").innerHTML=""; $("fqi").value=""; history.replaceState(null,"",location.pathname+location.search); }
+function open(o){ var X=$("deep"), my=++no; X.hidden=false; X.innerHTML='<p class="fc-l">探しています…</p>'; if(o.q) $("fqi").value=o.q; X.scrollIntoView({block:"start"});
+  Promise.all(YS.map(load)).then(function(){ if(my!==no) return;
+    var F={}; if(o.c) YS.some(function(y){return D[y].co.some(function(c){if(c.key===o.c){o.nm=NM(c[0]);return true;}return false;});}); YS.forEach(function(y){D[y].y=y;F[y]=find(D[y],o);}); var y=YS.indexOf(+o.y)>=0?+o.y:F[2026].length||!F[2025].length?2026:2025, d=D[y], R=F[y];
+    var nm=o.q?'「'+E(o.q)+'」の契約':"", c0; if(o.c){YS.some(function(z){c0=F[z][0]&&D[z].co[F[z][0][1]][0];return c0;}); nm=E(c0||"この会社")+"の契約";}
+    var J=R.filter(function(r){return d.co[r[1]][2];}), g={}; if(o.q) R.forEach(function(r){var c=d.co[r[1]]; if(c[0].charAt(0)==="（"||c[2]) return; var x=g[c.key]||(g[c.key]={c:c,n:0,a:0}); x.n++; x.a+=r[4]||0;});
+    var w=o.q?N(o.q.split(/[\s　]+/)[0]):"", G=Object.keys(g).map(function(k){return g[k];}).filter(function(x){return N(x.c[0]).indexOf(w)>=0;}).sort(function(a,b){return b.a-a.a;});
+    X.innerHTML='<button type="button" class="fc-x">× 閉じる</button><h2>'+nm+'</h2><div class="fc-s">'+YS.map(function(z){return '<button type="button" data-y="'+z+'" aria-pressed="'+(z===y)+'">'+z+'年度　'+C(F[z].length)+'件　<i>'+yen(sum(F[z]))+'</i></button>';}).join("")+'</div>'+
+      (G.length>1?'<p class="fc-l">会社でしぼる</p><div class="fc-c">'+G.slice(0,12).map(function(x){return '<button type="button" data-c="'+E(x.c.key)+'">'+E(x.c[0])+' <i>'+C(x.n)+'件</i></button>';}).join("")+'</div>':"")+
+      (R.length?'<div id="dl"></div>':'<p class="fc-l">'+y+'年度には見つかりませんでした。会社名の一部だけにするか、「株式会社」を取って試してください。</p>')+
+      '<p class="fc-l">'+(J.length&&!o.c?"このうち"+C(J.length)+"件は共同で受けた契約で、金額は受けた会社全部の合計です。":"")+'探せるのは2025年度と2026年度です。2026年度は毎週更新する途中の数字です。2025年度は、デジタル庁、復興庁、北海道防衛局、沖縄総合事務局、総務省の4〜11月分、農林水産省の特別会計の分などが入っていません。</p>';
+    if(R.length) cards($("dl"),d,R);
+    X.querySelector(".fc-x").onclick=close; [].forEach.call(X.querySelectorAll("[data-y]"),function(b){b.onclick=function(){location.hash=link({y:b.dataset.y,q:o.q,c:o.c});};}); [].forEach.call(X.querySelectorAll("[data-c]"),function(b){b.onclick=function(){location.hash=link({y:y,c:b.dataset.c});};});
+  }).catch(function(e){ if(my===no) X.innerHTML=FAIL; }); }
+function route(){ var o=st(); if(o.q||o.c) open(o); else if(o.o){ var y=+o.y||2026, s=$("yearSel"); if(s.value!==String(y)){s.value=String(y);s.dispatchEvent(new Event("change"));} var m=MINISTRIES_ACTIVE.filter(function(x){return x.id===o.o;})[0]; if(m){selectMinistry(m);document.querySelector(".layout").scrollIntoView();} } }
+$("fq").onsubmit=function(e){e.preventDefault(); var v=$("fqi").value.trim(); if(!v){$("fqi").focus();return;} var h=link({q:v}); if(location.hash===h) route(); else location.hash=h; $("fqi").blur();};
+[].forEach.call(document.querySelectorAll("#howto .hx button"),function(b){b.onclick=function(){$("fqi").value=b.textContent; $("fq").requestSubmit();};});
+window.addEventListener("hashchange",route); setTimeout(route,0);
+return { focus:function(){window.scrollTo(0,0);$("fqi").focus();},
+  office:function(y,id,box){ box.lastChild.textContent="読み込んでいます…"; load(y).then(function(d){ d.y=y; var i=-1; d.of.some(function(x,j){if(x.id===id){i=j;return true;}return false;}); var e=document.createElement("div"); box.replaceChild(e,box.lastChild); cards(e,d,d.r.filter(function(r){return r[0]===i;})); }).catch(function(){box.lastChild.textContent="読み込めませんでした。もう一度押す";}); } };
 })();
+selectMinistry(curMinistry);
 </script>
-<style>
-.xs-y{margin-top:14px;padding-top:12px;border-top:1px solid #1e2736;font-size:15px;color:#f0f6fc}.xs-y:first-child{border-top:0;padding-top:0;margin-top:0}
-.xs-a{color:#ffa657;font-weight:700;white-space:nowrap}
-.xs{list-style:none;margin:6px 0 0;padding:0}.xs li{display:flex;gap:12px;justify-content:space-between;padding:7px 0;border-top:1px solid #151d29;font-size:13px;line-height:1.55;color:#c9d1d9}
-.xs li>span:first-child{overflow-wrap:anywhere;min-width:0}.xs small{display:block;color:#8b98a6;font-size:11.5px}
-.xs-m{display:block;margin-top:8px;padding:9px 12px;border:1px solid #4ade80;border-radius:5px;background:#12291e;color:#8ff0b4;font-size:13px;font-weight:700;text-align:center;text-decoration:none}
-.xs-n{margin-top:12px;color:#8b98a6;font-size:11.5px;line-height:1.7}
-</style>
 </body>
 </html>
