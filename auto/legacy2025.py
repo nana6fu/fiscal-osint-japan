@@ -28,7 +28,11 @@ def main():
     ck = dict(st["sources"], ktr="2026年5月", cgr="2026年5月", hkd="2026年5月", **{k: new for k in U.kakusho.SRC})
     js, csvs, ent = U.build(R, now, [], ck)
     print("問題", U.problems); W = U.W
-    (W / "contracts_fy2025.js").write_text(js, encoding="utf-8")
+    d = json.loads(js[js.index("{"):js.rindex("}") + 1]); L = d["years"]["2025"]   # 終わった年度なので closed の印をつけ、出典の名前を 2026年度の分とぶつからないようにする
+    for m in L: m["closed"] = 1
+    e = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    s = re.sub(r'("src(?:_key)?":"\w+?_auto)"', r'\g<1>25"', e(L))
+    (W / "contracts_fy2025.js").write_text('/* 終わった年度のデータ（auto/legacy2025.py で作成。自動更新の対象外） */\n(function(A){A.years["2025"]=' + s + ";\nvar s=" + e({k + "25": v for k, v in d["sources"].items()}) + ";for(var k in s)A.sources[k]=s[k];})(window.FOJ_AUTO=window.FOJ_AUTO||{years:{},sources:{},log:[]});\n", encoding="utf-8")
     for k, x in ent.items(): (W / k).write_text(x, encoding="utf-8")
     for y, t in csvs.items(): (W / f"contracts_fy{y}.csv").write_text(t, encoding="utf-8")
     print(len(R), "件", U.oku(sum(r["amount"] or 0 for r in R)))

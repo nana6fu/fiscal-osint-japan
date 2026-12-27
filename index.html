@@ -3603,7 +3603,7 @@ var KPI={
 function applyYear(yr){
   MINISTRIES_ACTIVE = {"2023":MINISTRIES_2023,"2024":MINISTRIES_2024,"2025":MINISTRIES_2025,"2026":MINISTRIES_2026}[yr] || AUTO.years[yr] || MINISTRIES;
   // どの年度も、役所の並びを同じにする（国の組織の順。地方の局は北から南）
-  var OD=["内閣府","警察庁","こども家庭庁","デジタル庁","復興庁","総務省","財務省","文部科学省","厚生労働省","農林水産省","経済産業省","国土交通省","環境省","防衛省","最高裁判所"], BK=["北海道","東北","北関東","関東","南関東","北陸","中部","近畿","東海","中国","四国","九州","沖縄"];
+  var OD=["内閣府","警察庁","こども家庭庁","デジタル庁","復興庁","総務省","財務省","文部科学省","厚生労働省","農林水産省","経済産業省","国土交通省","環境省","防衛省","裁判所"], BK=["北海道","東北","北関東","関東","南関東","北陸","中部","近畿","東海","中国","四国","九州","沖縄"];
   var pos=function(m){ var p=m.name.split(" "), i=OD.indexOf(p[0].replace(/（.*$/,"")), j=-1; if(p[1]) BK.some(function(k,n){if(p[1].indexOf(k)===0){j=n;return true;}return false;}); return (i<0?99:i)*100+j; };
   MINISTRIES_ACTIVE = MINISTRIES_ACTIVE.map(function(m,i){return [pos(m),i,m];}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}).map(function(x){return x[2];});
   document.getElementById("headerSrc").textContent = "国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達";

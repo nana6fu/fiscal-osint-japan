@@ -14,7 +14,7 @@ SRC = {
   "cfa": ("こども家庭庁", "https://www.cfa.go.jp/procurement/proper-public-procurement/"),
   "mext": ("文部科学省", "https://www.mext.go.jp/b_menu/choutatsu/1354367_00002.html"),
   "env": ("環境省", "https://www.env.go.jp/kanbo/chotatsu/tekisei/index.html"),
-  "court": ("最高裁判所", "https://www.courts.go.jp/about/tyotatu/kozi_kohyo/koukyouchoutatsu_kouhyou/index.html"),
+  "court": ("裁判所", "https://www.courts.go.jp/about/tyotatu/kozi_kohyo/koukyouchoutatsu_kouhyou/index.html"),
 }
 BYMONTH = {"naik", "atla", "court"}
 _COM = "国の行為を秘密にする必要がある契約や、金額の小さい契約は、もともと公表の対象になっていない。契約したあとで変わった金額は、別に載っているものを除き反映していない。"
@@ -22,11 +22,11 @@ SC = {
   "cao": "内閣府と内閣官房の本府・本庁の分（内閣衛星情報センター、日本学術会議、食品安全委員会などを含む）。沖縄総合事務局の分は入っていない。月は契約日で分けた。",
   "npa": "警察庁の本庁の分。管区警察局、科学警察研究所、皇宮警察本部や、都道府県警察の分は入っていない。予定価格はほとんど公表されていない。月は契約日で分けた。",
   "cfa": "こども家庭庁の一般会計と、子ども・子育て支援特別会計の分。月は契約日で分けた。",
-  "mext": "文部科学省の本省、文化庁、スポーツ庁、国立教育政策研究所、日本学士院などの物品・役務の分。学校施設などの公共工事は別に公表されていて、ここには入れていない。大学や研究所などの法人が結んだ契約も入っていない。四半期の一覧と、競争・随意の一覧の両方に同じ契約が載っているときは、1件として1回だけ足した。月は契約日で分けた。",
+  "mext": "文部科学省の本省、文化庁、スポーツ庁、国立教育政策研究所、日本学士院などの物品・役務の分。公共工事と、その調査や設計は別に公表されていて、ここには入れていない。大学や研究所などの法人が結んだ契約も入っていない。四半期の一覧と、競争・随意の一覧の両方に同じ契約が載っているときは、1件として1回だけ足した。月は契約日で分けた。",
   "env": "環境省の本省と、地方環境事務所（地方環境局）、国立水俣病総合研究センターなどの分。福島の除染や中間貯蔵の工事・業務も含む。月は契約日で分けた。",
   "naik": "防衛省の大臣官房会計課と整備計画局が結んだ分。装備品は防衛装備庁、基地の工事などは地方防衛局の項目に分けて載せている。陸・海・空の自衛隊の部隊が結んだ契約は入れていない。",
-  "atla": "防衛装備庁がまとめて買う「中央調達」の分。戦闘機、艦船、ミサイル、燃料、システムなど。アメリカ政府から買う契約（有償軍事援助。相手は「米空軍省」など）も含む。予定価格と落札率は、ほとんど公表されていない。履行が終わってから公表される「特定取組契約」と、部隊が自分で買う「地方調達」は入れていない。",
-  "court": "最高裁判所が結んだ分。高等裁判所や地方裁判所などが結んだ分は入っていない。公表資料に法人番号がないため、会社は名前でまとめた。工事の「設計変更」は、増えた分の金額が1件として載っている。",
+  "atla": "防衛装備庁がまとめて買う「中央調達」の分。戦闘機、艦船、ミサイル、燃料、システムなど。アメリカ政府から買う契約（有償軍事援助。相手は「米空軍省」など）も含む。予定価格と落札率は、ほとんど公表されていない。履行が終わってから公表される「特定取組契約」と、部隊が自分で買う「地方調達」、防衛装備庁の本部が自分で使うための契約は入れていない。",
+  "court": "最高裁判所がまとめて公表している、全国の裁判所（最高裁・高裁・地裁・家裁）の分。公表資料に法人番号がないため、会社は名前でまとめた。工事の「設計変更」は、増えた分の金額が1件として載っている。",
 }
 SC = {k: v + _COM for k, v in SC.items()}
 def conf(k):
@@ -61,12 +61,44 @@ def tail(p):
     """会社名の後ろに残った住所や役職を外す"""
     p = re.sub(r"((?:株式会社|\(株\)|有限会社|合同会社|法人\S*))\s+(?:東京都|北海道|(?:京都|大阪)府|[一-龥]{2,3}県)\S*\d.*$", r"\1", p)
     return re.sub(r"\s+Chief Exec.*$", "", p).strip()
+def court_party(v):
+    """最高裁のPDF：会社名のあとの行から住所が始まる。住所らしい行の手前までをつなぐ"""
+    L = [x.strip() for x in N(v).split("\n") if x.strip()]
+    k = next((i for i in range(1, len(L)) if re.match(r"〒|北海道|東京都|(?:京都|大阪)府|[一-龥]{2,3}県|[一-龥ぁ-んァ-ヶ]{1,6}[市区郡町村]", L[i])), len(L))
+    return re.sub(r"\s+", " ", "".join(L[:k])).strip()
+ORG = r"会社|法人|組合|機構|協会|大学|学校|公社|財団|\([株有同学医福宗独]\)|\((?:一財|一社|公財|公社|協組)\)|省$|庁$|局$|[都道府県市区町村]$|共同|コンソーシアム|グループ|会$|(?i:Inc|Ltd|LLC|L\.L\.C|GmbH|Limited|Company|Corporation|B\.V|S\.A)"
+NM = r"[一-龥々ぁ-んァ-ヶ]{1,4}"
+def hide(p, h):
+    """相手が個人のとき、名前を外す。屋号や事務所の名前があれば、それだけを残す。戻り値は (表示する名前, 外した名前の並び)"""
+    q = re.sub(r"^(.*?事務所)\s*(?:弁護士|税理士|司法書士|公認会計士|代表)\s*(\S.*)$", r"\1", p)
+    if q != p: return q, p[len(q):].split()
+    m = re.match(r"(\S.{2,}?)\s*こと\s*(\S[\S\s]*)$", p)
+    if m and not h and not re.search(ORG, p): return re.sub(r"(?:所長|代表).*$", "", m[1]).strip(), [J(m[2])]
+    q = re.sub(r"(教育委員会|実行委員会)\s*(?:教育長|委員長|実行委員長).*$", r"\1", re.sub(r"(法律事務所)\s*\S*弁護士$", r"\1", re.sub(r"\s*(?:代表取締役|代表理事|代表社員|理事長).*$", "", p) if len(re.sub(r"\s*(?:代表取締役|代表理事|代表社員|理事長).*$", "", p)) > 3 else p))
+    if q != p: return q, []
+    if h or re.search(ORG, p): return p, []
+    IND = "個人（名前は載せていません）"
+    if re.search("個人情報|特定個人", p): return IND, []
+    m = re.match(rf"(弁護士|公認会計士|税理士|司法書士|通訳者?|翻訳者?)\s*({NM}\s*{NM})$", p)
+    if m: return f"個人（{m[1]}。名前は載せていません）", m[2].split()
+    if re.search(r"雅号|及び", p) and not re.search("研究所|センター", p): return IND, re.findall(r"[一-龥々]{2,6}", p)
+    m = re.match(rf"(.*(?:研究所|センター|病院)).*(?:長|員|官|師|授)\s*({NM}\s{NM})$", p)
+    if m: return f"個人（{m[1]}の職員。名前は載せていません）", m[2].split()
+    m = re.match(r"(\S{3,}?)\s*代表\s*(\S+)$", p)
+    if m: return m[1], [m[2]]
+    m = re.match(rf"(\S*[ァ-ヶー]{{2,}}\S*|\S*(?:駐車場|造園|商店|工房|工務店|農園))\s+({NM}\s{NM})$", p)
+    if m: return m[1], m[2].split()
+    if re.fullmatch(r"[一-龥々]{1,3}\s[一-龥々ぁ-んァ-ヶ]{1,4}", p): return IND, p.split()
+    return p, []
 NOAMT = {"-", "―", "－", "ー", "‐", "—"}
 def load(blob, s, fname, stop):
     out = []; seen = none = False; bad = 0; over = []
     if s == "naik":
         m = re.search(r"_(kouji|buppin)_([kz])\.", fname); rows, _ = bouei.parse(blob, fname, m[1][0] + m[2], stop)
-        for x in rows: x["party"] = tail(x["party"]); x.update(src=s, y=int(fname[:4]), m=int(fname[4:6]))
+        for x in rows:
+            x["party"], hid = hide(tail(x["party"]), x["hojin"]) if not x["party"].startswith("（") else (x["party"], [])
+            for z in hid: x["name"] = x["name"].replace(z, "○○") if len(z) > 1 else x["name"]
+            x.update(src=s, y=int(fname[:4]), m=int(fname[4:6]))
         return rows
     for rows, title, pdf in grids(blob, fname):
         c = None
@@ -95,6 +127,7 @@ def load(blob, s, fname, stop):
             if not re.fullmatch(r"\d{4}-\d\d-\d\d", d): stop(f"{w}: 契約日が読めない（{d}）"); continue
             hz = re.sub(r"\D", "", N(g("hojin")))
             if c["addr"] is not None and c["addr"] != c["party"]: p, h = O(J(g("party")) if pdf else g("party")), ""
+            elif s == "court": p, h = court_party(g("party")), ""
             else: p, h = party(g("party"), pdf)
             p = tail(p)
             mul = many(g("party"), {hz[i:i+13] for i in range(0, len(hz), 13)} if hz and len(hz) % 13 == 0 else set())
@@ -113,10 +146,12 @@ def load(blob, s, fname, stop):
                 if (y, mo) < (Y, 4): y, mo = Y, 4   # 前の年度に結んだ契約の変更など
                 if (y, mo) > (Y + 1, 3): stop(f"{w}: 契約日が年度に入らない（{d}）"); continue
             jv = bool(mul) or bool(re.search("コンソーシアム|共同体|共同企業体|共同事業体|JV", p))
-            if person(p, h):
-                for x in p.split() + [J(p)]:
-                    if len(x) > 1: nm = nm.replace(f"({x})", "").replace(x, "○○")
-                p = "個人（名前は載せていません）"; jv = False
+            hid = []
+            if person(p, h): hid = p.split() + [J(p)]; p = "個人（名前は載せていません）"
+            elif not blank and not mul: p, hid = hide(p, h)
+            for x in hid + [J("".join(hid))]:
+                if len(x) > 1: nm = nm.replace(f"({x})", "").replace(x, "○○")
+            if p.startswith("個人（"): jv = False
             out.append(dict(src=s, y=y, m=mo, kind=c["kind"], works=c["works"], name=nm, date=d, party=p, hojin=h, plan=pl, amount=am, raw=raw, rate=rt, note=note, row=ln, jv0=jv))
     if len(over) > max(3, len(out) * 0.02): stop(f"{fname}: 契約金額が予定価格より大きい行が{len(over)}件ある（{over[0]}）")
     if bad > max(3, len(out) * 0.03): stop(f"{fname}: 落札率と金額の合わない行が{bad}件ある（列の読みちがいの可能性）")
