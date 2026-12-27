@@ -1,0 +1,212 @@
+"""契約データの自動更新。
+公表ページを見に行く → Excelを保存 → 1契約1行に整理 → 検算 → サイト用データを書き出す。
+検算に1つでも引っかかったら何も書き出さず、理由を auto/stop.txt に残して終わる。
+文章は決まった型だけで、解釈は書かない。数字を推測で補わない。
+"""
+import collections, csv, datetime, html, io, json, pathlib, re, sys, time, unicodedata, urllib.parse, urllib.request, warnings
+import openpyxl
+warnings.filterwarnings("ignore")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RAW = ROOT / "data/auto/raw"; STATE = ROOT / "data/auto/state.json"; JS = ROOT / "data/auto/contracts.js"
+STOP = ROOT / "auto/stop.txt"
+FIRST = (2026, 4)          # この月より前は集めない
+JST = datetime.timezone(datetime.timedelta(hours=9))
+SRC = {
+  "daj": dict(name="デジタル庁", page="https://www.digital.go.jp/procurement/proper-public-procurement", top=15,
+              link=r'href="([^"]+procurement_proper_public_procurement[^"]*\.xlsx)"', forms={"競争入札", "随意契約"},
+              src="デジタル庁 公共調達適正化情報公表", nonum="契約金額の欄が「法定金額」「従量課金」などになっている", extra=""),
+  "mof": dict(name="財務省", page="https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm", top=12,
+              link=r'href="([^"]*tekiseika20\d{4}-[1-4]\.xlsx?)"', forms={"競争入札", "随意契約", "競争入札・工事", "随意契約・工事"},
+              src="財務省 公共調達の適正化に係る情報の公表", nonum="契約金額の欄に単価や料金だけが書かれている",
+              extra="備考に予定の総額があるが、同じ総額が何行にも重ねて書かれているものがあるため、足していない。"),
+}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; FiscalOSINTJapan/1.0; +https://github.com/nana6fu/fiscal-osint-japan)"}
+problems = []
+def stop(msg): problems.append(msg)
+N = lambda s: unicodedata.normalize("NFKC", str(s if s is not None else "")).strip()
+one = lambda s: re.sub(r"\s+", " ", N(s))
+
+def get(url):
+    for i in range(4):
+        try: return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
+        except Exception as e: err = e; time.sleep(8 * (i + 1))
+    raise RuntimeError(f"{url} を取得できない: {err}")
+
+def money(v):
+    if isinstance(v, (int, float)): return float(v)
+    m = re.fullmatch(r"[\\¥]?(\d+(?:\.\d+)?)円?", N(v).replace(",", "").replace(" ", ""))
+    return float(m[1]) if m else None
+
+def parse(blob, s, fname):
+    """Excel 1つ → (年, 月, 様式, 行のリスト)"""
+    wb = openpyxl.load_workbook(io.BytesIO(blob), data_only=True); vis = [w for w in wb if w.sheet_state == "visible"]
+    if len(vis) != 1: raise ValueError(f"{fname}: シートが{len(vis)}枚ある")
+    ws = vis[0]; rows = list(ws.iter_rows(min_row=1, max_row=min(ws.max_row, 5000), values_only=True))
+    h = next((i for i, r in enumerate(rows[:15]) if any("契約金額" in N(c) for c in r)), None)
+    if h is None: raise ValueError(f"{fname}: 見出しの行が見つからない")
+    head = [N(c).replace("\n", "").replace(" ", "") for c in rows[h]]
+    def col(*ks, need=True):
+        i = next((i for i, c in enumerate(head) if any(k in c for k in ks)), None)
+        if i is None and need: raise ValueError(f"{fname}: 「{ks[0]}」の列がない")
+        return i
+    c = dict(name=col("名称及び数量", "公共工事の名称"), date=col("締結した日"), party=col("相手方"), hojin=col("法人番号"),
+             how=col("一般競争入札・", "随意契約による"), plan=col("予定価格"), amt=col("契約金額"), rate=col("落札率"), note=col("備考", need=False))
+    kind = "随意契約" if "随意契約による" in head[c["how"]] else "競争入札"; works = "公共工事" in head[c["name"]]
+    if s == "daj":
+        m = re.search(r"令和(\d+|元)年\s*(\d+)月分", " ".join(N(x) for r in rows[:h] for x in r if x is not None))
+        if not m: raise ValueError(f"{fname}: 何月分か読めない")
+        ym = (2018 + (1 if m[1] == "元" else int(m[1])), int(m[2]))
+    else:
+        m = re.search(r"tekiseika(\d{4})(\d\d)-", fname); ym = (int(m[1]), int(m[2]))
+    out = []
+    for ln, r in enumerate(rows[h+1:], h + 2):
+        g = lambda k: r[c[k]] if c[k] is not None and c[k] < len(r) else None
+        if not one(g("party")) or not one(g("name")):
+            if money(g("amt")) is not None: stop(f"{fname} {ln}行目: 金額があるのに、契約名か相手方がない")
+            continue
+        d = g("date")
+        if isinstance(d, (int, float)): d = datetime.datetime(1899, 12, 30) + datetime.timedelta(days=d)
+        d = d.strftime("%Y-%m-%d") if hasattr(d, "strftime") else one(d)
+        rt = g("rate"); rt = float(rt) if isinstance(rt, (int, float)) else (float(one(rt)[:-1]) / 100 if re.fullmatch(r"[\d.]+%", one(rt)) else None)
+        a = money(g("amt"))
+        out.append(dict(src=s, y=ym[0], m=ym[1], kind=kind, works=works, name=one(g("name")), date=d, party=" / ".join(x.strip() for x in N(g("party")).split("\n") if x.strip()),
+            hojin=re.sub(r"\D", "", N(g("hojin"))), plan=money(g("plan")), amount=a, raw="" if a is not None else one(g("amt")), rate=rt, note=one(g("note")), row=ln))
+    return ym[0], ym[1], kind + ("・工事" if works else ""), out
+
+fy = lambda y, m: y if m >= 4 else y - 1
+def fetch():
+    """公表ページに今あるファイルを、月と様式ごとの決まった名前で保存する（差し替えられたら上書き）。"""
+    seen = {}; urls = {}
+    for s, S in SRC.items():
+        page = get(S["page"]).decode("utf-8", "replace"); links = list(dict.fromkeys(html.unescape(x) for x in re.findall(S["link"], page)))
+        n = 0
+        for l in links:
+            u = urllib.parse.urljoin(S["page"], l); base = u.split("/")[-1]
+            m = re.search(r"tekiseika(\d{4})(\d\d)-", base)
+            if m and (int(m[1]), int(m[2])) < FIRST: continue
+            b = get(u); time.sleep(1)
+            y, mo, form, _ = parse(b, s, base)
+            if (y, mo) < FIRST: continue
+            key = f"{s}/{y}{mo:02d}_{form}.xlsx"; n += 1
+            if key in seen and seen[key] != b: stop(f"{key}: 同じ月・同じ様式のファイルが2つある（{urls[key]} と {u}）")
+            seen[key] = b; urls[key] = u
+        if not n: stop(f"{S['name']}: 公表ページにファイルが1つも見つからない（ページの作りが変わった可能性）")
+    return seen, urls
+
+def load(files):
+    R = []
+    for key, b in sorted(files.items()):
+        s = key.split("/")[0]; y, mo, form, rows = parse(b, s, f"tekiseika{key.split('/')[1][:6]}-x" if s == "mof" else key)
+        for r in rows: r["file"] = key
+        R += rows
+    return R
+
+def verify(R, files, old):
+    today = datetime.datetime.now(JST).date()
+    for s, S in SRC.items():
+        ms = sorted({(int(k.split("/")[1][:4]), int(k.split("/")[1][4:6])) for k in files if k.startswith(s + "/")})
+        if not ms: continue
+        exp = []; y, m = FIRST
+        while (y, m) <= ms[-1]: exp.append((y, m)); y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+        for x in exp:
+            have = {k.split("_")[1][:-5] for k in files if k.startswith(f"{s}/{x[0]}{x[1]:02d}_")}
+            if have != S["forms"]: stop(f"{S['name']} {x[0]}年{x[1]}月分: 様式がそろっていない（{'・'.join(sorted(S['forms'] - have)) or '余分あり'}）")
+            if not any(r["src"] == s and (r["y"], r["m"]) == x for r in R): stop(f"{S['name']} {x[0]}年{x[1]}月分: 契約が0件")
+    for r in R:
+        w = f"{SRC[r['src']]['name']} {r['y']}年{r['m']}月分 {r['row']}行目「{r['name'][:25]}」"
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", r["date"]) or not (f"{fy(r['y'], r['m'])-1}-04-01" <= r["date"] <= str(today)): stop(f"{w}: 契約日がおかしい（{r['date']}）")
+        if r["amount"] is not None:
+            if r["amount"] < 0 or r["amount"] > 5e10: stop(f"{w}: 契約金額が500億円を超えるか、マイナス（{r['amount']:,.0f}円）")
+            if r["plan"] and r["amount"] > r["plan"] * 1.001: stop(f"{w}: 契約金額が予定価格より大きい")
+            if r["plan"] and r["rate"] and abs(r["amount"] / r["plan"] - r["rate"]) > 0.005 and "分担" not in r["note"]: stop(f"{w}: 落札率と金額が合わない")
+        elif not r["raw"]: stop(f"{w}: 契約金額が空欄")
+    # 前回より減っていないか（公表後の訂正はあり得るので、小さな変化は通して記録する）
+    log = []
+    for k, (n0, a0) in old.get("months", {}).items():
+        s, ym = k.split(":"); X = [r for r in R if r["src"] == s and f"{r['y']}{r['m']:02d}" == ym]; n1 = len(X); a1 = round(sum(r["amount"] or 0 for r in X))
+        if n1 < n0 * 0.8 or a1 < a0 * 0.7 or a1 > a0 * 1.5 + 1e9: stop(f"{SRC[s]['name']} {ym}: 公表済みの月の数字が大きく変わった（{n0}件→{n1}件、{a0/1e8:.2f}億→{a1/1e8:.2f}億円）")
+        elif (n1, a1) != (n0, a0): log.append(f"{SRC[s]['name']}の{int(ym[:4])}年{int(ym[4:])}月分が、公表元の差し替えで変わった（{n0}件・{a0/1e8:,.2f}億円→{n1}件・{a1/1e8:,.2f}億円）")
+    return log
+
+CORP = re.compile(r"株式会社|有限会社|合同会社|法人|Inc|Limited|Corporation|組合")
+def names(p):
+    v = [x for x in p.split(" / ") if CORP.search(x) and not re.match(r"^(東京都|北海道|大阪府|京都府|.{2,3}県)", x)]
+    return [x.strip().replace("<", "＜") for x in v] or [p.split(" / ")[0].strip().replace("<", "＜")]
+oku = lambda v: f"{v/1e8:,.2f}"
+def short(s): return re.sub(r"\s*一式$", "", re.sub(r"\s*\(賃貸借期間.*$", "", s)).replace('"', "”").replace("<", "＜")
+
+def build(R, now, log):
+    cnt = collections.defaultdict(collections.Counter)
+    for r in R:
+        if len(r["hojin"]) == 13: cnt[r["hojin"]][names(r["party"])[0]] += 1
+    best = {h: c.most_common(1)[0][0] for h, c in cnt.items()}
+    def label(r):
+        h, n = r["hojin"], names(r["party"])
+        if len(h) == 13: return best[h]
+        if len(h) >= 26 and len(h) % 13 == 0:
+            ids = [h[i:i+13] for i in range(0, len(h), 13)]; return "・".join(best.get(i, n[j] if j < len(n) else i) for j, i in enumerate(ids)) + "（共同）"
+        return n[0]
+    years = {}; sources = {}
+    for Y in sorted({fy(r["y"], r["m"]) for r in R}):
+        L = []
+        for s, S in SRC.items():
+            X = [r for r in R if r["src"] == s and fy(r["y"], r["m"]) == Y]
+            if not X: continue
+            key = f"{s}_auto"; sources[key] = dict(label="📄 " + S["src"], url=S["page"])
+            ms = sorted({(r["y"], r["m"]) for r in X}); full = len(ms) == 12
+            span = f"{ms[0][0]}年{ms[0][1]}月分" if len(ms) == 1 else (f"{ms[0][0]}年{ms[0][1]}〜{ms[-1][1]}月分" if ms[0][0] == ms[-1][0] else f"{ms[0][0]}年{ms[0][1]}月〜{ms[-1][0]}年{ms[-1][1]}月分")
+            A = [r for r in X if r["amount"] is not None]; T = sum(r["amount"] for r in A); no = len(X) - len(A)
+            K = {k: [r for r in X if r["kind"] == k] for k in ("競争入札", "随意契約")}; KS = {k: sum(r["amount"] or 0 for r in v) for k, v in K.items()}
+            if abs(sum(KS.values()) - T) > 1: stop(f"{S['name']}: 方式別の合計が総額と合わない")
+            works = sum(r["works"] for r in X); a1 = sum(r["date"] == f"{Y}-04-01" for r in X)
+            G = collections.defaultdict(list)
+            for r in A: G[r["hojin"] or r["party"]].append(r)
+            big = sorted(A, key=lambda r: -r["amount"])[:5]
+            F = [f"<strong>令和{Y-2018}年度（{span}）：{len(X):,}件、{oku(T)}億円</strong>。" + ("1年分がそろった数字。" if full else "まだ年度の途中の数字。") + (f"{S['nonum']}契約が{no}件あり、合計には入れていない。{S['extra']}" if no else ""),
+                 "<strong>契約の方法</strong>：" + "、".join(f"{k}{len(v):,}件（{oku(KS[k])}億円）" for k, v in K.items()) + "。" + (f"公共工事{works}件を含む。" if works else ""),
+                 f"<strong>4月1日付の契約が{a1}件</strong>。年度の初日に集まっている。月ごとの金額には大きな差がある。",
+                 "<strong>金額の大きい契約</strong>：" + "、".join(f"{label(r)}「{short(r['name'])}」{oku(r['amount'])}億円（{r['kind']}）" for r in big) + "。"]
+            H = []
+            for _, v in sorted(G.items(), key=lambda t: -sum(r["amount"] for r in t[1]))[:S["top"]]:
+                v.sort(key=lambda r: -r["amount"]); k = sum(r["kind"] == "競争入札" for r in v)
+                H.append(dict(name=label(v[0]), region=f"{len(v)}件（競争{k}・随意{len(v)-k}）", gyomu="・".join(f"{short(r['name'])}（{oku(r['amount'])}億円）" for r in v[:2]) + ("ほか" if len(v) > 2 else ""), amount_oku=round(sum(r["amount"] for r in v)/1e8, 2)))
+            M = []
+            for y, m in ms:
+                Z = [r for r in X if (r["y"], r["m"]) == (y, m)]
+                M.append(dict(label=f"{y}年{m}月", n=len(Z), oku=round(sum(r["amount"] or 0 for r in Z)/1e8, 2), comp=round(sum(r["amount"] or 0 for r in Z if r["kind"] == "競争入札")/1e8, 2), zuii=round(sum(r["amount"] or 0 for r in Z if r["kind"] == "随意契約")/1e8, 2)))
+            L.append(dict(id=s, name=S["name"], alert=False, tag=span + ("" if full else "・途中経過"), total=[round(T/1e8, 2), f"金額の分かる契約の合計（{'1年分' if full else str(ms[0][1])+'〜'+str(ms[-1][1])+'月公表分' if len(ms)>1 else str(ms[0][1])+'月公表分'}）"],
+                note=f"{S['name']}が毎月公表している契約の一覧（{span}）を、このサイトで1件ずつ集計した。金額は公表資料の「契約金額」のとおりで、複数年の契約は全期間の額が入る。この期間に支払った額ではない。随意契約は競争入札によらない契約で、それだけで問題があることを意味しない。" + ("" if full else "年度の途中なので、ほかの年度の合計とは比べられない。"),
+                primary_facts=[dict(text=t, src=key) for t in F], houjin=H,
+                houjin_note=f"金額の大きい{len(H)}社・団体だけを表示。出典：{S['name']}の公表資料（{span}）。法人番号でまとめた。共同で受けた契約は法人別に分けず「共同」とした。", months=M,
+                accounts=[dict(name=k, amount_oku=round(KS[k]/1e8, 2), alert=False, note=f"{span}。{len(v):,}件。うち金額が数字で書かれているのは{sum(r['amount'] is not None for r in v):,}件。", contract=k, src_key=key, src_url=S["page"]) for k, v in K.items()]))
+        years[str(Y)] = L
+    js = "/* 自動更新で作られるファイル。手で直さない。 */\nwindow.FOJ_AUTO=" + json.dumps(dict(checked=now.strftime("%Y年%-m月%-d日"), log=log[-12:], sources=sources, years=years), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n"
+    csvs = {}
+    for Y in years:
+        f = io.StringIO(); w = csv.writer(f, lineterminator="\n")
+        w.writerow(["省庁", "公表月分", "区分", "公共工事", "契約名", "契約日", "相手方", "法人番号", "予定価格_円", "契約金額_円", "契約金額_数字以外の記載", "落札率", "備考", "出典ページ", "元の行"])
+        for r in R:
+            if str(fy(r["y"], r["m"])) == Y: w.writerow([SRC[r["src"]]["name"], f"{r['y']}-{r['m']:02d}", r["kind"], "○" if r["works"] else "", r["name"], r["date"], label(r), " ".join(re.findall(".{13}", r["hojin"])), r["plan"] or "", "" if r["amount"] is None else r["amount"], r["raw"], r["rate"] if r["rate"] is not None else "", r["note"], SRC[r["src"]]["page"], r["row"]])
+        csvs[Y] = "\ufeff" + f.getvalue()
+    return js, csvs
+
+def main():
+    now = datetime.datetime.now(JST); STOP.unlink(missing_ok=True)
+    old = json.loads(STATE.read_text()) if STATE.exists() else {}
+    try:
+        new, urls = ({}, {}) if "--offline" in sys.argv else fetch()
+        files = {f"{p.parent.name}/{p.name}": p.read_bytes() for p in RAW.glob("*/*.xlsx")}; before = dict(files); files.update(new)
+        R = load(files); log = old.get("log", []) + [f"{now:%Y-%m-%d} {x}" for x in verify(R, files, old)]
+        js, csvs = build(R, now, log)
+    except Exception as e: stop(f"{type(e).__name__}: {e}")
+    if problems:
+        STOP.write_text("\n".join("- " + p for p in problems[:40]) + "\n"); print("止めました\n" + STOP.read_text()); sys.exit(1)
+    for k, b in new.items():
+        if before.get(k) != b: p = RAW / k; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(b); print("保存", k)
+    JS.write_text(js, encoding="utf-8")
+    for Y, t in csvs.items(): (ROOT / f"datasets/contracts_fy{Y}.csv").write_text(t, encoding="utf-8")
+    mon = collections.defaultdict(lambda: [0, 0])
+    for r in R: v = mon[f"{r['src']}:{r['y']}{r['m']:02d}"]; v[0] += 1; v[1] += r["amount"] or 0
+    STATE.write_text(json.dumps(dict(checked=now.isoformat(timespec="seconds"), months={k: [a, round(b)] for k, (a, b) in sorted(mon.items())}, log=log[-50:]), ensure_ascii=False, indent=1) + "\n")
+    print("完了", len(R), "件", oku(sum(r["amount"] or 0 for r in R)), "億円")
+if __name__ == "__main__": main()

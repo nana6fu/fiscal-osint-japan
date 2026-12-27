@@ -1,0 +1,44 @@
+name: 契約データの自動更新
+on:
+  schedule:
+    - cron: "17 0 * * 1"   # 毎週月曜 9:17（日本時間）
+  push:
+    branches: [main]
+    paths: ["auto/update.py", ".github/workflows/auto-update.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q openpyxl==3.1.5
+      - name: 集めて、検算して、書き出す
+        run: python auto/update.py
+      - name: 公開
+        run: |
+          git config user.name "foj-auto"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/auto datasets
+          git diff --cached --quiet && exit 0
+          git commit -m "契約データの自動更新"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - name: 止まったら知らせる
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="自動更新が止まりました"
+          { echo "データは前回のまま変えていません。理由："; echo; cat auto/stop.txt 2>/dev/null || echo "- 実行の記録を見てください"; echo; echo "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > /tmp/body.md
+          N=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$T in:title" --json number -q '.[0].number')
+          if [ -n "$N" ]; then gh issue comment "$N" -R "$GITHUB_REPOSITORY" -F /tmp/body.md; else gh issue create -R "$GITHUB_REPOSITORY" -t "$T" -F /tmp/body.md; fi
