@@ -382,7 +382,10 @@ def main():
         except Exception as e: stop(f"{S['name']}: {type(e).__name__}: {e}")
         if ONLY and new: save.update(new)
         if problems:   # この省庁・局だけ前回のままにする
-            held.append((S["name"], list(problems))); problems.clear(); rows = load(before) if before else []; problems.clear()
+            q = re.match(r"(\d+)年(\d+)月(\d+)日", checked.get(s, "")); days = (now.date() - datetime.date(*map(int, q.groups()))).days if q else 99
+            if not ONLY and days < 10 and all("を取得できない" in p for p in problems): print(S["name"], "のサイトに一時的につながらない。前回のまま（次の回に取り直す）")   # 10日続いたら知らせる
+            else: held.append((S["name"], list(problems)))
+            problems.clear(); rows = load(before) if before else []; problems.clear()
         else:
             log = log + [f"{now:%Y-%m-%d} {x}" for x in lg or []]
             if not off: checked[s] = today
