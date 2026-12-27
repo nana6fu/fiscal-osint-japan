@@ -79,7 +79,7 @@ def load(blob, s, fname, stop):
                          plan=f("予定価格"), amt=next(i for i, x in enumerate(H) if x.startswith("契約金額")), rate=f("落札率"), note=next((i for i, x in enumerate(H) if x.startswith("備考")), None), how=f("一般競争入札・", "指名競争の別", "根拠条文", "会計法令"))
                 miss = [k for k in ("name", "date", "party", "how") if c[k] is None]
                 if miss: raise ValueError(f"{fname}: 列が見つからない（{'・'.join(miss)}）")
-                zf = bool(re.search(r"zui|_z\.|zuikei", fname)); hz = "随意契約" in H[c["how"]]
+                zf = bool(re.search(r"zui|_z\.|zuikei", fname)); hz = "随意契約" in H[c["how"]] or (s == "cfa" and zf and any("再就職の役員の数" in x for x in H))   # こども家庭庁の随意契約の一覧に、競争入札の見出しが使われていることがある
                 c["kind"] = "随意契約" if (zf if s == "npa" else hz) else "競争入札"; c["works"] = "公共工事" in H[c["name"]]   # 警察庁は、競争の一覧にも随意契約の見出しが使われている
                 if s != "npa" and s != "court" and zf != hz: raise ValueError(f"{fname}: 競争か随意かが、ファイル名と見出しで合わない")
                 seen = True; continue
