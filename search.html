@@ -16,12 +16,12 @@
 <meta name="twitter:site" content="@FiscalOSINT_JP">
 <link rel="canonical" href="https://nana6fu.github.io/fiscal-osint-japan/search.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--paper:#080b10;--ink:#f0f6fc;--soft:#98a4b1;--rule:#1e2736;--field:#0f1620;--deep:#6cb2ff;--bar:#4a8aff;--seal:#ff5a64;--btn:#d92f3c;--gold:#ffa657;--mark:#ffd84d}
+:root{color-scheme:dark;--paper:#080b10;--ink:#f0f6fc;--soft:#98a4b1;--rule:#1e2736;--field:#0f1620;--deep:#6cb2ff;--bar:#4a8aff;--seal:#ff5a64;--btn:#1a3a2a;--gold:#ffa657;--mark:#ffd84d}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-size:16px;line-height:1.7}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-size:16px;line-height:1.7}
 a{color:var(--deep)} button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--seal);outline-offset:2px}
 .w{max-width:940px;margin:0 auto;padding:0 20px}
@@ -75,6 +75,20 @@ footer{margin-top:56px;border-top:1px solid var(--rule);padding:22px 0 44px;font
 footer p{margin:0 0 8px;max-width:60em}
 @media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 6.9em;gap:10px}.row .y{font-size:16px}.ask{padding:28px 0}.sf button{padding:0 16px}.sf input{font-size:17px;padding:12px 10px}.top .w{gap:6px 16px}.sum dd{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* トップの画面とそろえる */
+.top{position:sticky;top:0;z-index:20}
+.logo{font-weight:900;font-size:16px;letter-spacing:.03em}
+.top nav{gap:8px}.top nav a{color:#c9d1d9;text-decoration:none;font-size:13px;background:#1a1f2e;border:1px solid #2a2f3e;border-radius:4px;padding:4px 11px}.top nav a:hover{background:#2a3548;color:#fff}
+.top nav a:first-child{color:#4ade80;border-color:#4ade80;background:#1a3a2a;font-weight:700}
+.sf{border:1px solid #4ade80;border-radius:8px;overflow:hidden}.sf:focus-within{box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.sf button{color:#4ade80;border-left:1px solid #4ade80;border-radius:0}.sf button:hover{background:#235238}
+main h2{font-weight:900}
+.sum div{background:#0a0e1a;border:1px solid #1a3a2a;border-radius:8px;padding:10px 16px}.sum{gap:10px}
+.led,.more{border:1px solid #1e2736;border-radius:8px;overflow:hidden;background:#0a0e1a}.led>li:last-child{border-bottom:0}.row{padding-left:14px;padding-right:14px}
+.sub{border-radius:0;border:0}.more{gap:0}.more li{padding:14px 16px}
+.bar i{background:#4ade80}.tri{color:#4ade80}:focus-visible{outline-color:#4ade80}
+.btn{border-color:#4ade80;background:#12291c;color:#8df0b0;border-radius:6px}.btn:hover{background:#1a3a2a}
+.ctl select{border-radius:6px}.note{border-radius:8px;border:1px solid #1e2736}
 </style>
 </head>
 <body>
@@ -151,7 +165,7 @@ function home(o){
   $("intro").innerHTML="会社名や工事の名前を入れると、どの役所から、いくらで受けたかが出ます。"+E(T.years[YS[YS.length-1]].span[0])+"からの契約を、"+YS.slice().reverse().map(function(y){return y+"年度"+C(T.years[y].n)+"件";}).join("、")+"収録しています。"+YS[0]+"年度の分は毎週更新します。";
   var g=[],ix={}; t.offices.forEach(function(x){var p=x.name.split(" "); if(p.length<2){g.push({n:x.name,a:x.oku,c:x.n,id:x.id,p:part(x,o.y)});return;} if(!ix[p[0]]) g.push(ix[p[0]]={n:p[0],a:0,c:0,k:[]}); var z=ix[p[0]]; z.a+=x.oku; z.c+=x.n; z.k.push(x);});
   g.sort(function(a,b){return b.a-a.a;}); var mx=g[0].a;
-  M.innerHTML='<h2>役所から見る</h2><p class="lead">'+E(spanTxt(t))+'の、金額の分かる契約の合計です。いま載せているのは'+g.length+'つの省庁の分で、国のすべての契約ではありません。'+(past(o.y)?"<br>"+o.y+"年度は、いまも役所のサイトに残っている資料から集めました。資料がいま公表されていないか、取得できないために、入っていない役所や月があるので、ほかの年度の合計とは比べられません。":"")+'</p>'+(YS.length>1?'<div class="ctl">'+yearSel(o)+'</div>':"")+'<ul class="led" id="of">'+g.map(function(x,i){
+  M.innerHTML='<h2>役所から見る</h2><p class="lead">'+E(spanTxt(t))+'の、金額の分かる契約の合計です。いま載せているのは'+g.length+'つの省庁の分で、国のすべての契約ではありません。'+(past(o.y)?"<br>"+o.y+"年度は、いまも役所のサイトに残っている資料から集めました。資料がいま公表されていないか、取得できないために、国土交通省の関東・中国・北海道、デジタル庁、復興庁、防衛省の北海道など、入っていない役所や月があります。ほかの年度の合計や、トップの年度別の画面の数字とは比べられません。":"")+'</p>'+(YS.length>1?'<div class="ctl">'+yearSel(o)+'</div>':"")+'<ul class="led" id="of">'+g.map(function(x,i){
       var inner='<span class="n">'+(x.k?'<span class="tri">▶</span>':"")+E(x.n)+'<span class="s">'+(x.k?x.k.length+"か所、":"")+C(x.c)+'件'+(x.p?"、"+x.p:"")+'</span><span class="bar"><i style="width:'+(x.a/mx*100).toFixed(1)+'%"></i></span></span><span class="y">'+yen(x.a*1e8)+'</span>';
       return "<li>"+(x.k?'<button class="row" type="button" aria-expanded="false" data-i="'+i+'">'+inner+'</button><ul class="sub" hidden>'+x.k.slice().sort(function(a,b){return b.oku-a.oku;}).map(function(z){return '<li><a class="row" href="'+link({y:o.y,o:z.id})+'"><span class="n">'+E(z.name.slice(x.n.length+1))+'<span class="s">'+C(z.n)+'件'+(part(z,o.y)?"、"+part(z,o.y):"")+'</span></span><span class="y">'+yen(z.oku*1e8)+'</span></a></li>';}).join("")+"</ul>":'<a class="row" href="'+link({y:o.y,o:x.id})+'">'+inner+"</a>")+"</li>";}).join("")+"</ul>"+
     '<h2>数字で見る</h2><p class="lead">押すと、もとになった契約が出ます。</p><ul class="led">'+t.finds.map(function(f){return '<li><a class="row" href="'+link({y:o.y,q:f.q})+'"><span class="n">'+E(f.t)+'<span class="s">'+E(f.d)+'</span></span><span class="y">'+(f.oku!=null?yen(f.oku*1e8):C(f.n)+"<small>件</small>")+'</span></a></li>';}).join("")+"</ul>"+

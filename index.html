@@ -1128,7 +1128,7 @@ function toggleCrossBot(){
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
       <button id="cross-fab" type="button" onclick="toggleCrossBot()">🔍 契約を検索</button>
-      <span class="nt-ver">v39 / 2026.12.27</span>
+      <span class="nt-ver">v40 / 2026.12.27</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -3972,7 +3972,7 @@ function showMlitRegionCases(region){
   });
 
   var html = '';
-  html += '<div class="mlit-region-cases-title">' + escapeRegionHtml(region) + '地方整備局 契約額の大きい案件</div>';
+  html += '<div class="mlit-region-cases-title">' + escapeRegionHtml(region) + (region==='北海道'?'開発局':'地方整備局')+' 契約額の大きい案件</div>';
   html += '<div style="font-size:11px;color:#aaa;line-height:1.7;margin-bottom:10px">公開入札データを契約額の大きい順に表示しています。</div>';
 
   if(!rows.length){
@@ -6955,7 +6955,7 @@ window.runCrossSearch=function(){
       if(!R.length) return '<div class="xs-y"><b>'+y+'年度</b>　見つかりませんでした</div>';
       var L=R.slice().sort(function(a,b){return (b[4]||0)-(a[4]||0);}).slice(0,4), u="search.html#"+(y===YS[0]?"":"y="+y+"&")+"q="+encodeURIComponent(q);
       return '<div class="xs-y"><b>'+y+'年度</b>　'+C(R.length)+'件、<span class="xs-a">'+yen(R.reduce(function(a,r){return a+(r[4]||0);},0))+'</span></div><ul class="xs">'+L.map(function(r){return '<li><span>'+E(r[2])+'<small>'+E(d.co[r[1]][0])+'、'+E(d.of[r[0]].name)+'</small></span><span class="xs-a">'+(r[4]==null?"記載なし":yen(r[4]))+'</span></li>';}).join("")+'</ul><a class="xs-m" href="'+u+'">'+y+'年度の'+C(R.length)+'件をくわしく見る →</a>';}).join("");
-    box.innerHTML=h+'<div class="xs-n">'+(any?'金額は、書かれている分の合計です。共同で受けた契約は全社分の額が入ります。2025年度は一部の役所と月が入っていません。':'会社名の一部だけにするか、「株式会社」を取って試してください。')+'</div>';
+    box.innerHTML=h+'<div class="xs-n">'+(any?'金額は、書かれている分の合計です。共同で受けた契約は全社分の額が入ります。検索できるのは2026年度と2025年度だけで、上の年度の切り替えとは別です。2025年度には、国土交通省の関東・中国・北海道、デジタル庁、復興庁、防衛省の北海道などが、まだ入っていません。':'会社名の一部だけにするか、「株式会社」を取って試してください。')+'</div>';
   }).catch(function(){box.innerHTML='<div style="color:#e0a0a0;font-size:13px">契約の一覧を読み込めませんでした。通信を確かめて、もう一度押してください。</div>';});
 };
 $("cross-chips").style.display="none";
