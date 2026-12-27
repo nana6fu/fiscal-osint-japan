@@ -40,3 +40,6 @@ mlit_kanto_dl/r7_full/
 
 auto/stop.txt
 __pycache__/
+!data/
+!data/auto/
+!data/auto/**
