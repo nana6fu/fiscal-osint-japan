@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fiscal OSINT Japan</title>
+<title>くわしい表 | Fiscal OSINT Japan</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Share+Tech+Mono&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1105,7 +1105,7 @@ function toggleCrossBot(){
     <!-- 上段：メディア名・年度・検索 -->
     <div id="nav-top">
       <div class="nt-name">
-      <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a>
+      <a href="./" title="入口のページへ" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a>
       <div style="color:#8b949e;font-size:11px;margin-top:2px;line-height:1.4;">国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達</div>
       </div>
       <select id="yearSel" style="background:#0d1117;color:#c9d1d9;border:1px solid #30363d;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">
@@ -1117,10 +1117,11 @@ function toggleCrossBot(){
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
       <button id="cross-fab" type="button" onclick="toggleCrossBot()">🔍 会社名で検索</button>
-      <span class="nt-ver">v34 / 2026.12.27</span>
+      <span class="nt-ver">v35 / 2026.12.27</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+    <a href="./" style="color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:5px 10px;border-radius:4px;background:#21406b;border:1px solid #4a8aff;white-space:nowrap;">← 入口へ</a>
     <a href="#nav-ministries" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">📋 省庁別</a>
     <a href="#nav-discretionary" style="color:#ffd700;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#2a2510;border:1px solid #ffd700;white-space:nowrap;font-weight:600;transition:all .15s;">随契の割合</a>
     <a href="#nav-defense" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">👥 OB再就職</a>
@@ -6908,5 +6909,14 @@ document.addEventListener("DOMContentLoaded", function(){
 
 <!-- ===== Stage 2 Phase 1 end ===== -->
 
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), y=q.get("y"), m=q.get("m"), s=document.getElementById("yearSel");
+  if(!y||!s||![].some.call(s.options,function(o){return o.value===y&&!o.disabled;})) return;
+  s.value=y; s.dispatchEvent(new Event("change"));
+  var x=m&&MINISTRIES_ACTIVE.filter(function(a){return a.id===m;})[0];
+  if(x){ var g=x.name.split(" ")[0]; if(document.getElementById("grp-"+g)) toggleGroup(g,true); selectMinistry(x); }
+})();
+</script>
 </body>
 </html>

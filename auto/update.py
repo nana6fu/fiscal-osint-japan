@@ -218,6 +218,10 @@ CORP = re.compile(r"株式会社|有限会社|合同会社|法人|Inc|Limited|Co
 def names(p):
     v = [x for x in p.split(" / ") if CORP.search(x) and not re.match(r"^(東京都|北海道|大阪府|京都府|.{2,3}県)", x)]
     return [x.strip().replace("<", "＜") for x in v] or [p.split(" / ")[0].strip().replace("<", "＜")]
+def nobranch(s):
+    """「五洋建設(株) 札幌支店」→「五洋建設(株)」。法人番号でまとめた会社の表示名から、支店の名前を外す"""
+    B = r"[^\s・]*(?:支店|支社|営業所)$"
+    return re.sub(r"^(.+(?:株式会社|\(株\)|\(有\)|有限会社))\s*" + B, r"\1", re.sub(r"^((?:株式会社|\(株\)|\(有\)|有限会社)[^\s]+)\s+" + B, r"\1", s)).strip()
 oku = lambda v: f"{v/1e8:,.2f}"
 def short(s): return re.sub(r"\s*一式$", "", re.sub(r"\s*\(賃貸借期間.*$", "", s)).replace('"', "”").replace("<", "＜")
 
@@ -227,7 +231,7 @@ def build(R, now, log, checked):
     for r in R:
         r["jv"] = r["src"] not in ("daj", "mof") and bool(JV.search(r["party"]))
         if r["jv"]: continue
-        if len(r["hojin"]) == 13: cnt[r["hojin"]][names(r["party"])[0]] += 1
+        if len(r["hojin"]) == 13: cnt[r["hojin"]][nobranch(names(r["party"])[0])] += 1
     best = {h: c.most_common(1)[0][0] for h, c in cnt.items()}
     def label(r):
         h, n = r["hojin"], names(r["party"])
@@ -286,7 +290,32 @@ def build(R, now, log, checked):
         for r in R:
             if str(fy(r["y"], r["m"])) == Y: w.writerow([SRC[r["src"]]["name"], f"{r['y']}-{r['m']:02d}", r["kind"], "○" if r["works"] else "", r["name"], r["date"], label(r), " ".join(re.findall(".{13}", r["hojin"])), r["plan"] or "", "" if r["amount"] is None else r["amount"], r["raw"], r["rate"] if r["rate"] is not None else "", r["note"], SRC[r["src"]]["page"], r["row"]])
         csvs[Y] = "\ufeff" + f.getvalue()
-    return js, csvs
+    return js, csvs, entry(R, years, label, now)
+
+def entry(R, years, label, now):
+    """入口のページ（index.html）用。top.js＝最初の画面の数字、search_fyYYYY.js＝検索用の全契約"""
+    dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    out = {}; top = {}
+    for Y, L in years.items():
+        X = [r for r in R if str(fy(r["y"], r["m"])) == Y]; ids = [m["id"] for m in L]; cos = {}; rows = []
+        for r in X:
+            hid = r["party"].startswith("（"); key = "" if hid else r["party"] if r["jv"] else r["hojin"] or r["party"]
+            if key not in cos: cos[key] = [len(cos), "（相手は公表資料に書かれていない）" if hid else label(r), key if re.fullmatch(r"\d{13}", key) else "", 1 if r["jv"] or len(r["hojin"]) > 13 else 0]
+            rows.append([ids.index(r["src"]), cos[key][0], r["name"], r["date"], None if r["amount"] is None else round(r["amount"]), 1 if r["kind"] == "随意契約" else 0, 1 if r["works"] else 0, round(r["rate"] * 100, 1) if r["rate"] else None, r["raw"], f"{r['y']}-{r['m']:02d}"])
+        rows.sort(key=lambda x: -(x[4] or 0))
+        offs = [dict(id=m["id"], name=m["name"], oku=m["total"][0], n=sum(x["n"] for x in m["months"]), page=SRC[m["id"]]["page"], last=m["months"][-1]["label"], checked=m["checked"]) for m in L]
+        out[f"search_fy{Y}.js"] = f"window.FOJ_S=window.FOJ_S||{{}};FOJ_S[{Y}]=" + dump(dict(co=[c[1:] for c in cos.values()], r=rows)) + ";\n"
+        ym = sorted({(r["y"], r["m"]) for r in X}); A = [r for r in X if r["amount"] is not None]; finds = []
+        if A:
+            b = max(A, key=lambda r: r["amount"]); finds.append(dict(t="いちばん金額の大きい契約", oku=round(b["amount"]/1e8, 2), d=f"{SRC[b['src']]['name']}「{short(b['name'])}」（{b['kind']}）", q=short(b["name"])))
+        E = [r for r in A if r["src"] == "mokn" and re.search("土地.*賃貸借契約", r["name"])]
+        if E: finds.append(dict(t="沖縄の基地などの土地を借りる契約", oku=round(sum(r["amount"] for r in E)/1e8, 2), d=f"沖縄防衛局が公表した「土地」の賃貸借契約のうち、金額の分かる{len(E):,}件の合計", q="賃貸借契約 沖縄防衛局 土地"))
+        a1 = sum(r["date"] == f"{Y}-04-01" for r in X)
+        if a1: finds.append(dict(t="4月1日の1日だけで結ばれた契約", n=a1, d=f"全{len(X):,}件の{a1/len(X)*100:.0f}%。年度の初日に契約を結ぶものが多い", q=f"{Y}-04-01"))
+        top[Y] = dict(n=len(X), oku=round(sum(r["amount"] for r in A)/1e8, 2), nn=len(X) - len(A), span=[f"{ym[0][0]}年{ym[0][1]}月", f"{ym[-1][0]}年{ym[-1][1]}月"], co=sum(1 for k, c in cos.items() if k and not c[3]), offices=offs, finds=finds)
+        if sum(x["n"] for x in offs) != len(X) or len(rows) != len(X) or abs(sum(x["oku"] for x in offs) - top[Y]["oku"]) > 0.2: stop(f"入口用のデータの件数か合計が合わない（{Y}年度）")
+    out["top.js"] = "/* 自動更新で作られるファイル。手で直さない。 */\nwindow.FOJ_TOP=" + dump(dict(checked=now.strftime("%Y年%-m月%-d日"), years=top)) + ";\n"
+    return out
 
 def main():
     now = datetime.datetime.now(JST); STOP.unlink(missing_ok=True); off = "--offline" in sys.argv; today = now.strftime("%Y年%-m月%-d日")
@@ -305,13 +334,14 @@ def main():
             if not off: checked[s] = today
             save.update({k: b for k, b in new.items() if before.get(k) != b})
         R += rows or []; print(S["name"], len(rows or []), "件", "前回のまま" if held and held[-1][0] == S["name"] else "")
-    problems.clear(); js, csvs = build(R, now, log, checked)
+    problems.clear(); js, csvs, ent = build(R, now, log, checked)
     if problems or not R: held.append(("全体", list(problems) or ["契約が0件"]))
     if held:
         STOP.write_text("\n".join(f"### {n}\n" + "\n".join("- " + p for p in ps[:12]) for n, ps in held) + "\n"); print("止めたもの\n" + STOP.read_text())
         if held[-1][0] == "全体": sys.exit(1)
     for k, b in save.items(): p = RAW / k; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(b); print("保存", k)
     JS.write_text(js, encoding="utf-8")
+    for k, x in ent.items(): (ROOT / "data/auto" / k).write_text(x, encoding="utf-8")
     for Y, t in csvs.items(): (ROOT / f"datasets/contracts_fy{Y}.csv").write_text(t, encoding="utf-8")
     mon = collections.defaultdict(lambda: [0, 0])
     for r in R: v = mon[f"{r['src']}:{r['y']}{r['m']:02d}"]; v[0] += 1; v[1] += r["amount"] or 0
