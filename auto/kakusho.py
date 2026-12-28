@@ -19,11 +19,13 @@ SRC = {
   "clb": ("内閣法制局", "https://www.clb.go.jp/news/procurement/disclosure/"),
   "fukko": ("復興庁", "https://www.reconstruction.go.jp/topics/post_39.html"),
   "moj": ("法務省", "https://www.moj.go.jp/kaikei/bunsho/kaikei03_00194.html"),
+  "mofa": ("外務省", "https://www.mofa.go.jp/mofaj/annai/shocho/chotatsu/index.html"),   # 自動の取得を断っているサイトなので、人がブラウザで保存したファイルを data/auto/raw/mofa に置く
   "mhon": ("国土交通省 本省", "https://www.mlit.go.jp/page/kanbo05_hy_000673.html"),
 }
 MLIT = {"kaikei": "page/kanbo05_hy_000833.html", "sogo": "sogoseisaku/sosei_tk_000015.html", "kokudo": "kokudoseisaku/kokudoseisaku_tk1_000059.html", "tochi": "totikensangyo/totikensangyo_tk1_000012.html", "toshi": "appli/toshi_fr1_000019.html", "mizu": "mizukokudo/river/mizukokudo03_fr_000010.html",
         "mizsei": "mizukokudo/mizsei/mizukokudo_mizsei_tk1_000052.html", "road": "road/road_fr4_000037.html", "house": "jutakukentiku/house/jutakukentiku_house_tk1_000010.html", "jidosha": "jidosha/jidosha_fr1_000062.html", "kowan": "kowan/kowan_fr1_000082.html", "koku": "koku/koku_tk1_000033.html"}   # 国交省の本省は、局ごとに別のページで、1年分を1つのファイルにまとめて公表している
-BYMONTH = {"naik", "atla", "court", "moj"}
+BYMONTH = {"naik", "atla", "court", "moj", "mofa"}
+MANUAL = {"mofa": "2026年12月28日"}   # 自動では取りに行かない役所と、ファイルを受け取った日。新しい月を足したら、ここと下の SC の日付も直す
 _COM = "国の行為を秘密にする必要がある契約や、金額の小さい契約は、もともと公表の対象になっていない。契約したあとで変わった金額は、別に載っているものを除き反映していない。"
 SC = {
   "cao": "内閣府と内閣官房の本府・本庁の分（内閣衛星情報センター、日本学術会議、食品安全委員会などを含む）。沖縄総合事務局の分は入っていない。月は契約日で分けた。",
@@ -35,6 +37,7 @@ SC = {
   "clb": "内閣法制局の分。契約の数が少ない小さな役所で、公表されているのは物品・役務だけ。月は契約日で分けた。",
   "fukko": "復興庁が直接結んだ物品・役務の契約の分。補助金と、復興の予算のうちほかの省庁が使った分は入っていない。予定価格は公表されていない。月は契約日で分けた。",
   "moj": "法務省の本省と、全国の法務局、検察庁、刑務所・少年院、保護観察所、出入国在留管理局、公安調査庁などの分。同じページにある「公益法人に対する支出」の一覧は、この一覧と同じ契約の抜き出しなので、足していない。ほかの省庁と共同で調達した契約は、法務省の分として書かれている金額だけを入れた。電話・水道・ガスなどの長期継続契約で、契約日も金額も書かれていないものは入れていない。",
+  "mofa": "外務省の本省が結んだ分。大使館や総領事館などの在外公館が結んだ契約は、別の一覧で公表されていて、ここには入れていない。無償資金協力などの援助で、相手の国が結ぶ契約も入っていない。単価契約でも、金額の欄に10万円以上の額が書かれているものは、その額を合計に入れた（総額なのか見込みの額なのか、公表資料に説明はない）。公共工事の一覧は、手に入ったファイルがある月だけを集計した。外務省のサイトは自動での取得ができないため、2026年12月28日に人が保存したファイルで集計していて、毎週の自動更新の対象ではない。",
   "mhon": "国土交通省の本省の分（大臣官房会計課、総合政策局、国土政策局、不動産・建設経済局、都市局、水管理・国土保全局、道路局、住宅局、物流・自動車局、港湾局、航空局）。官庁営繕部、北海道局、国土地理院、国土技術政策総合研究所、地方運輸局、東京航空局と大阪航空局（航空局の地方の役所）、観光庁、気象庁、海上保安庁の分は入っていない。契約名・契約日・相手・金額がすべて同じ行が2つあるときは、重なりとみて1件として1回だけ足した。一覧を新しくする時期は局ごとに違うので、最近の月は、まだ載っていない局がある。月は契約日で分けた。",
   "naik": "防衛省の大臣官房会計課と整備計画局が結んだ分。装備品は防衛装備庁、基地の工事などは地方防衛局の項目に分けて載せている。陸・海・空の自衛隊の部隊が結んだ契約は入れていない。",
   "atla": "防衛装備庁がまとめて買う「中央調達」の分。戦闘機、艦船、ミサイル、燃料、システムなど。アメリカ政府から買う契約（有償軍事援助。相手は「米空軍省」など）も含む。予定価格がほとんど公表されていないため、落札率も分からないものが多い。履行が終わってから公表される「特定取組契約」と、部隊が自分で買う「地方調達」、防衛装備庁の本部が自分で使うための契約は入れていない。",
@@ -44,7 +47,7 @@ SC = {k: v + _COM for k, v in SC.items()}
 def conf(k):
     n, p = SRC[k]
     return dict(name=n, page=p, src=f"{n} 公共調達の適正化に係る情報の公表", top=15, kakusho=True, extra="", what="公表している契約の一覧", scope=SC.get(k, ""),
-        nonum="契約名か備考に「単価契約」などとあり、書かれている金額が総額とは限らない" if k == "naik" else "契約金額の欄に単価だけが書かれている、または総額が書かれていない", jv="法人番号でまとめた。共同体（コンソーシアムなど）は、公表資料の名前のまま1つとして数え、参加した会社には分けていない。")
+        nonum="契約名か備考に「単価契約」などとあり、書かれている金額が総額とは限らない" if k == "naik" else "契約金額の欄に単価だけが書かれている、または総額が書かれていない", jv="法人番号でまとめ、番号のない相手は名前でまとめた。共同体（コンソーシアムなど）は、公表資料の名前のまま1つとして数え、参加した会社には分けていない。")
 def grids(blob, fname):
     e = fname.rsplit(".", 1)[1]
     if e == "csv":
@@ -78,7 +81,7 @@ def tail(p):
     p = re.sub(r"((?:株式会社|\(株\)|有限会社|合同会社|法人\S*))\s+(?:東京都|北海道|(?:京都|大阪)府|[一-龥]{2,3}県)\S*\d.*$", r"\1", p)
     p = re.sub(r"\s+(?:ディレクター\s+)?[ァ-ヶー一-龥]*(?:王国|共和国|中華民国|大韓民国|合衆国)(?:\s|[^\s会法機]{1,20}[市州]).*$|\s*\(代表者\).*$", "", p)
     return re.sub(r"\s+Chief Exec.*$", "", p).strip()
-FOREIGN = r"(?i)hotel|service|\bS\.?A\b|\bN\.?V\b|\bB\.?V\b|\bSE\b|LLP|L\.L\.C|LLC|\bInc|Ltd|Limited|group|monitoring|institut|ministry|data|universit|resort|associat|organi[sz]|cent(?:er|re)|press|bank|company|corp|agency|council|society|foundation|\bPT\b|GmbH"
+FOREIGN = r"(?i)hotel|service|\bS\.?A\b|\bN\.?V\b|\bB\.?V\b|\bSE\b|LLP|L\.L\.C|LLC|\bInc|Ltd|Limited|group|monitoring|institut|ministry|data|universit|resort|associat|organi[sz]|cent(?:er|re)|press|bank|company|corp|agency|garden|council|society|foundation|\bPT\b|GmbH"
 def court_party(v):
     """最高裁のPDF：会社名のあとの行から住所が始まる。住所らしい行の手前までをつなぐ"""
     L = [x.strip() for x in N(v).split("\n") if x.strip()]
@@ -108,6 +111,7 @@ def hide(p, h):
     if m: return m[1], m[2].split()
     if re.fullmatch(r"[一-龥々]{1,3}\s[一-龥々ぁ-んァ-ヶ]{1,4}", p): return IND, p.split()
     return p, []
+MARU = {0x2780 + i: 0x2460 + i for i in range(10)}   # 書体の違う丸数字（➀）を、ふつうの丸数字（①）にそろえる
 NOAMT = {"-", "―", "－", "ー", "‐", "—"}
 def load(blob, s, fname, stop):
     out = []; seen = none = False; bad = 0; over = []
@@ -121,6 +125,7 @@ def load(blob, s, fname, stop):
     for rows, title, pdf in grids(blob, fname):
         c = None
         for ln, r in rows:
+            r = [x.translate(MARU) if isinstance(x, str) else x for x in r]
             H = [J(x) for x in r]; al = "".join(H)
             if any(x.startswith("契約金額") for x in H) and any("相手方" in x for x in H):
                 f = lambda *k: next((i for i, x in enumerate(H) if any(y in x for y in k)), None)
@@ -140,6 +145,7 @@ def load(blob, s, fname, stop):
             nm = O(J(g("name")) if pdf else g("name")); a = g("amt"); d = day(g("date")); w = f"{fname} {title} {ln}{'ページ' if pdf else '行目'}「{nm[:20]}」"
             if s == "kunai" and not nm and not J(d) and money(a) is None and J(g("party")) and out and out[-1]["row"] >= ln - 6 and out[-1]["file0"] == title:   # 1つの契約を何社かで受けたときの、2社目から
                 o = out[-1]; o.update(party=(o["party"] + "、" + tail(party(g("party"), pdf)[0]))[:160], hojin="", jv0=True); continue
+            if s == "mofa" and not nm and not J(d) and not J(g("party")) and not money(a): continue   # 計算式だけが残った空の行
             if not J(d) and money(a) is None: continue   # 見出しの2段目、注、工期などの続きの行
             if not nm: stop(f"{w}: 契約名がない"); continue
             if s in ("moj", "clb") and J(d) in NOAMT and money(a) is None: continue   # 電話・水道など、契約日も金額も書かれていない長期継続契約
@@ -279,7 +285,7 @@ def verify(s, names, R, FIRST, stop):
         ms = sorted({x[:6] for x in names}); y, m = FIRST
         while ms and f"{y}{m:02d}" <= ms[-1]:
             f = [x for x in names if x.startswith(f"{y}{m:02d}_")]
-            if not f or (s == "atla" and len(f) < 2) or (s == "moj" and not {f"{y}{m:02d}_buppin_k.xlsx", f"{y}{m:02d}_buppin_z.xlsx"} <= set(f)): stop(f"{n} {y}年{m}月分: 一覧がそろっていない")
+            if not f or (s == "atla" and len(f) < 2) or (s in ("moj", "mofa") and not {f"{y}{m:02d}_buppin_k.xlsx", f"{y}{m:02d}_buppin_z.xlsx"} <= set(f)): stop(f"{n} {y}年{m}月分: 一覧がそろっていない")
             y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     else:
         for k in {re.match(r"r\d+", x)[0] for x in names}:

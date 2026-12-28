@@ -36,7 +36,7 @@ SRC = {k: SRC[k] for k in ("daj", "mof", "hkd", "thr", "ktr", "hrr", "cbr", "kkr
 SRC.update({k: bouei.conf(k) for k in ("mhkd", "mthk", "mnkt", "mskt", "mkkc", "mtok", "mcgs", "mkys", "mokn")})   # 画面に並べる順
 SRC = {**{k: SRC[k] for k in ("daj", "mof")}, **{k: honsho.conf(k) for k in honsho.SRC}, **{k: v for k, v in SRC.items() if k not in ("daj", "mof")}}
 SRC.update({k: kakusho.conf(k) for k in kakusho.SRC})
-ORDER = ["cao", "kunai", "clb", "npa", "cfa", "daj", "fukko", "soumu", "moj", "mof", "mext", "mhlw", "maff", "meti", "mhon", "hkd", "thr", "ktr", "hrr", "cbr", "kkr", "skr", "qsr", "env", "naik", "atla", "mhkd", "mthk", "mnkt", "mskt", "mkkc", "mtok", "mcgs", "mkys", "mokn", "court"]   # 画面に並べる順（国の組織の並び順）
+ORDER = ["cao", "kunai", "clb", "npa", "cfa", "daj", "fukko", "soumu", "moj", "mofa", "mof", "mext", "mhlw", "maff", "meti", "mhon", "hkd", "thr", "ktr", "hrr", "cbr", "kkr", "skr", "qsr", "env", "naik", "atla", "mhkd", "mthk", "mnkt", "mskt", "mkkc", "mtok", "mcgs", "mkys", "mokn", "court"]   # 画面に並べる順（国の組織の並び順）
 assert set(ORDER) == set(SRC); SRC = {k: SRC[k] for k in ORDER}
 UA = {"User-Agent": "Mozilla/5.0 (compatible; FiscalOSINTJapan/1.0; +https://github.com/nana6fu/fiscal-osint-japan)"}
 problems = []
@@ -268,6 +268,10 @@ def nobranch(s):
 oku = lambda v: f"{v/1e8:,.2f}"
 def short(s): return re.sub(r"\s*一式$", "", re.sub(r"\s*\(賃貸借期間.*$", "", s)).replace('"', "”").replace("<", "＜")
 
+def kakko(s):
+    """「」で囲む契約名の中に「」があるとき、内側を『』にする（外務省の契約名は「…」業務委嘱、の形）"""
+    return s.replace("「", "『").replace("」", "』") if s.startswith("「") else s
+
 def okno(h):
     """法人番号の検査数字が合うか（合わなければ、公表資料の書き誤り）"""
     return bool(re.fullmatch(r"\d{13}", h)) and int(h[0]) == 9 - sum(int(c) * (1 if i % 2 == 0 else 2) for i, c in enumerate(reversed(h[1:]))) % 9
@@ -330,7 +334,7 @@ def build(R, now, log, checked):
             F = [f"<strong>令和{Y-2018}年度（{span}）：{len(X):,}件</strong>。" + (f"うち金額の分かる{len(A):,}件の合計は" if no else "合計は") + f"<strong>{oku(T)}億円</strong>。" + ("1年分がそろった数字。" if full else "まだ年度の途中の数字。") + ("、".join(([f"{S['nonum']}契約{no-npub}件"] if no - npub else []) + ([f"金額が公表されていない契約{npub}件"] if npub else [])) + f"は、合計に入れていない。{S['extra']}" if no else "") + ("" if full else S.get("late", "")),
                  "<strong>契約の方法</strong>：" + "、".join(f"{k}{len(v):,}件（" + (f"金額の分かる{sum(r['amount'] is not None for r in v):,}件で" if any(r["amount"] is None for r in v) else "") + f"{oku(KS[k])}億円）" for k, v in K.items()) + "。" + (f"全体の内訳は、工事が{works:,}件、設計・測量・調査などの業務が{len(X)-works:,}件。" if s == "ktr" or S.get("seibi") else f"全体の内訳は、公共工事の一覧に載っているものが{works:,}件（設計・測量・調査などの業務を含む）、物品・役務の一覧に載っているものが{len(X)-works:,}件。" if S.get("bouei") else f"全体のうち公共工事は{works:,}件。" if works else ""),
                  f"<strong>4月1日付の契約が{a1:,}件</strong>。" + ("年度の初日に集まっている。" if a1 >= len(X) * 0.25 else "") + "月ごとの金額には大きな差がある。",
-                 "<strong>金額の大きい契約</strong>：" + "、".join(f"{label(r)}「{short(r['name'])}」{oku(r['amount'])}億円（{r['kind']}）" for r in big) + "。"]
+                 "<strong>金額の大きい契約</strong>：" + "、".join(f"{label(r)}「{kakko(short(r['name']))}」{oku(r['amount'])}億円（{r['kind']}）" for r in big) + "。"]
             if S.get("fact"): F.insert(2, S["fact"])
             if S.get("bouei"):
                 E = [r for r in X if re.search("賃貸借契約|不動産売買契約", r["name"]) and not r["koji"] and r["kind"] == "随意契約"]; EA = [r for r in E if r["amount"] is not None]; hid = sum(r["party"] == "（相手は公表資料で非公開）" for r in X)
@@ -375,7 +379,7 @@ def entry(R, years, label, now):
         out[f"search_fy{Y}.js"] = f"window.FOJ_S=window.FOJ_S||{{}};FOJ_S[{Y}]=" + dump(dict(co=[c[1:] for c in cos.values()], r=rows)) + ";\n"
         ym = sorted({(r["y"], r["m"]) for r in X}); A = [r for r in X if r["amount"] is not None]; finds = []
         if A:
-            b = max(A, key=lambda r: r["amount"]); finds.append(dict(t="いちばん金額の大きい契約", oku=round(b["amount"]/1e8, 2), d=f"{SRC[b['src']]['name']}「{short(b['name'])}」（{b['kind']}）", q=short(b["name"])))
+            b = max(A, key=lambda r: r["amount"]); finds.append(dict(t="いちばん金額の大きい契約", oku=round(b["amount"]/1e8, 2), d=f"{SRC[b['src']]['name']}「{kakko(short(b['name']))}」（{b['kind']}）", q=short(b["name"])))
         E = [r for r in A if r["src"] == "mokn" and re.search("土地.*賃貸借契約", r["name"])]
         if E: finds.append(dict(t="沖縄の基地などの土地を借りる契約", oku=round(sum(r["amount"] for r in E)/1e8, 2), d=f"沖縄防衛局が公表した「土地」の賃貸借契約のうち、金額の分かる{len(E):,}件の合計", q="賃貸借契約 沖縄防衛局 土地"))
         a1 = sum(r["date"] == f"{Y}-04-01" for r in X)
@@ -391,6 +395,7 @@ def main():
     for s, S in SRC.items():
         if os.environ.get("FOJ_SRC") and s not in os.environ["FOJ_SRC"].split(","): off_s = True
         else: off_s = off
+        man = kakusho.MANUAL.get(s); off_s = off_s or bool(man)
         before = {f"{s}/{p.name}": p.read_bytes() for p in (RAW / s).glob("*") if p.suffix in (".xlsx", ".xls", ".pdf")}; problems.clear(); rows = lg = None; new = {}
         try:
             new = {} if off_s else fetch(s, S)
@@ -405,7 +410,8 @@ def main():
             problems.clear(); rows = load(before) if before else []; problems.clear()
         else:
             log = log + [f"{now:%Y-%m-%d} {x}" for x in lg or []]
-            if not off: checked[s] = today
+            if man: checked[s] = man
+            elif not off: checked[s] = today
             save.update({k: b for k, b in new.items() if before.get(k) != b})
         R += rows or []; print(S["name"], len(rows or []), "件", "前回のまま" if held and held[-1][0] == S["name"] else "")
     problems.clear(); js, csvs, ent = build(R, now, log, checked)
