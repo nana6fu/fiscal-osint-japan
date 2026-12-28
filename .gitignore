@@ -47,3 +47,7 @@ __pycache__/
 !data/hoshu.js
 !data/hoshu/
 !data/hoshu/**
+
+# 鍵は絶対に公開しない
+*.key
+*.pem
