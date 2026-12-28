@@ -6886,7 +6886,7 @@ function card(box,o,y,F,redo){
   [].forEach.call(box.querySelectorAll(".ko"),function(b){b.onclick=function(){sel=sel===+b.dataset.i?null:+b.dataset.i; [].forEach.call(box.querySelectorAll(".ko"),function(e){e.setAttribute("aria-pressed",+e.dataset.i===sel);}); redo(sel===null?R:R.filter(function(r){return r[0]===sel;}));};});
   var m=box.querySelector(".fc-more"); if(m) m.onclick=function(){m.previousSibling.hidden=false;m.remove();};
   // 再就職の公表は会社の番号がないので、名前がまったく同じ会社とだけ結びつける。同じ名前の会社が2つ以上あるときは出さない
-  var S=box.querySelector("[data-ob]"), put=function(h){S.innerHTML='<h3>国家公務員だった人の再就職の公表<small>2021年4月〜2026年3月分</small></h3>'+h;};
+  var S=box.querySelector("[data-ob]"), put=function(h){S.innerHTML='<h3>国家公務員だった人の再就職の公表<small>2021〜2025年度に公表された分</small></h3>'+h;};
   (OB=OB||add("data/saishu_kaisha.js").catch(function(e){OB=null;throw e;})).then(function(){
     var ks={}, id={}; YS.forEach(function(z){D[z].co.forEach(function(c){if(c.key===o.c) ks[KN(c[0])]=1;});}); YS.forEach(function(z){D[z].co.forEach(function(c){if(!c[2]&&/^\d{13}$/.test(c[1])&&ks[KN(c[0])]) id[c[1]]=1;});});
     var A=[]; Object.keys(ks).forEach(function(k){A=A.concat(FOJ_OB[k]||[]);}); A.sort(function(a,b){return a[0]<b[0]?1:-1;});
