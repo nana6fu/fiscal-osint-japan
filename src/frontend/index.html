@@ -1093,7 +1093,7 @@ body { padding-top: var(--nav-h,110px) !important; }
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
-      <span class="nt-ver">v48 / 2026.12.28</span>
+      <span class="nt-ver">v49 / 2026.12.28</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -1173,7 +1173,7 @@ body { padding-top: var(--nav-h,110px) !important; }
 .kc .km u{display:block;width:42%;max-width:14px;border-radius:4px 4px 0 0}.kc .kx{display:flex;gap:4px;font-size:11.5px;color:#98a4b1;margin-top:4px}.kc .kx span{flex:1;text-align:center}
 .kc .kg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#c9d1d9;margin-bottom:8px}.kc .kg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);margin-right:6px}.kc .kg .kh{color:#98a4b1}.kc .kg .kh::before{display:none}.kc .kv{min-height:3.4em;margin:8px 0 0;font-size:13px;line-height:1.7;color:#c9d1d9}
 .kc .ky{margin:0;padding:0;list-style:none}.kc .ky li{padding:7px 0;border-bottom:1px solid #18222f;font-size:14px;line-height:1.75;color:#d5dce4;overflow-wrap:anywhere}.kc .ky strong{color:#8ff0b4}
-.kc .kt{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}.kc .kt th{text-align:left;font-weight:400;font-size:12px;color:#98a4b1;padding:4px 10px 4px 0;border-bottom:1px solid #30363d}.kc .kt td{padding:6px 10px 6px 0;border-bottom:1px solid #18222f;color:#d5dce4;vertical-align:top;overflow-wrap:anywhere}.kc .kt small{font-size:11px;color:#8b98a6}.kc .kt td:nth-child(2){min-width:5.5em}@media(max-width:480px){.kc .kt{font-size:12.5px}.kc .kt td,.kc .kt th{padding-right:7px}.kc .kt td:first-child{white-space:normal;min-width:4em}}
+.kc .kt{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}.kc .kt th{text-align:left;font-weight:400;font-size:12px;color:#98a4b1;padding:4px 10px 4px 0;border-bottom:1px solid #30363d}.kc .kt td{padding:6px 10px 6px 0;border-bottom:1px solid #18222f;color:#d5dce4;vertical-align:top;overflow-wrap:anywhere}.kc .kt small{font-size:11px;color:#8b98a6}.kc .nm{all:unset;cursor:pointer;color:#7dd3fc;text-decoration:underline;text-underline-offset:3px}.kc .nm b{display:block;width:max-content;margin-top:3px;white-space:nowrap;font-weight:400;font-size:11.5px;color:#86efac}.kc .nm:focus-visible{outline:2px solid #4ade80;outline-offset:2px}.kc .kt .nr>td:first-child{white-space:normal;background:rgba(125,211,252,.06);padding:10px 12px!important;color:#c9d1d9!important}.kc .nr p{margin:0 0 6px;color:#fff}.kc .nr ol{list-style:none;margin:0 0 8px;padding:0}.kc .nr li{display:flex;gap:12px;padding:6px 0;border-top:1px solid rgba(255,255,255,.08)}.kc .nr time{flex:0 0 6.2em;color:#98a4b1}.kc .nr a{color:#7dd3fc}.kc .kt td:nth-child(2){min-width:5.5em}@media(max-width:480px){.kc .kt{font-size:12.5px}.kc .kt td,.kc .kt th{padding-right:7px}.kc .kt td:first-child{white-space:normal;min-width:4em}}
 .kc .kt td:first-child{white-space:nowrap;color:#98a4b1}
 .fc-more{display:block;width:100%;margin:8px 0 2px;padding:10px;border:1px solid #4ade80;border-radius:6px;background:#12291e;color:#8ff0b4;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.fc-more:hover{background:#1c4230}
 #howto button:focus-visible,#fd button:focus-visible,#deep button:focus-visible,.kc button:focus-visible,.fc button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
@@ -6847,7 +6847,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=48-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=49-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
@@ -6908,11 +6908,15 @@ function card(box,o,y,F,redo,JV){
   (OB=OB||add("data/saishu_kaisha.js").catch(function(e){OB=null;throw e;})).then(function(){
     var ks={}, id={}; YS.forEach(function(z){D[z].co.forEach(function(c){if(c.key===o.c) ks[KN(c[0])]=1;});}); YS.forEach(function(z){D[z].co.forEach(function(c){if(!c[2]&&/^\d{13}$/.test(c[1])&&ks[KN(c[0])]) id[c[1]]=1;});});
     var A=[]; Object.keys(ks).forEach(function(k){A=A.concat(FOJ_OB[k]||[]);}); A.sort(function(a,b){return a[0]<b[0]?1:-1;});
-    var head='<p class="fc-l" style="color:#c9d1d9">契約と並べていますが、<strong>再就職と契約に関係があることを示すものではありません</strong>。再就職の届出と公表は、法律で決められた手続きです。</p>', note='<p class="fc-l">出典：<a href="https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/nendokouhyo.html" target="_blank" rel="noopener" style="color:#7dd3fc">内閣人事局 国家公務員の再就職状況の公表</a>。管理職だった人などが、再就職した後に出した届出です。会社の番号が書かれていないため、会社名がまったく同じものだけを結びつけました。自衛隊員だった人の分は、別の制度なので入っていません。氏名の下の番号は、公表資料の年度と番号です。</p>';
+    var head='<p class="fc-l" style="color:#c9d1d9">契約と並べていますが、<strong>再就職と契約に関係があることを示すものではありません</strong>。再就職の届出と公表は、法律で決められた手続きです。</p>', note='<p class="fc-l">出典：<a href="https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/nendokouhyo.html" target="_blank" rel="noopener" style="color:#7dd3fc">内閣人事局 国家公務員の再就職状況の公表</a>。管理職だった人などが、再就職した後に出した届出です。法人番号が書かれていないため、会社名がまったく同じものだけを結びつけました。自衛隊員だった人の分は、別の制度なので入っていません。氏名の下の番号は、公表資料の年度と番号です。氏名と離職日が同じ、または氏名・元の役職・離職時の年齢が同じ届出を、同じ人とみなしてまとめました。個人を見分ける番号は公表されていないため、別の人が混ざる可能性はゼロではありません。</p>';
     if(Object.keys(id).length>1) return put('<p class="fc-l">同じ名前の会社が2つ以上あり、どちらか決められないため、載せていません。</p>');
     if(!A.length) return put('<p class="fc-l">この名前の会社への届出は、見つかりませんでした。</p>'+note);
-    var tr=function(a){return '<tr><td>'+E(a[0].replace(/^(\d{4})-0?(\d+)-.*$/,"$1年$2月"))+'</td><td>'+E(a[3])+'<br><small>'+E(a[4])+'</small></td><td>'+E(a[1])+'</td><td>'+E(a[2])+'</td></tr>';};
+    var tr=function(a){return '<tr><td>'+E(a[0].replace(/^(\d{4})-0?(\d+)-.*$/,"$1年$2月"))+'</td><td>'+(a[5]?'<button type="button" class="nm" data-p="'+a[6]+'" aria-expanded="false">'+E(a[3])+'<b>再就職先 '+a[5]+'か所 ▾</b></button>':E(a[3]))+'<br><small>'+E(a[4])+'</small></td><td>'+E(a[1])+'</td><td>'+E(a[2])+'</td></tr>';};
     put(head+'<table class="kt"><thead><tr><th>再就職した月</th><th>氏名</th><th>元の役職</th><th>この会社での地位</th></tr></thead><tbody>'+A.slice(0,6).map(tr).join("")+'</tbody></table>'+(A.length>6?'<button type="button" class="fc-more">残り'+(A.length-6)+'件も見る</button>':"")+note);
+    // 氏名を押すと、その人の再就職先を全部出す。国の契約を受けた会社なら、その会社のまとめへ行ける
+    var K2={}; YS.forEach(function(z){D[z].co.forEach(function(c){if(!c[2]&&/^\d{13}$/.test(c[1])){var k=KN(c[0]); K2[k]=K2[k]&&K2[k]!==c[1]?"x":c[1];}});});
+    S.onclick=function(e){ var b=e.target.closest&&e.target.closest(".nm"); if(!b) return; var r=b.closest("tr"), on=b.getAttribute("aria-expanded")!=="true"; b.setAttribute("aria-expanded",on); if(!on){r.nextSibling.remove();return;}
+      var n=document.createElement("tr"); n.className="nr"; n.innerHTML='<td colspan="4"><p>'+E(b.firstChild.textContent)+' さんの公表された再就職先</p><ol>'+FOJ_PS[+b.dataset.p].map(function(x){var c=K2[KN(x[1])]; return '<li><time>'+E(x[0].replace(/^(\d{4})-0?(\d+)-.*$/,"$1年$2月"))+'</time><div>'+(c&&c!=="x"&&c!==o.c?'<a href="'+E(link({y:y,c:c}))+'">'+E(x[1])+'</a>':E(x[1]))+(x[2]?'<br>'+E(x[2]):"")+'<br><small>'+E(x[3])+'</small></div></li>';}).join("")+'</ol><small>届出の義務は離職から2年間なので、その後の再就職は、ふつうここには出ません。再就職先を辞めた日は公表されないため、同時に務めているのか、移ったのかは分かりません。報酬の額も公表の項目にありません。「か所」は再就職先の名前の数で、同じ会社で地位が変わっても1か所、自営業と個人の事務所はまとめて1か所と数えます。</small></td>'; r.parentNode.insertBefore(n,r.nextSibling); };
     var q=S.querySelector(".fc-more"); if(q) q.onclick=function(){S.querySelector("tbody").innerHTML=A.map(tr).join("");q.remove();};
   }).catch(function(){put('<p class="fc-l">読み込めませんでした。</p>');});
 }

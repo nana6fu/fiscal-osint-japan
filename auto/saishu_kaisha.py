@@ -3,7 +3,7 @@
 会社が増えるので、契約データを更新するたびに作り直す。
 使い方: python3 auto/saishu_kaisha.py"""
 import collections, datetime, json, re, unicodedata, openpyxl
-from saishu import ROOT, YEARS, rows, s
+from saishu import ROOT, YEARS, rows, s, n as N
 def key(x):
     x = re.sub(r"\s+", "", unicodedata.normalize("NFKC", s(x))).lower().replace("髙", "高").replace("﨑", "崎")
     return re.sub(r"[‐‑–—―ー−]", "-", x.replace("(株)", "株式会社").replace("(有)", "有限会社"))
@@ -18,19 +18,43 @@ def contractors():
         t = p.read_text(encoding="utf-8"); i = t.index("]={") + 2; out |= {key(c[0]) for c in json.loads(t[i:].rstrip().rstrip(";"))["co"] if not c[2]}
     assert len(out) > 1000, "契約の会社の一覧が読めない"
     return out
+def people(L):
+    """同じ人の届出をまとめる。氏名と離職日が同じ、または氏名・元の役職・年齢が同じときだけ同じ人とみなす（迷うものは別の人のまま）。
+    戻り値: 届出の番号 → その人の届出の並び"""
+    G = collections.defaultdict(list)
+    for r in L: G[r["n"]].append(r)
+    out = {}; split = 0
+    for v in G.values():
+        P = []
+        for r in v:
+            hit = [p for p in P if any((r["left"] and r["left"] == q["left"]) or (N(r["post"]) == N(q["post"]) and r["age"] == q["age"]) for q in p)]
+            P = [p for p in P if p not in hit] + [sum(hit, []) + [r]]
+        split += len(P) > 1
+        for p in P:
+            p.sort(key=lambda r: r["day"], reverse=True)
+            for r in p: out[r["no"]] = p
+    return out, split
 def main():
     CO = contractors(); other = 0
-    D = collections.defaultdict(list); n = skip = 0; seen = collections.Counter()
+    D = collections.defaultdict(list); n = skip = 0; ALL = []; OB = []
     for y, k, u in YEARS:
         for r in rows(y, "siryou3-1"):
             if not re.fullmatch(r"\d+", s(r[0])): continue
-            n += 1; q = key(r[11]); person = re.sub(r"[\s・･]+", "", s(r[1]))
+            n += 1; q = key(r[11]); person = re.sub(r"[\s・･]+", "", s(r[1])); f = lambda x: re.sub(r"\s+", " ", s(x)).strip()
+            kojin = not re.search(ORG, q) and bool(re.search("自営|事務所|開業", q)) or person in q or len(s(r[1]).split()[0]) > 1 and s(r[1]).split()[0] in q and "事務所" in q
+            e = dict(n=person, day=day(r[10]), left=s(r[9]), age=s(r[2]), post=f(r[3]), to="自営業・個人の事務所" if kojin else f(r[11]), title="" if kojin else f(r[13]), no=f"令和{k}年度 {int(s(r[0]))}番"); ALL.append(e)
             if not re.search(ORG, q) or re.search("事務所$", q): skip += 1; continue
             if q not in CO: other += 1; continue
-            f = lambda x: re.sub(r"\s+", " ", s(x)).strip(); a, b = f(r[3]), f(r[13])
+            a, b = f(r[3]), f(r[13])
             for w in {person, *s(r[1]).split()}: assert len(w) < 2 or w not in a + b or len(w) < 3, (y, r[0], a, b)   # 氏名が役職の欄に混ざっていない
-            D[q].append([day(r[10]), a, b, f(r[1]), f"令和{k}年度 {int(s(r[0]))}番"])
+            D[q].append([day(r[10]), a, b, f(r[1]), e["no"]]); OB.append((D[q][-1], e))
+    PP, split = people(ALL); ids = {}; PS = []
+    for row, e in OB:
+        p = PP[e["no"]]; places = len({key(x["to"]) for x in p})
+        if places < 2: continue
+        if id(p) not in ids: ids[id(p)] = len(PS); PS.append([[x["day"], x["to"], x["title"], x["no"]] for x in p])
+        row += [places, ids[id(p)]]
     for v in D.values(): v.sort(reverse=True)
-    (ROOT / "data/saishu_kaisha.js").write_text("// 内閣人事局の公表資料から auto/saishu_kaisha.py が作成。手で直さない\nwindow.FOJ_OB=" + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-    print("公表", n, "入れなかった（自営業・個人の事務所など）", skip, "契約のない再就職先", other, "入れた", sum(map(len, D.values())), "再就職先", len(D))
+    (ROOT / "data/saishu_kaisha.js").write_text("// 内閣人事局の公表資料から auto/saishu_kaisha.py が作成。手で直さない\nwindow.FOJ_OB=" + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + ";\nwindow.FOJ_PS=" + json.dumps(PS, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    print("公表", n, "入れなかった（自営業・個人の事務所など）", skip, "契約のない再就職先", other, "入れた", sum(map(len, D.values())), "再就職先", len(D), "2か所以上の人", len(PS), "同じ氏名で別の人とした組", split)
 if __name__ == "__main__": main()
