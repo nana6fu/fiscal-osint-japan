@@ -43,3 +43,4 @@ __pycache__/
 !data/
 !data/auto/
 !data/auto/**
+!data/saishu_kaisha.js
