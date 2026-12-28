@@ -1160,8 +1160,18 @@ body { padding-top: var(--nav-h,110px) !important; }
 .fc .mlit-region-case-head{font-size:13px}.fc .mlit-region-case-title{font-size:15px;overflow-wrap:anywhere}.fc .mlit-region-case-meta{font-size:12.5px;overflow-wrap:anywhere}
 .fc .mlit-inline-detail-row{font-size:13px;grid-template-columns:84px 1fr;overflow-wrap:anywhere}.fc .mlit-inline-detail{margin-top:-3px}.fc .mlit-inline-detail:not(.show){display:none!important}
 .fc a,.fc .lk{color:#7dd3fc;background:none;border:0;padding:0;font:inherit;text-align:left;text-decoration:underline;cursor:pointer}
+.kc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 18px}@media(max-width:900px){.kc{grid-template-columns:minmax(0,1fr)}}
+.kc section{border:1px solid #1e2f46;border-radius:8px;background:#0a0e17;padding:14px 16px;min-width:0}.kc .wide{grid-column:1/-1}
+.kc h3{font-size:14.5px;font-weight:700;color:#f0f6fc;margin:0 0 10px;line-height:1.5}.kc h3 small{font-weight:400;font-size:12.5px;color:#98a4b1;margin-left:8px}
+.kc .ko{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 9.5em;gap:10px;align-items:center;width:100%;min-height:30px;padding:3px 6px;border:0;border-radius:4px;background:none;color:#c9d1d9;font:inherit;font-size:13px;text-align:left;cursor:pointer}.kc .ko:hover{background:#101a28}.kc .ko[aria-pressed=true]{background:#12291e;box-shadow:inset 0 0 0 1px #4ade80}
+.kc .ko b{font-weight:400;overflow-wrap:anywhere;line-height:1.35}.kc .ko u{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--k);min-width:2px}.kc .ko s{text-decoration:none;text-align:right;font-variant-numeric:tabular-nums}.kc .ko s i{font-style:normal;color:#8b98a6;margin-left:6px;font-size:12px}
+@media(max-width:480px){.kc .ko{grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:5px 4px}.kc .ko u{grid-column:1/-1;grid-row:2;height:8px}}
+.kc .km{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:1px solid #30363d}.kc .km button{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0;border:0;background:none;cursor:pointer}.kc .km button:hover,.kc .km button[aria-pressed=true]{background:#101a28}
+.kc .km u{display:block;width:42%;max-width:14px;border-radius:4px 4px 0 0}.kc .kx{display:flex;gap:4px;font-size:11.5px;color:#98a4b1;margin-top:4px}.kc .kx span{flex:1;text-align:center}
+.kc .kg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#c9d1d9;margin-bottom:8px}.kc .kg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);margin-right:6px}.kc .kg .kh{color:#98a4b1}.kc .kg .kh::before{display:none}.kc .kv{min-height:3.4em;margin:8px 0 0;font-size:13px;line-height:1.7;color:#c9d1d9}
+.kc .kt{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}.kc .kt th{text-align:left;font-weight:400;font-size:12px;color:#98a4b1;padding:4px 10px 4px 0;border-bottom:1px solid #30363d}.kc .kt td{padding:6px 10px 6px 0;border-bottom:1px solid #18222f;color:#d5dce4;vertical-align:top;overflow-wrap:anywhere}.kc .kt td:first-child{white-space:nowrap;color:#98a4b1}
 .fc-more{display:block;width:100%;margin:8px 0 2px;padding:10px;border:1px solid #4ade80;border-radius:6px;background:#12291e;color:#8ff0b4;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.fc-more:hover{background:#1c4230}
-#howto button:focus-visible,#deep button:focus-visible,.fc button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
+#howto button:focus-visible,#deep button:focus-visible,.kc button:focus-visible,.fc button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
 </style>
 <!-- 👋 初めての方へカード（localStorageで非表示制御） -->
 <style>
@@ -6848,12 +6858,42 @@ function cards(box,d,R){
     b.innerHTML='<div class="mlit-region-case-head"><span>#'+(f+j+1)+' '+kd+'</span><span>'+am+(r[7]!=null?" / "+r[7]+"%":"")+'</span></div><div class="mlit-region-case-title">'+E(r[2])+'</div><div class="mlit-region-case-meta">'+E(o.name)+' ｜ '+E(day(r[3]))+'</div><div class="mlit-region-case-meta">'+E(c[0])+'</div>';
     b.onclick=function(){ var on=x.classList.toggle("show"); b.classList.toggle("selected",on); b.setAttribute("aria-expanded",on); if(x.innerHTML) return;
       var w=function(a,v){return '<div class="mlit-inline-detail-row"><span>'+a+'</span><span>'+v+'</span></div>';}, solo=c[0].charAt(0)!=="（"&&!c[2];
-      x.innerHTML='<div class="mlit-inline-detail-title">案件詳細 #'+(f+j+1)+'</div><div class="mlit-inline-detail-project">'+E(r[2])+'</div>'+w("発注",E(o.name))+w("方式",kd)+w("受注者",E(c[0])+(solo?'<br><button type="button" class="lk">この会社の契約だけを見る</button>':""))+w("契約額",r[4]==null?E(r[8]||"記載なし")+"（公表資料の書き方のまま）":C(r[4])+"円"+(c[2]?"（受けた会社全部の合計）":""))+(r[7]!=null?w("落札率",r[7]+"%（予定価格に対する割合）"):"")+w("契約日",E(day(r[3])))+w("出典",'<a href="'+E(o.page)+'" target="_blank" rel="noopener">'+E(o.name)+'の公表ページ</a>（'+E(r[9].replace(/^(\d+)-0?(\d+)$/,"$1年$2月分"))+'）')+'<div style="font-size:11.5px;color:#8fa3bf;line-height:1.7;margin-top:8px">公表資料をそのまま並べたもので、会社や役所を評価するものではありません。</div>';
+      x.innerHTML='<div class="mlit-inline-detail-title">案件詳細 #'+(f+j+1)+'</div><div class="mlit-inline-detail-project">'+E(r[2])+'</div>'+w("発注",E(o.name))+w("方式",kd)+w("受注者",E(c[0])+(solo?'<br><button type="button" class="lk">この会社の1枚を見る</button>':""))+w("契約額",r[4]==null?E(r[8]||"記載なし")+"（公表資料の書き方のまま）":C(r[4])+"円"+(c[2]?"（受けた会社全部の合計）":""))+(r[7]!=null?w("落札率",r[7]+"%（予定価格に対する割合）"):"")+w("契約日",E(day(r[3])))+w("出典",'<a href="'+E(o.page)+'" target="_blank" rel="noopener">'+E(o.name)+'の公表ページ</a>（'+E(r[9].replace(/^(\d+)-0?(\d+)$/,"$1年$2月分"))+'）')+'<div style="font-size:11.5px;color:#8fa3bf;line-height:1.7;margin-top:8px">公表資料をそのまま並べたもので、会社や役所を評価するものではありません。</div>';
       var k=x.querySelector(".lk"); if(k) k.onclick=function(){location.hash=link({y:d.y,c:c.key});}; };
     L.appendChild(b); L.appendChild(x); });
     B.style.display=cur.length>n?"":"none"; B.textContent="続きを見る（残り"+C(cur.length-n)+"件）"; box.querySelector(".fc-t span").textContent=C(cur.length)+"件、"+yen(sum(cur)); }
   function go(){ n=20; cur=R.filter(function(r){return ki===""||r[5]===+ki;}).slice(); if(so==="d") cur.sort(function(a,b){var x=/^2/.test(a[3])?a[3]:"",y=/^2/.test(b[3])?b[3]:"";return x<y?1:x>y?-1:0;}); else cur.sort(function(a,b){return (b[4]||0)-(a[4]||0);}); draw(0); }
   S[0].onchange=function(){so=this.value;go();}; S[1].onchange=function(){ki=this.value;go();}; B.onclick=function(){var f=n;n+=20;draw(f);}; go();
+}
+// ---- 会社ごとの1枚（どの役所から・月ごと・再就職の公表）
+var KY={2025:"#3987e5",2026:"#d95926"}, OB;
+function KN(s){return String(s).normalize("NFKC").replace(/\s+/g,"").toLowerCase().replace(/髙/g,"高").replace(/﨑/g,"崎").replace(/\(株\)/g,"株式会社").replace(/\(有\)/g,"有限会社").replace(/[‐‑–—―ー−]/g,"-");}
+function card(box,o,y,F,redo){
+  var d=D[y],R=F[y],g={},M={},mx=1,sel=null; box.className="kc";
+  R.forEach(function(r){var x=g[r[0]]||(g[r[0]]={i:r[0],n:0,a:0}); x.n++; x.a+=r[4]||0;});
+  var L=Object.keys(g).map(function(k){return g[k];}).sort(function(a,b){return b.a-a.a||b.n-a.n;}), top=Math.max(L[0].a,1), zu=R.filter(function(r){return r[5];});
+  YS.forEach(function(z){M[z]=[];for(var i=0;i<12;i++)M[z].push({a:0,n:0}); F[z].forEach(function(r){var m=/-(\d+)$/.exec(r[9]); if(!m) return; var x=M[z][(+m[1]+8)%12]; x.n++; x.a+=r[4]||0; mx=Math.max(mx,x.a);});});
+  var last=FOJ_TOP.years[2026].span[1], lm=(+/(\d+)月/.exec(last)[1]+8)%12, row=function(x){return '<button type="button" class="ko" data-i="'+x.i+'" aria-pressed="false"><b>'+E(d.of[x.i].name)+'</b><u style="width:'+Math.max(x.a,0)/top*100+'%"></u><s>'+yen(x.a)+'<i>'+C(x.n)+'件</i></s></button>';};
+  box.innerHTML='<section style="--k:'+KY[y]+'"><h3>どの役所から受けたか<small>'+y+'年度・'+L.length+'か所。押すと、下の一覧をその役所にしぼる</small></h3><div>'+L.slice(0,8).map(row).join("")+'</div>'+(L.length>8?'<div hidden>'+L.slice(8).map(row).join("")+'</div><button type="button" class="fc-more">残り'+(L.length-8)+'か所も見る</button>':"")+'</section>'+
+    '<section><h3>月ごとの契約額<small>契約した月で分けたもの</small></h3><div class="kg">'+YS.slice().reverse().map(function(z){return '<span style="--k:'+KY[z]+'">'+z+'年度</span>';}).join("")+'<span class="kh">いちばん高い棒は'+yen(mx)+'</span></div><div class="km">'+M[2025].map(function(_,i){return '<button type="button" data-m="'+i+'" aria-pressed="false" aria-label="'+((i+3)%12+1)+'月">'+[2025,2026].map(function(z){var a=M[z][i].a;return '<u style="background:'+KY[z]+';height:'+(a>0?Math.max(a/mx*96,1.5):0)+'%"></u>';}).join("")+'</button>';}).join("")+'</div><div class="kx">'+M[2025].map(function(_,i){return '<span>'+((i+3)%12+1)+'</span>';}).join("")+'</div><p class="kv"></p></section>'+
+    '<section class="wide" data-ob><h3>国家公務員だった人の再就職の公表</h3><p class="fc-l">読み込んでいます…</p></section>';
+  var kv=box.querySelector(".kv"), base='競争入札 '+C(R.length-zu.length)+'件・'+yen(sum(R.filter(function(r){return !r[5];})))+'、随意契約 '+C(zu.length)+'件・'+yen(sum(zu))+'（'+y+'年度）。<br><span style="color:#98a4b1">棒を押すと、その月の金額が出ます。2026年度は途中の数字で、'+((lm+3)%12+1)+'月分までです。役所によって、公表が遅れている月があります。何年分かをまとめた契約は、契約した月に全部の額が入ります。</span>'; kv.innerHTML=base;
+  function show(i){ kv.innerHTML=[2025,2026].map(function(z){var x=M[z][i];return z+'年度の'+((i+3)%12+1)+'月：'+(z===2026&&i>lm?"まだ公表されていない":x.n?yen(x.a)+'（'+C(x.n)+'件）':"契約なし");}).join("<br>"); }
+  [].forEach.call(box.querySelectorAll("[data-m]"),function(b){ b.onmouseenter=b.onfocus=function(){show(+b.dataset.m);}; b.onmouseleave=function(){var p=box.querySelector('[data-m][aria-pressed=true]'); if(p) show(+p.dataset.m); else kv.innerHTML=base;}; b.onclick=function(){var on=b.getAttribute("aria-pressed")!=="true"; [].forEach.call(box.querySelectorAll("[data-m]"),function(e){e.setAttribute("aria-pressed",e===b&&on);}); if(on) show(+b.dataset.m); else kv.innerHTML=base;}; });
+  [].forEach.call(box.querySelectorAll(".ko"),function(b){b.onclick=function(){sel=sel===+b.dataset.i?null:+b.dataset.i; [].forEach.call(box.querySelectorAll(".ko"),function(e){e.setAttribute("aria-pressed",+e.dataset.i===sel);}); redo(sel===null?R:R.filter(function(r){return r[0]===sel;}));};});
+  var m=box.querySelector(".fc-more"); if(m) m.onclick=function(){m.previousSibling.hidden=false;m.remove();};
+  // 再就職の公表は会社の番号がないので、名前がまったく同じ会社とだけ結びつける。同じ名前の会社が2つ以上あるときは出さない
+  var S=box.querySelector("[data-ob]"), put=function(h){S.innerHTML='<h3>国家公務員だった人の再就職の公表<small>2021年4月〜2026年3月分</small></h3>'+h;};
+  (OB=OB||add("data/saishu_kaisha.js").catch(function(e){OB=null;throw e;})).then(function(){
+    var ks={}, id={}; YS.forEach(function(z){D[z].co.forEach(function(c){if(c.key===o.c) ks[KN(c[0])]=1;});}); YS.forEach(function(z){D[z].co.forEach(function(c){if(!c[2]&&/^\d{13}$/.test(c[1])&&ks[KN(c[0])]) id[c[1]]=1;});});
+    var A=[]; Object.keys(ks).forEach(function(k){A=A.concat(FOJ_OB[k]||[]);}); A.sort(function(a,b){return a[0]<b[0]?1:-1;});
+    var note='<p class="fc-l">出典：<a href="https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/nendokouhyo.html" target="_blank" rel="noopener" style="color:#7dd3fc">内閣人事局 国家公務員の再就職状況の公表</a>。管理職だった人などの、再就職した後の届出。名前が同じ会社と結びつけたもので、自衛隊員だった人の分は入っていない。再就職の届出は法律で決められた手続きで、<strong style="color:#c9d1d9">契約との関係を示すものではない</strong>。</p>';
+    if(Object.keys(id).length>1) return put('<p class="fc-l">同じ名前の会社が2つ以上あり、どちらか決められないため、載せていません。</p>');
+    if(!A.length) return put('<p class="fc-l">この名前の会社への届出は、見つかりませんでした。</p>'+note);
+    var tr=function(a){return '<tr><td>'+E(a[0].replace(/^(\d{4})-0?(\d+)-.*$/,"$1年$2月"))+'</td><td>'+E(a[1])+'</td><td>'+E(a[2])+'</td></tr>';};
+    put('<table class="kt"><thead><tr><th>再就職した月</th><th>元の役職</th><th>この会社での地位</th></tr></thead><tbody>'+A.slice(0,6).map(tr).join("")+'</tbody></table>'+(A.length>6?'<button type="button" class="fc-more">残り'+(A.length-6)+'件も見る</button>':"")+note);
+    var q=S.querySelector(".fc-more"); if(q) q.onclick=function(){S.querySelector("tbody").innerHTML=A.map(tr).join("");q.remove();};
+  }).catch(function(){put('<p class="fc-l">読み込めませんでした。</p>');});
 }
 function link(o){return "#"+["y","q","c"].filter(function(k){return o[k];}).map(function(k){return k+"="+encodeURIComponent(o[k]);}).join("&");}
 function st(){var o={};location.hash.slice(1).split("&").forEach(function(p){var i=p.indexOf("=");if(i>0){try{o[p.slice(0,i)]=decodeURIComponent(p.slice(i+1));}catch(e){}}});return o;}
@@ -6865,14 +6905,14 @@ function close(){ $("deep").hidden=true; $("deep").innerHTML=""; $("fqi").value=
 function open(o){ var X=$("deep"), my=++no; X.hidden=false; X.innerHTML='<p class="fc-l">探しています…</p>'; if(o.q) $("fqi").value=o.q; X.scrollIntoView({block:"start"});
   Promise.all(YS.map(load)).then(function(){ if(my!==no) return;
     var F={}; if(o.c) YS.some(function(y){return D[y].co.some(function(c){if(c.key===o.c){o.nm=NM(c[0]);return true;}return false;});}); YS.forEach(function(y){D[y].y=y;F[y]=find(D[y],o);}); var y=YS.indexOf(+o.y)>=0?+o.y:F[2026].length||!F[2025].length?2026:2025, d=D[y], R=F[y];
-    var nm=o.q?'「'+E(o.q)+'」の契約':"", c0; if(o.c){YS.some(function(z){c0=F[z][0]&&D[z].co[F[z][0][1]][0];return c0;}); nm=E(c0||"この会社")+"の契約";}
+    var nm=o.q?'「'+E(o.q)+'」の契約':"", c0; if(o.c){YS.some(function(z){c0=F[z][0]&&D[z].co[F[z][0][1]][0];return c0;}); nm=E(c0||"この会社");}
     var J=R.filter(function(r){return d.co[r[1]][2];}), g={}; if(o.q) R.forEach(function(r){var c=d.co[r[1]]; if(c[0].charAt(0)==="（"||c[2]) return; var x=g[c.key]||(g[c.key]={c:c,n:0,a:0}); x.n++; x.a+=r[4]||0;});
     var w=o.q?N(o.q.split(/[\s　]+/)[0]):"", G=Object.keys(g).map(function(k){return g[k];}).filter(function(x){return N(x.c[0]).indexOf(w)>=0;}).sort(function(a,b){return b.a-a.a;});
     X.innerHTML='<button type="button" class="fc-x">× 閉じる</button><h2>'+nm+'</h2><div class="fc-s">'+YS.map(function(z){return '<button type="button" data-y="'+z+'" aria-pressed="'+(z===y)+'">'+z+'年度　'+C(F[z].length)+'件　<i>'+yen(sum(F[z]))+'</i></button>';}).join("")+'</div>'+
       (G.length>1?'<p class="fc-l">会社でしぼる</p><div class="fc-c">'+G.slice(0,12).map(function(x){return '<button type="button" data-c="'+E(x.c.key)+'">'+E(x.c[0])+' <i>'+C(x.n)+'件</i></button>';}).join("")+'</div>':"")+
-      (R.length?'<div id="dl"></div>':'<p class="fc-l">'+y+'年度には見つかりませんでした。会社名の一部だけにするか、「株式会社」を取って試してください。</p>')+
+      (o.c&&R.length?'<div id="kc"></div><h2 style="font-size:16px">契約の一覧</h2><p class="fc-l">この会社が1社で受けた契約だけです。ほかの会社と共同で受けた契約は入っていません。</p>':"")+(R.length?'<div id="dl"></div>':'<p class="fc-l">'+y+'年度には見つかりませんでした。会社名の一部だけにするか、「株式会社」を取って試してください。</p>')+
       '<p class="fc-l">'+(J.length&&!o.c?"このうち"+C(J.length)+"件は共同で受けた契約で、金額は受けた会社全部の合計です。":"")+'探せるのは2025年度と2026年度です。2026年度は毎週更新する途中の数字です。2025年度は、デジタル庁、北海道防衛局、沖縄総合事務局、総務省の4〜11月分、農林水産省の特別会計の分などが入っていません。どちらの年度も、外務省、金融庁、観光庁、気象庁、海上保安庁、自衛隊の部隊が結んだ契約などは、まだ入っていません。</p>';
-    if(R.length) cards($("dl"),d,R);
+    if(R.length) cards($("dl"),d,R); if(o.c&&R.length) card($("kc"),o,y,F,function(Q){cards($("dl"),d,Q);});
     X.querySelector(".fc-x").onclick=close; [].forEach.call(X.querySelectorAll("[data-y]"),function(b){b.onclick=function(){location.hash=link({y:b.dataset.y,q:o.q,c:o.c});};}); [].forEach.call(X.querySelectorAll("[data-c]"),function(b){b.onclick=function(){location.hash=link({y:y,c:b.dataset.c});};});
   }).catch(function(e){ if(my===no) X.innerHTML=FAIL; }); }
 function route(){ var o=st(); if(o.q||o.c) open(o); else if(o.o){ var y=+o.y||2026, s=$("yearSel"); if(s.value!==String(y)){s.value=String(y);s.dispatchEvent(new Event("change"));} var m=MINISTRIES_ACTIVE.filter(function(x){return x.id===o.o;})[0]; if(m){selectMinistry(m);document.querySelector(".layout").scrollIntoView();} } }
