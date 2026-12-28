@@ -1093,7 +1093,7 @@ body { padding-top: var(--nav-h,110px) !important; }
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
-      <span class="nt-ver">v42 / 2026.12.28</span>
+      <span class="nt-ver">v43 / 2026.12.28</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -2738,7 +2738,7 @@ function renderMinistries(){
   // 「国土交通省 ○○局」のように同じ省の機関が3つ以上あるときは、省の見出しでまとめる
   var cnt={}; MINISTRIES_ACTIVE.forEach(function(m){ var g=m.name.split(" "); if(g.length>1&&m.months) cnt[g[0]]=(cnt[g[0]]||0)+1; });
   if(MINISTRIES_ACTIVE.some(function(m){return m.months;})){
-    var nt=document.createElement("div"); nt.className="min-note"; nt.textContent="金額は、公表された契約のうち金額の分かるものの合計。"+(MINISTRIES_ACTIVE.some(function(m){return m.closed;})?"防衛省の北海道防衛局と、沖縄総合事務局の分は入っていません。国土交通省は、前は税抜きの1兆7,825億円と表示していました。税込みにそろえ、抜けていた九州の工事なども入れて集計し直しました（2026年12月27日）。総務省と農林水産省は、契約の検索より範囲の広い以前の集計です。":"年度の途中の数字です。中国地方整備局、国土交通省の本省、外務省、法務省などは、まだ入っていません。"); el.appendChild(nt);
+    var nt=document.createElement("div"); nt.className="min-note"; nt.textContent="金額は、公表された契約のうち金額の分かるものの合計。"+(MINISTRIES_ACTIVE.some(function(m){return m.closed;})?"防衛省の北海道防衛局と、沖縄総合事務局の分は入っていません。国土交通省は、前は税抜きの1兆7,825億円と表示していました。税込みにそろえ、抜けていた九州の工事なども入れて集計し直しました（2026年12月27日）。総務省と農林水産省は、契約の検索より範囲の広い以前の集計です。":"年度の途中の数字です。外務省、金融庁、観光庁、気象庁、海上保安庁、中国地方整備局などは、まだ入っていません。"); el.appendChild(nt);
   }
   MINISTRIES_ACTIVE.forEach(function(m){
     var g=m.name.split(" ")[0], child=cnt[g]>=3&&m.name!==g;
@@ -3603,8 +3603,8 @@ var KPI={
 function applyYear(yr){
   MINISTRIES_ACTIVE = {"2023":MINISTRIES_2023,"2024":MINISTRIES_2024,"2025":MINISTRIES_2025,"2026":MINISTRIES_2026}[yr] || AUTO.years[yr] || MINISTRIES;
   // どの年度も、役所の並びを同じにする（国の組織の順。地方の局は北から南）
-  var OD=["内閣府","警察庁","こども家庭庁","デジタル庁","復興庁","総務省","財務省","文部科学省","厚生労働省","農林水産省","経済産業省","国土交通省","環境省","防衛省","裁判所"], BK=["北海道","東北","北関東","関東","南関東","北陸","中部","近畿","東海","中国","四国","九州","沖縄"];
-  var pos=function(m){ var p=m.name.split(" "), i=OD.indexOf(p[0].replace(/（.*$/,"")), j=-1; if(p[1]) BK.some(function(k,n){if(p[1].indexOf(k)===0){j=n;return true;}return false;}); return (i<0?99:i)*100+j; };
+  var OD=["内閣府","宮内庁","内閣法制局","警察庁","こども家庭庁","デジタル庁","復興庁","総務省","法務省","財務省","文部科学省","厚生労働省","農林水産省","経済産業省","国土交通省","環境省","防衛省","裁判所"], BK=["北海道","東北","北関東","関東","南関東","北陸","中部","近畿","東海","中国","四国","九州","沖縄"];
+  var pos=function(m){ var p=m.name.split(" "), i=OD.indexOf(p[0].replace(/（.*$/,"")), j=-1; if(p[1]&&p[1]!=="本省") BK.some(function(k,n){if(p[1].indexOf(k)===0){j=n;return true;}return false;}); return (i<0?99:i)*100+j; };
   MINISTRIES_ACTIVE = MINISTRIES_ACTIVE.map(function(m,i){return [pos(m),i,m];}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}).map(function(x){return x[2];});
   document.getElementById("headerSrc").textContent = "国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達";
   var LB=["特別会計 歳出総額","特別会計 歳出純計額","特別会計の数","国債と借入金の残高（年度末）"];
@@ -3637,11 +3637,11 @@ function ministryTotal(m){
 // 自動更新のデータ（data/auto/contracts.js）を年度ごとに足す
 var AUTO=window.FOJ_AUTO||{years:{},sources:{},log:[]};
 Object.keys(AUTO.sources).forEach(function(k){SOURCES[k]=AUTO.sources[k];});
-MINISTRIES_2026=(AUTO.years["2026"]||[]).concat(MINISTRIES_2026);
+MINISTRIES_2026=(AUTO.years["2026"]||[]).concat(MINISTRIES_2026.filter(function(m){return !(AUTO.years["2026"]||[]).some(function(a){return a.name===m.name;});}));
 (function(){ // 2025年度は、同じ省庁の古い集計を出さない。総務省・農林水産省は、以前の集計のほうが範囲が広いので残す
   var A=(AUTO.years["2025"]||[]).filter(function(m){return m.id!=="soumu"&&m.id!=="maff";}), O={}; if(!A.length) return;
   MINISTRIES_2025.forEach(function(m){O[m.id]=m;});
-  MINISTRIES_2025=[O.daj,O.soumu,O.maff_2025,O.fukkocho].filter(Boolean).concat(A);
+  MINISTRIES_2025=[O.daj,O.soumu,O.maff_2025].filter(Boolean).concat(A);
 })();
 Object.keys(AUTO.years).forEach(function(y){
   var sel=document.getElementById("yearSel");
@@ -6871,7 +6871,7 @@ function open(o){ var X=$("deep"), my=++no; X.hidden=false; X.innerHTML='<p clas
     X.innerHTML='<button type="button" class="fc-x">× 閉じる</button><h2>'+nm+'</h2><div class="fc-s">'+YS.map(function(z){return '<button type="button" data-y="'+z+'" aria-pressed="'+(z===y)+'">'+z+'年度　'+C(F[z].length)+'件　<i>'+yen(sum(F[z]))+'</i></button>';}).join("")+'</div>'+
       (G.length>1?'<p class="fc-l">会社でしぼる</p><div class="fc-c">'+G.slice(0,12).map(function(x){return '<button type="button" data-c="'+E(x.c.key)+'">'+E(x.c[0])+' <i>'+C(x.n)+'件</i></button>';}).join("")+'</div>':"")+
       (R.length?'<div id="dl"></div>':'<p class="fc-l">'+y+'年度には見つかりませんでした。会社名の一部だけにするか、「株式会社」を取って試してください。</p>')+
-      '<p class="fc-l">'+(J.length&&!o.c?"このうち"+C(J.length)+"件は共同で受けた契約で、金額は受けた会社全部の合計です。":"")+'探せるのは2025年度と2026年度です。2026年度は毎週更新する途中の数字です。2025年度は、デジタル庁、復興庁、北海道防衛局、沖縄総合事務局、総務省の4〜11月分、農林水産省の特別会計の分などが入っていません。どちらの年度も、外務省、法務省、国土交通省の本省、自衛隊の部隊が結んだ契約などは、まだ入っていません。</p>';
+      '<p class="fc-l">'+(J.length&&!o.c?"このうち"+C(J.length)+"件は共同で受けた契約で、金額は受けた会社全部の合計です。":"")+'探せるのは2025年度と2026年度です。2026年度は毎週更新する途中の数字です。2025年度は、デジタル庁、北海道防衛局、沖縄総合事務局、総務省の4〜11月分、農林水産省の特別会計の分などが入っていません。どちらの年度も、外務省、金融庁、観光庁、気象庁、海上保安庁、自衛隊の部隊が結んだ契約などは、まだ入っていません。</p>';
     if(R.length) cards($("dl"),d,R);
     X.querySelector(".fc-x").onclick=close; [].forEach.call(X.querySelectorAll("[data-y]"),function(b){b.onclick=function(){location.hash=link({y:b.dataset.y,q:o.q,c:o.c});};}); [].forEach.call(X.querySelectorAll("[data-c]"),function(b){b.onclick=function(){location.hash=link({y:y,c:b.dataset.c});};});
   }).catch(function(e){ if(my===no) X.innerHTML=FAIL; }); }

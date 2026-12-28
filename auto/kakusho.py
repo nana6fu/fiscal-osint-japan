@@ -1,7 +1,7 @@
-"""防衛装備庁（中央調達）・防衛省本省・環境省・文科省・警察庁・内閣府・こども家庭庁・最高裁判所の「公共調達の適正化」公表ファイルを読む。
+"""防衛装備庁（中央調達）・防衛省本省・環境省・文科省・警察庁・内閣府・こども家庭庁・最高裁判所・法務省・復興庁・宮内庁・内閣法制局・国交省本省の「公共調達の適正化」公表ファイルを読む。
 列は見出しの言葉で探す。何月分かは、防衛装備庁と防衛省本省と最高裁はファイル名から、ほかは契約日で決める。推測で埋めない。"""
 import csv, html, io, re, urllib.parse, warnings
-import openpyxl, pdfplumber
+import openpyxl, pdfplumber, xlrd
 import bouei
 from honsho import N, J, O, money, day, party, many, person
 from honsho import rate as rate0
@@ -15,8 +15,15 @@ SRC = {
   "mext": ("文部科学省", "https://www.mext.go.jp/b_menu/choutatsu/1354367_00002.html"),
   "env": ("環境省", "https://www.env.go.jp/kanbo/chotatsu/tekisei/index.html"),
   "court": ("裁判所", "https://www.courts.go.jp/about/tyotatu/kozi_kohyo/koukyouchoutatsu_kouhyou/index.html"),
+  "kunai": ("宮内庁", "https://www.kunaicho.go.jp/kunaicho/yosanshikko/tekiseika/tekiseika.html"),
+  "clb": ("内閣法制局", "https://www.clb.go.jp/news/procurement/disclosure/"),
+  "fukko": ("復興庁", "https://www.reconstruction.go.jp/topics/post_39.html"),
+  "moj": ("法務省", "https://www.moj.go.jp/kaikei/bunsho/kaikei03_00194.html"),
+  "mhon": ("国土交通省 本省", "https://www.mlit.go.jp/page/kanbo05_hy_000673.html"),
 }
-BYMONTH = {"naik", "atla", "court"}
+MLIT = {"kaikei": "page/kanbo05_hy_000833.html", "sogo": "sogoseisaku/sosei_tk_000015.html", "kokudo": "kokudoseisaku/kokudoseisaku_tk1_000059.html", "tochi": "totikensangyo/totikensangyo_tk1_000012.html", "toshi": "appli/toshi_fr1_000019.html", "mizu": "mizukokudo/river/mizukokudo03_fr_000010.html",
+        "mizsei": "mizukokudo/mizsei/mizukokudo_mizsei_tk1_000052.html", "road": "road/road_fr4_000037.html", "house": "jutakukentiku/house/jutakukentiku_house_tk1_000010.html", "jidosha": "jidosha/jidosha_fr1_000062.html", "kowan": "kowan/kowan_fr1_000082.html", "koku": "koku/koku_tk1_000033.html"}   # 国交省の本省は、局ごとに別のページで、1年分を1つのファイルにまとめて公表している
+BYMONTH = {"naik", "atla", "court", "moj"}
 _COM = "国の行為を秘密にする必要がある契約や、金額の小さい契約は、もともと公表の対象になっていない。契約したあとで変わった金額は、別に載っているものを除き反映していない。"
 SC = {
   "cao": "内閣府と内閣官房の本府・本庁の分（内閣衛星情報センター、日本学術会議、食品安全委員会などを含む）。沖縄総合事務局の分は入っていない。月は契約日で分けた。",
@@ -24,6 +31,11 @@ SC = {
   "cfa": "こども家庭庁の一般会計と、子ども・子育て支援特別会計の分。月は契約日で分けた。",
   "mext": "文部科学省の本省、文化庁、スポーツ庁、国立教育政策研究所、日本学士院などの物品・役務の分。公共工事と、その調査や設計は別に公表されていて、ここには入れていない。大学や研究所などの法人が結んだ契約も入っていない。四半期の一覧と、競争・随意の一覧の両方に同じ契約が載っているときは、1件として1回だけ足した。月は契約日で分けた。",
   "env": "環境省の本省と、地方環境事務所（「関東環境局」のように、環境局という名前になったものを含む）、国立水俣病総合研究センターなどの分。福島の除染や中間貯蔵の工事・業務も含む。単価契約でも、総額にあたる金額が書かれているものは合計に入れた。月は契約日で分けた。",
+  "kunai": "宮内庁の分（皇居・御所・御用邸・陵墓・正倉院などの工事や管理を含む）。1つの契約を2社以上が受けたものは、共同で受けた契約として扱った。月は契約日で分けた。",
+  "clb": "内閣法制局の分。契約の数が少ない小さな役所で、公表されているのは物品・役務だけ。月は契約日で分けた。",
+  "fukko": "復興庁が直接結んだ物品・役務の契約の分。補助金と、復興の予算のうちほかの省庁が使った分は入っていない。予定価格は公表されていない。月は契約日で分けた。",
+  "moj": "法務省の本省と、全国の法務局、検察庁、刑務所・少年院、保護観察所、出入国在留管理局、公安調査庁などの分。同じページにある「公益法人に対する支出」の一覧は、この一覧と同じ契約の抜き出しなので、足していない。ほかの省庁と共同で調達した契約は、法務省の分として書かれている金額だけを入れた。電話・水道・ガスなどの長期継続契約で、契約日も金額も書かれていないものは入れていない。",
+  "mhon": "国土交通省の本省の分（大臣官房会計課、総合政策局、国土政策局、不動産・建設経済局、都市局、水管理・国土保全局、道路局、住宅局、物流・自動車局、港湾局、航空局）。官庁営繕部、北海道局、国土地理院、国土技術政策総合研究所、地方運輸局、東京航空局と大阪航空局（航空局の地方の役所）、観光庁、気象庁、海上保安庁の分は入っていない。契約名・契約日・相手・金額がすべて同じ行が2つあるときは、重なりとみて1件として1回だけ足した。一覧を新しくする時期は局ごとに違うので、最近の月は、まだ載っていない局がある。月は契約日で分けた。",
   "naik": "防衛省の大臣官房会計課と整備計画局が結んだ分。装備品は防衛装備庁、基地の工事などは地方防衛局の項目に分けて載せている。陸・海・空の自衛隊の部隊が結んだ契約は入れていない。",
   "atla": "防衛装備庁がまとめて買う「中央調達」の分。戦闘機、艦船、ミサイル、燃料、システムなど。アメリカ政府から買う契約（有償軍事援助。相手は「米空軍省」など）も含む。予定価格がほとんど公表されていないため、落札率も分からないものが多い。履行が終わってから公表される「特定取組契約」と、部隊が自分で買う「地方調達」、防衛装備庁の本部が自分で使うための契約は入れていない。",
   "court": "最高裁判所がまとめて公表している、全国の裁判所（最高裁・高裁・地裁・家裁・簡裁）の分。公表資料に法人番号がないため、会社は名前でまとめた。工事の「設計変更」は、増えた分の金額が1件として載っていて、合計にも入れている。",
@@ -48,6 +60,10 @@ def grids(blob, fname):
             for i, p in enumerate(d.pages, 1):
                 for t in p.extract_tables(): rows += [(i, r) for r in t]
         yield rows, "", True
+    elif blob[:4] == b"\xd0\xcf\x11\xe0":   # 古い形式のExcel
+        for w in xlrd.open_workbook(file_contents=blob).sheets():
+            if w.visibility: continue
+            yield [(i + 1, [str(int(x)) if isinstance(x, float) and x == int(x) and x >= 1e12 else x for x in w.row_values(i)]) for i in range(w.nrows)], w.name, False
     else:
         for w in openpyxl.load_workbook(io.BytesIO(blob), data_only=True):
             if w.sheet_state != "visible": continue
@@ -60,7 +76,9 @@ def rate(v):
 def tail(p):
     """会社名の後ろに残った住所や役職を外す"""
     p = re.sub(r"((?:株式会社|\(株\)|有限会社|合同会社|法人\S*))\s+(?:東京都|北海道|(?:京都|大阪)府|[一-龥]{2,3}県)\S*\d.*$", r"\1", p)
+    p = re.sub(r"\s+(?:ディレクター\s+)?[ァ-ヶー一-龥]*(?:王国|共和国|中華民国|大韓民国|合衆国)(?:\s|[^\s会法機]{1,20}[市州]).*$|\s*\(代表者\).*$", "", p)
     return re.sub(r"\s+Chief Exec.*$", "", p).strip()
+FOREIGN = r"(?i)hotel|service|\bS\.?A\b|\bN\.?V\b|\bB\.?V\b|\bSE\b|LLP|L\.L\.C|LLC|\bInc|Ltd|Limited|group|monitoring|institut|ministry|data|universit|resort|associat|organi[sz]|cent(?:er|re)|press|bank|company|corp|agency|council|society|foundation|\bPT\b|GmbH"
 def court_party(v):
     """最高裁のPDF：会社名のあとの行から住所が始まる。住所らしい行の手前までをつなぐ"""
     L = [x.strip() for x in N(v).split("\n") if x.strip()]
@@ -112,16 +130,19 @@ def load(blob, s, fname, stop):
                 miss = [k for k in ("name", "date", "party", "how") if c[k] is None]
                 if miss: raise ValueError(f"{fname}: 列が見つからない（{'・'.join(miss)}）")
                 zf = bool(re.search(r"zui|_z\.|zuikei", fname)); hz = "随意契約" in H[c["how"]] or (s == "cfa" and zf and any("再就職の役員の数" in x for x in H))   # こども家庭庁の随意契約の一覧に、競争入札の見出しが使われていることがある
-                c["kind"] = "随意契約" if (zf if s == "npa" else hz) else "競争入札"; c["works"] = "公共工事" in H[c["name"]]   # 警察庁は、競争の一覧にも随意契約の見出しが使われている
-                if s != "npa" and s != "court" and zf != hz: raise ValueError(f"{fname}: 競争か随意かが、ファイル名と見出しで合わない")
+                c["kind"] = "随意契約" if (zf if s == "npa" else hz) else "競争入札"; c["works"] = "kouji" in fname if s == "kunai" else "公共工事" in H[c["name"]]   # 警察庁は、競争の一覧にも随意契約の見出しが使われている
+                if s not in ("npa", "court", "mhon") and zf != hz: raise ValueError(f"{fname}: 競争か随意かが、ファイル名と見出しで合わない")
                 seen = True; continue
             if re.search("該当(?:なし|無し|する契約はありません)", al): none = True
             if c is None or not any(H): continue
             g = lambda k: r[c[k]] if c[k] is not None and c[k] < len(r) else None
             if re.match(r"※|\(注\)", J(g("date"))): continue
             nm = O(J(g("name")) if pdf else g("name")); a = g("amt"); d = day(g("date")); w = f"{fname} {title} {ln}{'ページ' if pdf else '行目'}「{nm[:20]}」"
+            if s == "kunai" and not nm and not J(d) and money(a) is None and J(g("party")) and out and out[-1]["row"] >= ln - 6 and out[-1]["file0"] == title:   # 1つの契約を何社かで受けたときの、2社目から
+                o = out[-1]; o.update(party=(o["party"] + "、" + tail(party(g("party"), pdf)[0]))[:160], hojin="", jv0=True); continue
             if not J(d) and money(a) is None: continue   # 見出しの2段目、注、工期などの続きの行
             if not nm: stop(f"{w}: 契約名がない"); continue
+            if s in ("moj", "clb") and J(d) in NOAMT and money(a) is None: continue   # 電話・水道など、契約日も金額も書かれていない長期継続契約
             blank = not J(g("party"))   # 防衛装備庁の一部の契約は、相手方の欄が空けてある
             if blank and s != "atla": stop(f"{w}: 相手方がない"); continue
             if not re.fullmatch(r"\d{4}-\d\d-\d\d", d): stop(f"{w}: 契約日が読めない（{d}）"); continue
@@ -129,7 +150,10 @@ def load(blob, s, fname, stop):
             if c["addr"] is not None and c["addr"] != c["party"]: p, h = O(J(g("party")) if pdf else g("party")), ""
             elif s == "court": p, h = court_party(g("party")), ""
             else: p, h = party(g("party"), pdf)
-            p = tail(p)
+            L1 = [x.strip() for x in N(g("party")).split("\n") if x.strip()]
+            if not pdf and len(L1) > 1 and not re.search("[ぁ-んァ-ヶ一-龥]", L1[0]): p = L1[0]   # 海外の相手は、1行目が名前、2行目からが住所
+            p = tail(p); q = J(p)[len(J(nm)):] if len(J(nm)) > 8 and J(p).startswith(J(nm)) else ""
+            if re.search("体$", q) and len(q) > 7: p = q   # 「契約の名前＋共同提案体の名前」と書かれているとき
             mul = many(g("party"), {hz[i:i+13] for i in range(0, len(hz), 13)} if hz and len(hz) % 13 == 0 else set())
             if mul: p, h, hz = mul[:160], "", ""
             if blank: p, h, hz, mul = "（相手方は公表資料で空欄）", "", "", ""
@@ -146,14 +170,17 @@ def load(blob, s, fname, stop):
                 y, mo = int(d[:4]), int(d[5:7]); Y = 2018 + int(re.match(r"r(\d+)_", fname)[1])
                 if (y, mo) < (Y, 4): y, mo = Y, 4   # 前の年度に結んだ契約の変更など
                 if (y, mo) > (Y + 1, 3): stop(f"{w}: 契約日が年度に入らない（{d}）"); continue
-            jv = bool(mul) or bool(re.search("コンソーシアム|共同体|共同企業体|共同事業体|JV", p))
+            jv = bool(mul) or bool(re.search("コンソーシアム|共同体|共同企業体|共同事業体|[共協]同(?:提案|事業)体|JV", p))
+            if jv and s == "mhon": h = ""
+            if am is not None and am < 0 and s == "mhon" and "変更" in nm: note = (note + " 金額を減らす変更").strip()
             hid = []
             if person(p, h): hid = p.split() + [J(p)]; p = "個人（名前は載せていません）"
             elif not blank and not mul: p, hid = hide(p, h)
+            if not h and not hid and re.fullmatch(r"[A-Za-zÀ-ÿ .,'-]+", p) and not re.search(FOREIGN, p): hid = p.split(); p = "海外の相手（個人とみられるため、名前は載せていません）"
             for x in hid + [J("".join(hid))]:
                 if len(x) > 1: nm = nm.replace(f"({x})", "").replace(x, "○○")
             if p.startswith("個人（"): jv = False
-            out.append(dict(src=s, y=y, m=mo, kind=c["kind"], works=c["works"], name=nm, date=d, party=p, hojin=h, plan=pl, amount=am, raw=raw, rate=rt, note=note, row=ln, jv0=jv))
+            out.append(dict(src=s, y=y, m=mo, kind=c["kind"], works=c["works"], name=nm, date=d, party=p, hojin=h, plan=pl, amount=am, raw=raw, rate=rt, note=note, row=ln, jv0=jv, file0=title))
     if len(over) > max(3, len(out) * 0.02): stop(f"{fname}: 契約金額が予定価格より大きい行が{len(over)}件ある（{over[0]}）")
     if bad > max(3, len(out) * 0.03): stop(f"{fname}: 落札率と金額の合わない行が{bad}件ある（列の読みちがいの可能性）")
     if not seen and not none: raise ValueError(f"{fname}: 契約金額の見出しが見つからない")
@@ -166,6 +193,17 @@ def _txt(b):
 def anchors(t, page): return [(urllib.parse.urljoin(page, html.unescape(m[1])), J(html.unescape(re.sub(r"<[^>]+>", "", m[2])))) for m in re.finditer(r"<a\s[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", t, re.S | re.I)]
 def links(s, get, FIRST, Y):
     """(URL, 保存する名前) の一覧。Y は年度"""
+    if s == "mhon":
+        k = Y - 2018; out = []
+        for b, p in MLIT.items():
+            p = "https://www.mlit.go.jp/" + p; f = set(); yr = 0
+            for m in re.finditer(r"<a\s[^>]*?href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>|(?:令和|平成)(?:\s|&nbsp;|\u3000)*(?:元|[\d０-９]+)\s*年度", re.sub(r"<(?!a\s|/a)[^>]+>", "", _txt(get(p))), re.S):   # 年度は、リンクの文字か、その前に書かれた文字で決める
+                h = re.search(r"(令和|平成)(元|\d+)年度", J(html.unescape(re.sub(r"<[^>]+>", "", m[2] if m[1] else m[0]))))
+                if h: yr = (2018 if h[1] == "令和" else 1988) + (1 if h[2] == "元" else int(h[2]))
+                if m[1] and yr == Y and re.search(r"\.xls[xm]?$", m[1]): f.add(urllib.parse.urljoin(p, html.unescape(m[1])))
+            if len(f) != 1: raise ValueError(f"国土交通省 本省 {b}: 令和{k}年度のファイルが{len(f)}個ある")
+            out.append((f.pop(), f"r{k}_{b}.xlsx"))
+        return out
     n, page = SRC[s]; A = anchors(_txt(get(page)), page); k = Y - 2018; out = []
     ym = lambda mo: f"{Y if mo >= 4 else Y + 1}{mo:02d}"
     if s == "naik":
@@ -180,6 +218,21 @@ def links(s, get, FIRST, Y):
         for u, t in A:
             m = re.match(r"令和(\d+)年(\d+)月契約分(の追加)?", t)
             if m and u.endswith(".pdf") and 2018 + int(m[1]) - (int(m[2]) < 4) == Y: out.append((u, f"{ym(int(m[2]))}_all{'_tsuika' if m[3] else ''}.pdf"))
+    elif s == "moj":   # 1つ目の表（全部の契約）だけを読む。2つ目の「公益法人に対する支出」の表は、同じ契約の抜き出し
+        t = _txt(get(page)); z = [m.start() for m in re.finditer(r">\s*公益法人に対する支出状況の公表", t)]
+        if len(z) != 1: raise ValueError("法務省: 2つの表の区切りが見つからない")
+        for m in re.finditer(r"<tr.*?</tr>", t[:z[0]], re.S):
+            c = re.findall(r"<t[dh].*?</t[dh]>", m[0], re.S); h = re.match(r"令和(\d+)年(\d+)月分", J(re.sub(r"<[^>]+>", "", c[0]))) if c else None
+            if not h or 2018 + int(h[1]) - (int(h[2]) < 4) != Y: continue
+            if len(c) != 5: raise ValueError(f"法務省: 表の列の数が変わった（{h[0]}）")
+            for x, f in zip(c[1:], ("kouji_k", "kouji_z", "buppin_k", "buppin_z")):
+                a = re.search(r'href="([^"]+\.xlsx)"', x)
+                if a: out.append((urllib.parse.urljoin(page, a[1]), f"{ym(int(h[2]))}_{f}.xlsx"))
+                elif not re.search("該当なし|－|-", J(re.sub(r"<[^>]+>", "", x))): raise ValueError(f"法務省: {h[0]}の欄が読めない")
+    elif s in ("kunai", "clb", "fukko"):
+        for u, t in A:
+            m = re.search({"kunai": rf"/(kyoso|zuikei)-(koji|buppin)-r{k:02d}\.xlsx$", "clb": rf"/clb\d+ac{k:02d}_(kyousou|zuikei)()\.xlsx$", "fukko": rf"/R{k:02d}_koukyoutyoutatsu_(ippan|zuii)()\.xlsx$"}[s], u)
+            if m: out.append((u, f"r{k}_{'zui' if m[1][0] == 'z' else 'kyoso'}{'_kouji' if m[2] == 'koji' else ''}.xlsx"))
     elif s == "cao":
         for u, t in A:
             m = re.search(rf"/{k}nendo/[\w-]+_kohyo_(kyoso|zuikei)\.pdf$", u)
@@ -226,18 +279,18 @@ def verify(s, names, R, FIRST, stop):
         ms = sorted({x[:6] for x in names}); y, m = FIRST
         while ms and f"{y}{m:02d}" <= ms[-1]:
             f = [x for x in names if x.startswith(f"{y}{m:02d}_")]
-            if not f or (s == "atla" and len(f) < 2): stop(f"{n} {y}年{m}月分: 一覧がそろっていない")
+            if not f or (s == "atla" and len(f) < 2) or (s == "moj" and not {f"{y}{m:02d}_buppin_k.xlsx", f"{y}{m:02d}_buppin_z.xlsx"} <= set(f)): stop(f"{n} {y}年{m}月分: 一覧がそろっていない")
             y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     else:
         for k in {re.match(r"r\d+", x)[0] for x in names}:
-            f = [x for x in names if x.startswith(k + "_")]; need = {"env": 4, "cfa": 4, "mext": 3, "npa": 2, "cao": 2}[s]
-            if len(f) < need or not any("zui" in x for x in f): stop(f"{n}: いつもある一覧がない（{'・'.join(sorted(f))}）")
+            f = [x for x in names if x.startswith(k + "_")]; need = {"env": 4, "cfa": 4, "mext": 3, "npa": 2, "cao": 2, "kunai": 4, "clb": 2, "fukko": 2, "mhon": len(MLIT)}[s]
+            if len(f) < need or (s != "mhon" and not any("zui" in x for x in f)): stop(f"{n}: いつもある一覧がない（{'・'.join(sorted(f))}）")
 def dedupe(R):
     """文科省：四半期の一覧どうしや、競争と随意の一覧の両方に、同じ契約が載っていることがある。別のファイルか、離れた行にある同じ契約は1件にする（すぐ隣の行は、別々の契約とみなす）"""
     out = []; ix = {}
     for r in R:
         k = (J(r["name"]), r["date"], r["hojin"] or J(r["party"]), r["amount"], r["raw"]); o = ix.get(k)
-        if o and (o["file"] != r["file"] or abs(o["row"] - r["row"]) > 5):
+        if o and (r["src"] == "mhon" or o["file"] != r["file"] or abs(o["row"] - r["row"]) > 5):
             x = "公表資料の2か所に載っている" + ("（競争入札と随意契約の両方）" if o["kind"] != r["kind"] else ""); o["note"] = "。".join(y for y in (o["note"], x, r["note"] if r["note"] not in o["note"] else "") if y); continue
         ix.setdefault(k, r); out.append(r)
     return out

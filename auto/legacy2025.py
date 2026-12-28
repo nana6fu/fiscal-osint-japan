@@ -10,6 +10,8 @@ for k, n, u in (("ktr", "関東地方整備局", "https://www.ktr.mlit.go.jp/"),
 FACT = "<strong>元の資料</strong>：この局の分は、2026年春に集めた「入札結果」の一覧から作った。ほかの局の「契約の公表」の一覧とは資料が違う。金額は税抜きで書かれているため、1.1倍して税込みにそろえた。"
 for k in ("ktr", "cgr", "hkd"): U.SRC[k].update(fact=FACT, extra="", nonum="総額の書かれていない")
 U.SRC["atla"].update(fact="<strong>役所がまとめた実績との比較</strong>：防衛装備庁が別に公表している「中央調達における令和7年度調達実績」は6,660件・4兆7,887億円。このサイトの集計のほうが52件・約596億円少ない。1件ずつの公表に出ていない契約があるとみられるが、差の内訳は公表資料からは分からない。")
+U.SRC["fukko"].update(fact="<strong>福島国際研究教育機構（F-REI）の敷地整備</strong>：都市再生機構との103.54億円の随意契約が、この年度の合計の半分あまりを占める。公表資料には、公募したところ、ほかに参加の意思を示した者がいなかったことが、理由として書かれている。")
+U.SRC["mhon"].update(fact="<strong>入れていない契約</strong>：公表資料の契約日が令和7年度の外になっている、または空欄の3件は、書きまちがいとみられるが確かめられないため、入れていない。")
 order = list(U.ORDER); order.insert(order.index("skr"), "cgr"); U.SRC = {k: U.SRC[k] for k in order}
 def legacy(k, d):
     L = json.load(open(P / f"mlit_{d}_dl/{d}_r7_all_full.json"))["all_cases"]; out = []
