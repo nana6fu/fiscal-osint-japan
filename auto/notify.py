@@ -14,6 +14,10 @@ def message(old, new, status, stop, names):
         c[k.split(":")[0]] += new["months"].get(k, [0])[0] - old["months"].get(k, [0])[0]
     B = [f"2026年度の契約 {n1:,}件（{n1-n0:+,}件）" if n1 != n0 else f"新しい契約はありません（{n1:,}件のまま）", f"合計 {a1/1e8:,.0f}億円"]
     B += [f"・{names.get(s, s)} {d:+,}件" for s, d in c.most_common(6) if d]
+    try:   # 新しく公表された契約の、金額の大きいもの
+        K = json.loads((ROOT / "data/auto/kizuki.js").read_text(encoding="utf-8").split("window.FOJ_KZ=")[1].rstrip().rstrip(";"))
+        if n1 > n0 and K["day"] == str(datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()): B += ["新しい大きな契約："] + [f"・{r['c'][:18]} {(r['a'] or 0)/1e8:,.1f}億円「{r['t'][:24]}」" for r in K["new"]["rows"][:3]]
+    except Exception: pass
     late = [names.get(s, s) for s, d in new["sources"].items() if d != today and names.get(s, s) not in held]
     if late: B.append("つながらず前回のまま：" + "、".join(late) + "（次回また見に行きます）")
     if held: B.append("確認が必要：" + "、".join(held) + "（前回のまま。Claudeに見せてください）")
