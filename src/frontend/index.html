@@ -145,11 +145,24 @@ a.badge:hover{background:#2a3548;color:#fff !important;cursor:pointer}
 .acc-flag{position:absolute;top:7px;right:7px;font-size:9px;color:var(--red);font-family:var(--font-mono);background:#1a0508;border:1px solid var(--red-dim);padding:1px 5px;border-radius:2px}
 
 /* RIGHT PANEL */
-.dpanel{width:0;flex-shrink:0;overflow:hidden;border-left:1px solid var(--border);background:#0a0e14;transition:width .3s;position:sticky;top:var(--nav-h,110px);height:calc(100vh - var(--nav-h,110px))}
-.dpanel.open{width:320px}
-.dpanel-inner{width:320px;padding:18px;overflow-y:auto;height:100%;position:relative}
-.dpanel-inner::-webkit-scrollbar{width:3px}
-.dpanel-inner::-webkit-scrollbar-thumb{background:#30363d;border-radius:2px}
+.dpanel{display:none}
+.acc-card:not(.selected)::after,.acc-card.selected::after{content:"くわしく ▾";position:absolute;right:12px;top:11px;font-size:11px;color:#8ff0b4;pointer-events:none}
+.acc-card.selected::after{content:"閉じる ▴"}
+.acc-card .acc-name{padding-right:64px}
+.acc-card:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
+.accounts-grid{align-items:start}
+.acc-open{overflow-anchor:none;grid-column:1/-1;overflow:hidden;height:0;transition:height .34s cubic-bezier(.2,.7,.2,1)}
+.acc-open>div{position:relative;padding:14px 16px;border:1px solid var(--red);border-radius:6px;background:#0a0e14;animation:accin .34s both}
+@keyframes accin{from{opacity:0;transform:translateY(-8px)}}
+.acc-open .dp-ministry,.acc-open .dp-amount,.acc-open .dp-amount-label{display:none}
+.acc-open .dp-name{font-size:14px;margin-bottom:10px}
+.acc-open .dp-primary{margin-bottom:0}.acc-open .dp-track{margin:10px 0 0}
+.acc-open .dp-primary-title{font-size:12px}
+.acc-open .dp-row{display:block;font-size:13px;line-height:1.8;padding:3px 0 3px 6em;position:relative;overflow-wrap:anywhere}
+.acc-open .dp-row>span:first-child{position:absolute;left:0;color:#8b949e}
+.acc-open .dp-row>span+span{max-width:none!important;text-align:left!important;font-size:13px!important;line-height:1.8!important}
+.acc-open .dp-src-link{font-size:12px}.acc-open .dp-src-link a{color:#7dd3fc}
+@media(prefers-reduced-motion:reduce){.acc-open{transition:none}.acc-open>div{animation:none}}
 .dp-close{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--text-dim);font-size:16px;cursor:pointer}
 .dp-name{font-size:13px;font-weight:700;color:var(--text-bright);margin-bottom:3px;line-height:1.5;padding-right:20px}
 .dp-ministry{font-size:10px;color:var(--text-dim);font-family:var(--font-mono);margin-bottom:12px}
@@ -227,9 +240,6 @@ footer{font-size:10px;color:#30363d;padding:5px 24px;border-top:1px solid #0d111
   .min-group{flex-shrink:0;border-left:none;border-bottom:3px solid transparent;padding:6px 10px;border-radius:4px;background:#111a26}
   .min-item.child{padding:6px 10px}
   .account-area{padding:10px}
-  .dpanel{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%!important;height:0;border-left:none;border-top:1px solid var(--border);z-index:1000;transition:height .3s}
-  .dpanel.open{height:70vh;width:100%!important}
-  .dpanel-inner{width:100%;height:100%;overflow-y:auto}
   .accounts-grid{grid-template-columns:1fr}
   .houjin-table{font-size:12px}
   .houjin-table th,.houjin-table td{padding:6px 5px}
@@ -1093,7 +1103,7 @@ body { padding-top: var(--nav-h,110px) !important; }
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
-      <span class="nt-ver">v53 / 2026.12.28</span>
+      <span class="nt-ver">v54 / 2026.12.28</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -3039,7 +3049,7 @@ function renderAccounts(m){
   m.accounts.forEach(function(acc,i){
     var barW=maxOku>0?Math.round(acc.amount_oku/maxOku*100):0;
     var barCol=acc.alert?"var(--red)":(acc.amount_oku>50000?"var(--blue)":"var(--green)");
-    html+='<div class="acc-card'+(acc.alert?" alert":"")+'" id="acc-'+i+'" onclick="selectAccount('+i+')">';
+    html+='<div role="button" tabindex="0" aria-expanded="false" class="acc-card'+(acc.alert?" alert":"")+'" id="acc-'+i+'" onclick="selectAccount('+i+')">';
     
     html+='<div class="acc-name">'+acc.name+'</div>';
     html+='<div><span class="acc-amount'+(acc.alert?" big":"")+'">'+fmtAmount(acc.amount_oku)+'</span>'+(acc.amount_note?'<span style="font-size:9px;color:var(--text-dim);margin-left:4px">'+acc.amount_note+'</span>':'')+'</div>';
@@ -3054,25 +3064,25 @@ function renderAccounts(m){
   if(currentYear === 2023 && m.name === "国土交通省"){
     html += '<div style="font-size:11px;color:#888;margin:12px 0 8px">※全てR5（令和5年度）実額。 道路・治水：事業費ベース、 港湾：国費ベース、 空港：自動車安全特別会計 空港整備勘定（歳入＝歳出規模）。 ベースが分野により異なるため単純合算は不可。 各リンクから出典PDFを確認可。 各カードを押すと内容と出典が出ます。</div>';
     html += '<div class="accounts-grid">';
-    html += '<div class="acc-card alert" id="r5-acc-0" onclick="selectR5Account(0)" style="cursor:pointer">';
+    html += '<div role="button" tabindex="0" aria-expanded="false" class="acc-card alert" id="r5-acc-0" onclick="selectR5Account(0)" style="cursor:pointer">';
     html += '<div class="acc-name">道路関係予算（直轄＋補助）</div>';
     html += '<div><span class="acc-amount big">2.3兆円</span><span style="font-size:9px;color:var(--text-dim);margin-left:4px">R5実額（事業費）</span></div>';
     html += '<div class="acc-bar-wrap"><div class="acc-bar" style="width:100%;background:var(--red)"></div></div>';
     html += '<div class="acc-src"><a href="https://www.mlit.go.jp/report/press/content/001598656.pdf" target="_blank" onclick="event.stopPropagation()">国交省 R5道路関係予算配分概要PDF</a></div>';
     html += '</div>';
-    html += '<div class="acc-card" id="r5-acc-1" onclick="selectR5Account(1)" style="cursor:pointer">';
+    html += '<div role="button" tabindex="0" aria-expanded="false" class="acc-card" id="r5-acc-1" onclick="selectR5Account(1)" style="cursor:pointer">';
     html += '<div class="acc-name">治水関係予算（水管理・国土保全局）</div>';
     html += '<div><span class="acc-amount">9,843億円</span><span style="font-size:9px;color:var(--text-dim);margin-left:4px">R5実額（事業費）</span></div>';
     html += '<div class="acc-bar-wrap"><div class="acc-bar" style="width:43%;background:var(--green)"></div></div>';
     html += '<div class="acc-src"><a href="https://www.mlit.go.jp/river/basic_info/yosan/gaiyou/yosan/r05/yosangaiyou_r503.pdf" target="_blank" onclick="event.stopPropagation()">国交省 R5水管理・国土保全局関係予算配分概要PDF</a></div>';
     html += '</div>';
-    html += '<div class="acc-card" id="r5-acc-2" onclick="selectR5Account(2)" style="cursor:pointer">';
+    html += '<div role="button" tabindex="0" aria-expanded="false" class="acc-card" id="r5-acc-2" onclick="selectR5Account(2)" style="cursor:pointer">';
     html += '<div class="acc-name">港湾局関係予算</div>';
     html += '<div><span class="acc-amount">2,638億円</span><span style="font-size:9px;color:var(--text-dim);margin-left:4px">R5実額（国費）</span></div>';
     html += '<div class="acc-bar-wrap"><div class="acc-bar" style="width:11%;background:var(--green)"></div></div>';
     html += '<div class="acc-src"><a href="https://www.mlit.go.jp/page/content/001580240.pdf" target="_blank" onclick="event.stopPropagation()">国交省 R5港湾局関係予算決定概要PDF</a></div>';
     html += '</div>';
-    html += '<div class="acc-card" id="r5-acc-3" onclick="selectR5Account(3)" style="cursor:pointer">';
+    html += '<div role="button" tabindex="0" aria-expanded="false" class="acc-card" id="r5-acc-3" onclick="selectR5Account(3)" style="cursor:pointer">';
     html += '<div class="acc-name">空港整備勘定（自動車安全特別会計）</div>';
     html += '<div><span class="acc-amount">3,942億円</span><span style="font-size:9px;color:var(--text-dim);margin-left:4px">R5実額（特会）</span></div>';
     html += '<div class="acc-bar-wrap"><div class="acc-bar" style="width:17%;background:var(--green)"></div></div>';
@@ -3160,13 +3170,6 @@ function selectR5Account(idx){
   var panel = document.getElementById("dpanel");
   var inner = document.getElementById("dpanelInner");
   panel.classList.add("open");
-  setTimeout(function(){
-    var isMobile = window.innerWidth <= 768;
-    if(isMobile){
-      panel.scrollIntoView({behavior:"smooth", block:"start"});
-      window.scrollBy({top: 200, behavior:"smooth"});
-    }
-  }, 200);
   inner.innerHTML =
     '<button class="dp-close" onclick="closeDetail()">✕</button>'+
     '<div class="dp-name">'+acc.name+'</div>'+
@@ -3194,14 +3197,6 @@ function selectAccount(idx){
   var panel=document.getElementById("dpanel");
   var inner=document.getElementById("dpanelInner");
   panel.classList.add("open");
-  // iPhoneでパネルにスクロール
-  setTimeout(function(){
-    var isMobile = window.innerWidth <= 768;
-    if(isMobile){
-      panel.scrollIntoView({behavior:"smooth", block:"start"});
-      window.scrollBy({top: 200, behavior:"smooth"});
-    }
-  }, 200);
 
   inner.innerHTML=
     '<button class="dp-close" onclick="closeDetail()">✕</button>'+
@@ -3254,9 +3249,35 @@ function selectAccount(idx){
 
 function closeDetail(){
   document.getElementById("dpanel").classList.remove("open");
-  document.querySelectorAll(".acc-card").forEach(function(c){c.classList.remove("selected")});
+  document.querySelectorAll(".acc-card").forEach(function(c){c.classList.remove("selected");c.setAttribute("aria-expanded","false")});
   curAccount=null;
+  var o=document.querySelector(".acc-open:not(.bye)");
+  if(o){ o.classList.add("bye"); o.style.height=o.offsetHeight+"px"; o.offsetHeight; o.style.height="0"; setTimeout(function(){o.remove();},360); }
 }
+// カードを押すと、そのカードがある段のすぐ下に説明を開く。もう一度押すと閉じる
+(function(){
+  function place(el,o){ var g=el.parentNode, last=el; [].forEach.call(g.children,function(c){ if(c.classList.contains("acc-card")&&Math.abs(c.offsetTop-el.offsetTop)<4) last=c; }); if(last.nextSibling!==o) last.after(o); }
+  // 防衛省の処理は後ろで読まれるので、全部そろってからつなぐ
+  document.addEventListener("DOMContentLoaded",function(){ ["selectAccount","selectR5Account","selectModAccount"].forEach(function(n,k){
+    var f=window[n], id=["acc-","r5-acc-","mod-acc-"][k]; if(!f) return;
+    window[n]=function(x){
+      var el=document.getElementById(id+x); if(!el) return;
+      if(el.classList.contains("selected")) return closeDetail();
+      var old=document.querySelector(".acc-open:not(.bye)"), h=0;
+      document.querySelectorAll(".acc-open.bye").forEach(function(b){b.remove();});
+      if(old){ h=old.offsetHeight; old.remove(); }
+      f(x);
+      document.querySelectorAll(".acc-card").forEach(function(c){c.setAttribute("aria-expanded",c===el);});
+      var o=document.createElement("div"); o.className="acc-open"; o.style.height=h+"px";
+      o.innerHTML="<div>"+document.getElementById("dpanelInner").innerHTML+"</div>";
+      place(el,o); o.offsetHeight; var H=o.firstChild.offsetHeight; o.style.height=H+"px";
+      setTimeout(function(){ if(!o.isConnected||o.classList.contains("bye")) return; o.style.height="auto"; var d=o.getBoundingClientRect().bottom+16-innerHeight, m=el.getBoundingClientRect().top-130; d=Math.min(d,m); if(d>0) scrollBy({top:d,behavior:"smooth"}); },360);
+    };
+  }); });
+  document.addEventListener("click",function(e){ if(e.target.closest(".acc-card a")) e.stopPropagation(); },true);
+  document.addEventListener("keydown",function(e){ if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("acc-card")){ e.preventDefault(); e.target.click(); } });
+  addEventListener("resize",function(){ var o=document.querySelector(".acc-open:not(.bye)"), el=document.querySelector(".acc-card.selected"); if(o&&el&&o.parentNode===el.parentNode){ o.style.display="none"; place(el,o); o.style.display=""; } });
+})();
 
 
 function cleanAiVisibleText(t){
@@ -4892,14 +4913,6 @@ function selectModAccount(idx){
   if(!panel || !inner) return;
 
   panel.classList.add("open");
-  // iPhoneでパネルにスクロール
-  setTimeout(function(){
-    var isMobile = window.innerWidth <= 768;
-    if(isMobile){
-      panel.scrollIntoView({behavior:"smooth", block:"start"});
-      window.scrollBy({top: 200, behavior:"smooth"});
-    }
-  }, 200);
 
   inner.innerHTML =
     '<button class="dp-close" onclick="closeDetail()">✕</button>' +
@@ -5091,7 +5104,7 @@ function renderModLowerPanelLikeMlit(){
   modAccounts.forEach(function(acc,i){
     var barW = maxModOku > 0 ? Math.round(Number(acc.amount_oku || 0) / maxModOku * 100) : 0;
     var barCol = acc.alert ? "var(--red)" : (acc.amount_oku > 50000 ? "var(--blue)" : "var(--green)");
-    html += '<div class="acc-card'+(acc.alert ? " alert" : "")+'" id="mod-acc-'+i+'" onclick="selectModAccount('+i+')">';
+    html += '<div role="button" tabindex="0" aria-expanded="false" class="acc-card'+(acc.alert ? " alert" : "")+'" id="mod-acc-'+i+'" onclick="selectModAccount('+i+')">';
     
     html += '<div class="acc-name">'+escModSidebar(acc.name)+'</div>';
     html += '<div><span class="acc-amount'+(acc.alert ? " big" : "")+'">'+fmtAmount(Number(acc.amount_oku || 0))+'</span></div>';
@@ -6880,7 +6893,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=53-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=54-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
