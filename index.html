@@ -1093,7 +1093,7 @@ body { padding-top: var(--nav-h,110px) !important; }
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
-      <span class="nt-ver">v46 / 2026.12.28</span>
+      <span class="nt-ver">v47 / 2026.12.28</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -1173,7 +1173,8 @@ body { padding-top: var(--nav-h,110px) !important; }
 .kc .km u{display:block;width:42%;max-width:14px;border-radius:4px 4px 0 0}.kc .kx{display:flex;gap:4px;font-size:11.5px;color:#98a4b1;margin-top:4px}.kc .kx span{flex:1;text-align:center}
 .kc .kg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#c9d1d9;margin-bottom:8px}.kc .kg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);margin-right:6px}.kc .kg .kh{color:#98a4b1}.kc .kg .kh::before{display:none}.kc .kv{min-height:3.4em;margin:8px 0 0;font-size:13px;line-height:1.7;color:#c9d1d9}
 .kc .ky{margin:0;padding:0;list-style:none}.kc .ky li{padding:7px 0;border-bottom:1px solid #18222f;font-size:14px;line-height:1.75;color:#d5dce4;overflow-wrap:anywhere}.kc .ky strong{color:#8ff0b4}
-.kc .kt{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}.kc .kt th{text-align:left;font-weight:400;font-size:12px;color:#98a4b1;padding:4px 10px 4px 0;border-bottom:1px solid #30363d}.kc .kt td{padding:6px 10px 6px 0;border-bottom:1px solid #18222f;color:#d5dce4;vertical-align:top;overflow-wrap:anywhere}.kc .kt td:first-child{white-space:nowrap;color:#98a4b1}
+.kc .kt{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}.kc .kt th{text-align:left;font-weight:400;font-size:12px;color:#98a4b1;padding:4px 10px 4px 0;border-bottom:1px solid #30363d}.kc .kt td{padding:6px 10px 6px 0;border-bottom:1px solid #18222f;color:#d5dce4;vertical-align:top;overflow-wrap:anywhere}.kc .kt small{font-size:11px;color:#8b98a6}.kc .kt td:nth-child(2){min-width:5.5em}@media(max-width:480px){.kc .kt{font-size:12.5px}.kc .kt td,.kc .kt th{padding-right:7px}.kc .kt td:first-child{white-space:normal;min-width:4em}}
+.kc .kt td:first-child{white-space:nowrap;color:#98a4b1}
 .fc-more{display:block;width:100%;margin:8px 0 2px;padding:10px;border:1px solid #4ade80;border-radius:6px;background:#12291e;color:#8ff0b4;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.fc-more:hover{background:#1c4230}
 #howto button:focus-visible,#fd button:focus-visible,#deep button:focus-visible,.kc button:focus-visible,.fc button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
 </style>
@@ -6907,11 +6908,11 @@ function card(box,o,y,F,redo,JV){
   (OB=OB||add("data/saishu_kaisha.js").catch(function(e){OB=null;throw e;})).then(function(){
     var ks={}, id={}; YS.forEach(function(z){D[z].co.forEach(function(c){if(c.key===o.c) ks[KN(c[0])]=1;});}); YS.forEach(function(z){D[z].co.forEach(function(c){if(!c[2]&&/^\d{13}$/.test(c[1])&&ks[KN(c[0])]) id[c[1]]=1;});});
     var A=[]; Object.keys(ks).forEach(function(k){A=A.concat(FOJ_OB[k]||[]);}); A.sort(function(a,b){return a[0]<b[0]?1:-1;});
-    var head='<p class="fc-l" style="color:#c9d1d9">契約と並べていますが、<strong>再就職と契約に関係があることを示すものではありません</strong>。再就職の届出と公表は、法律で決められた手続きです。</p>', note='<p class="fc-l">出典：<a href="https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/nendokouhyo.html" target="_blank" rel="noopener" style="color:#7dd3fc">内閣人事局 国家公務員の再就職状況の公表</a>。管理職だった人などが、再就職した後に出した届出です。会社の番号が書かれていないため、会社名がまったく同じものだけを結びつけました。自衛隊員だった人の分は、別の制度なので入っていません。氏名は載せていませんが、役職から誰か分かる場合があります。</p>';
+    var head='<p class="fc-l" style="color:#c9d1d9">契約と並べていますが、<strong>再就職と契約に関係があることを示すものではありません</strong>。再就職の届出と公表は、法律で決められた手続きです。</p>', note='<p class="fc-l">出典：<a href="https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/nendokouhyo.html" target="_blank" rel="noopener" style="color:#7dd3fc">内閣人事局 国家公務員の再就職状況の公表</a>。管理職だった人などが、再就職した後に出した届出です。会社の番号が書かれていないため、会社名がまったく同じものだけを結びつけました。自衛隊員だった人の分は、別の制度なので入っていません。氏名の下の番号は、公表資料の年度と番号です。</p>';
     if(Object.keys(id).length>1) return put('<p class="fc-l">同じ名前の会社が2つ以上あり、どちらか決められないため、載せていません。</p>');
     if(!A.length) return put('<p class="fc-l">この名前の会社への届出は、見つかりませんでした。</p>'+note);
-    var tr=function(a){return '<tr><td>'+E(a[0].replace(/^(\d{4})-0?(\d+)-.*$/,"$1年$2月"))+'</td><td>'+E(a[1])+'</td><td>'+E(a[2])+'</td></tr>';};
-    put(head+'<table class="kt"><thead><tr><th>再就職した月</th><th>元の役職</th><th>この会社での地位</th></tr></thead><tbody>'+A.slice(0,6).map(tr).join("")+'</tbody></table>'+(A.length>6?'<button type="button" class="fc-more">残り'+(A.length-6)+'件も見る</button>':"")+note);
+    var tr=function(a){return '<tr><td>'+E(a[0].replace(/^(\d{4})-0?(\d+)-.*$/,"$1年$2月"))+'</td><td>'+E(a[3])+'<br><small>'+E(a[4])+'</small></td><td>'+E(a[1])+'</td><td>'+E(a[2])+'</td></tr>';};
+    put(head+'<table class="kt"><thead><tr><th>再就職した月</th><th>氏名</th><th>元の役職</th><th>この会社での地位</th></tr></thead><tbody>'+A.slice(0,6).map(tr).join("")+'</tbody></table>'+(A.length>6?'<button type="button" class="fc-more">残り'+(A.length-6)+'件も見る</button>':"")+note);
     var q=S.querySelector(".fc-more"); if(q) q.onclick=function(){S.querySelector("tbody").innerHTML=A.map(tr).join("");q.remove();};
   }).catch(function(){put('<p class="fc-l">読み込めませんでした。</p>');});
 }
