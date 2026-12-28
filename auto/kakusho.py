@@ -76,7 +76,7 @@ def rate(v):
 def tail(p):
     """会社名の後ろに残った住所や役職を外す"""
     p = re.sub(r"((?:株式会社|\(株\)|有限会社|合同会社|法人\S*))\s+(?:東京都|北海道|(?:京都|大阪)府|[一-龥]{2,3}県)\S*\d.*$", r"\1", p)
-    p = re.sub(r"\s+(?:ディレクター\s+)?[ァ-ヶー一-龥]*(?:王国|共和国|民国|合衆国)\S*.*$|\s*\(代表者\).*$", "", p)
+    p = re.sub(r"\s+(?:ディレクター\s+)?[ァ-ヶー一-龥]*(?:王国|共和国|中華民国|大韓民国|合衆国)(?:\s|[^\s会法機]{1,20}[市州]).*$|\s*\(代表者\).*$", "", p)
     return re.sub(r"\s+Chief Exec.*$", "", p).strip()
 FOREIGN = r"(?i)hotel|service|\bS\.?A\b|\bN\.?V\b|\bB\.?V\b|\bSE\b|LLP|L\.L\.C|LLC|\bInc|Ltd|Limited|group|monitoring|institut|ministry|data|universit|resort|associat|organi[sz]|cent(?:er|re)|press|bank|company|corp|agency|council|society|foundation|\bPT\b|GmbH"
 def court_party(v):
@@ -196,7 +196,11 @@ def links(s, get, FIRST, Y):
     if s == "mhon":
         k = Y - 2018; out = []
         for b, p in MLIT.items():
-            p = "https://www.mlit.go.jp/" + p; f = {u for u, t in anchors(_txt(get(p)), p) if re.search(rf"令和0?{k}年度", t) and re.search(r"\.xls[xm]?$", u)}
+            p = "https://www.mlit.go.jp/" + p; f = set(); yr = 0
+            for m in re.finditer(r"<a\s[^>]*?href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>|(?:令和|平成)(?:\s|&nbsp;|\u3000)*(?:元|[\d０-９]+)\s*年度", re.sub(r"<(?!a\s|/a)[^>]+>", "", _txt(get(p))), re.S):   # 年度は、リンクの文字か、その前に書かれた文字で決める
+                h = re.search(r"(令和|平成)(元|\d+)年度", J(html.unescape(re.sub(r"<[^>]+>", "", m[2] if m[1] else m[0]))))
+                if h: yr = (2018 if h[1] == "令和" else 1988) + (1 if h[2] == "元" else int(h[2]))
+                if m[1] and yr == Y and re.search(r"\.xls[xm]?$", m[1]): f.add(urllib.parse.urljoin(p, html.unescape(m[1])))
             if len(f) != 1: raise ValueError(f"国土交通省 本省 {b}: 令和{k}年度のファイルが{len(f)}個ある")
             out.append((f.pop(), f"r{k}_{b}.xlsx"))
         return out
