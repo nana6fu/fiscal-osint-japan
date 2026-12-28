@@ -1093,7 +1093,7 @@ body { padding-top: var(--nav-h,110px) !important; }
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
-      <span class="nt-ver">v45 / 2026.12.28</span>
+      <span class="nt-ver">v46 / 2026.12.28</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -1172,6 +1172,7 @@ body { padding-top: var(--nav-h,110px) !important; }
 .kc .km{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:1px solid #30363d}.kc .km button{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0;border:0;background:none;cursor:pointer}.kc .km button:hover,.kc .km button[aria-pressed=true]{background:#101a28}
 .kc .km u{display:block;width:42%;max-width:14px;border-radius:4px 4px 0 0}.kc .kx{display:flex;gap:4px;font-size:11.5px;color:#98a4b1;margin-top:4px}.kc .kx span{flex:1;text-align:center}
 .kc .kg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#c9d1d9;margin-bottom:8px}.kc .kg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);margin-right:6px}.kc .kg .kh{color:#98a4b1}.kc .kg .kh::before{display:none}.kc .kv{min-height:3.4em;margin:8px 0 0;font-size:13px;line-height:1.7;color:#c9d1d9}
+.kc .ky{margin:0;padding:0;list-style:none}.kc .ky li{padding:7px 0;border-bottom:1px solid #18222f;font-size:14px;line-height:1.75;color:#d5dce4;overflow-wrap:anywhere}.kc .ky strong{color:#8ff0b4}
 .kc .kt{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}.kc .kt th{text-align:left;font-weight:400;font-size:12px;color:#98a4b1;padding:4px 10px 4px 0;border-bottom:1px solid #30363d}.kc .kt td{padding:6px 10px 6px 0;border-bottom:1px solid #18222f;color:#d5dce4;vertical-align:top;overflow-wrap:anywhere}.kc .kt td:first-child{white-space:nowrap;color:#98a4b1}
 .fc-more{display:block;width:100%;margin:8px 0 2px;padding:10px;border:1px solid #4ade80;border-radius:6px;background:#12291e;color:#8ff0b4;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.fc-more:hover{background:#1c4230}
 #howto button:focus-visible,#fd button:focus-visible,#deep button:focus-visible,.kc button:focus-visible,.fc button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
@@ -6871,13 +6872,29 @@ function cards(box,d,R){
 // ---- 会社ごとの1枚（どの役所から・月ごと・再就職の公表）
 var KY={2025:"#3987e5",2026:"#d95926"}, OB;
 function KN(s){return String(s).normalize("NFKC").replace(/\s+/g,"").toLowerCase().replace(/髙/g,"高").replace(/﨑/g,"崎").replace(/\(株\)/g,"株式会社").replace(/\(有\)/g,"有限会社").replace(/[‐‑–—―ー−]/g,"-");}
-function card(box,o,y,F,redo){
+// 「読めること」：公表された数字から計算できる事実だけを文にする。良い・悪いの評価や、理由の推測は書かない
+function yomu(y,F,L,jv){
+  var d=D[y],R=F[y],A=R.filter(function(r){return r[4]!=null;}),T=sum(A),out=[],P=function(a,b){var v=a/b*100;return v>=99.5&&a<b?"99%以上":v<1&&a>0?"1%未満":Math.round(v)+"%";},B=function(s){return "<strong>"+s+"</strong>";},ck=R[0]&&d.co[R[0][1]].key;
+  if(!R.length||T<=0) return "";
+  function rank(i){ var g={}; d.r.forEach(function(r){var c=d.co[r[1]]; if(c[2]||r[4]==null||/^(（|個人|海外の相手)/.test(c[0])||(i!=null&&r[0]!==i)) return; g[c.key]=(g[c.key]||0)+r[4];}); var me=i==null?T:sum(A.filter(function(r){return r[0]===i;})),n=1,all=0; Object.keys(g).forEach(function(k){all++; if(k!==ck&&g[k]>me) n++;}); return [n,all]; }
+  var k=rank(null), t0=L[0], on=d.of[t0.i].name, k0=rank(t0.i);
+  out.push(B("規模")+"："+y+"年度"+(y===2026?"（途中）":"")+"に1社で受けた契約は"+C(R.length)+"件、"+yen(T)+"。"+(y===2026?"これまでに":"")+"1社で契約を受けた"+C(k[1])+"の会社・団体の中で、金額は"+C(k[0])+"番目。"+(jv.length?"ほかに、共同で受けた契約が"+C(jv.length)+"件ある。":""));
+  out.push(B("相手の役所")+"："+(L.length===1?"すべて"+E(on)+"から。":L.length+"か所から受けていて、金額の"+P(t0.a,T)+"が"+E(on)+"。")+(k0[1]>1?E(on)+"から1社で受けた"+C(k0[1])+"の会社・団体の中では、"+C(k0[0])+"番目。":""));
+  var m=A.reduce(function(a,b){return b[4]>a[4]?b:a;}); if(A.length>1) out.push(B("いちばん大きい契約")+"：「"+E(m[2])+"」"+yen(m[4])+"。この1件で、この会社の合計の"+P(m[4],T)+"。");
+  var Z=sum(A.filter(function(r){return r[5];})), O=d.r.filter(function(r){return r[0]===t0.i&&r[4]!=null;}); out.push(B("契約の方法")+"："+(Z>=T?"すべて随意契約。":Z<=0?"すべて競争入札。":"この会社が受けた契約の合計のうち、金額の"+P(Z,T)+"が随意契約。")+(O.length>=20?E(on)+"がすべての相手と結んだ契約では、金額の"+P(sum(O.filter(function(r){return r[5];})),sum(O))+"が随意契約。":""));
+  // 前の年度との比較：両方の年度で同じ役所・同じ月の公表がある分だけ。資料の種類が違う局（関東・北海道）、更新の時期が局ごとに違う国交省本省、役所ごとの最後の月は、そろっていないので外す
+  var a=D[2025],b=D[2026],H=function(z){var h={}; D[z].r.forEach(function(r){h[D[z].of[r[0]].id+r[9].slice(-3)]=1;}); return h;}, h5=H(2025),h6=H(2026),bad={ktr:1,hkd:1,mhon:1},lastm={}; b.of.forEach(function(x){lastm[x.id]=("0"+/(\d+)月/.exec(x.last)[1]).slice(-2);});
+  var ok=function(z,r){var id=D[z].of[r[0]].id,q=r[9].slice(-3); return !bad[id]&&h5[id+q]&&h6[id+q]&&q!=="-"+lastm[id];}, X=F[2025].filter(function(r){return ok(2025,r);}), Y=F[2026].filter(function(r){return ok(2026,r);}), x=sum(X), w=sum(Y);
+  if(X.length+Y.length>=5&&x>0&&w>0) out.push(B("2つの年度を同じ範囲で比べると")+"：2025年度は"+C(X.length)+"件・"+yen(x)+"、2026年度（途中）は"+C(Y.length)+"件・"+yen(w)+"。"+(Math.round(Math.abs(w-x)/x*100)===0?"金額の差は1%未満。":w>x?(w/x>=1.95?"2026年度の金額は約"+(w/x).toFixed(1)+"倍。":"2026年度のほうが"+P(w-x,x)+"多い。"):"2026年度のほうが"+P(x-w,x)+"少ない。")+(X.length&&Y.length?"この中でいちばん大きい1件は、2025年度が"+yen(Math.max.apply(null,X.map(function(r){return r[4]||0;})))+"、2026年度が"+yen(Math.max.apply(null,Y.map(function(r){return r[4]||0;})))+"。":"")+"両方の年度で公表がそろっている役所と月だけを足したもの。");
+  return '<section class="wide" data-yomu><h3>この会社について読めること<small>このサイトに入っている公表資料から計算したもの</small></h3><ul class="ky">'+out.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ul><p class="fc-l">順位は、共同で受けた契約、個人、名前が公表されていない相手を除いて数えたものです。ここからは分からないこと：実際に支払われた額、利益、下請けに出した額、その会社が選ばれた理由の良し悪し。</p></section>';
+}
+function card(box,o,y,F,redo,JV){
   var d=D[y],R=F[y],g={},M={},mx=1,sel=null; box.className="kc";
   R.forEach(function(r){var x=g[r[0]]||(g[r[0]]={i:r[0],n:0,a:0}); x.n++; x.a+=r[4]||0;});
   var L=Object.keys(g).map(function(k){return g[k];}).sort(function(a,b){return b.a-a.a||b.n-a.n;}), top=Math.max(L[0].a,1), zu=R.filter(function(r){return r[5];});
   YS.forEach(function(z){M[z]=[];for(var i=0;i<12;i++)M[z].push({a:0,n:0}); F[z].forEach(function(r){var m=/-(\d+)$/.exec(r[9]); if(!m) return; var x=M[z][(+m[1]+8)%12]; x.n++; x.a+=r[4]||0; mx=Math.max(mx,x.a);});});
   var last=FOJ_TOP.years[2026].span[1], lm=(+/(\d+)月/.exec(last)[1]+8)%12, row=function(x){return '<button type="button" class="ko" data-i="'+x.i+'" aria-pressed="false"><b>'+E(d.of[x.i].name)+'</b><u style="width:'+Math.max(x.a,0)/top*100+'%"></u><s>'+yen(x.a)+'<i>'+C(x.n)+'件</i></s></button>';};
-  box.innerHTML='<section style="--k:'+KY[y]+'"><h3>どの役所から受けたか<small>'+y+'年度・'+L.length+'か所。押すと、下の一覧をその役所にしぼる</small></h3><div>'+L.slice(0,8).map(row).join("")+'</div>'+(L.length>8?'<div hidden>'+L.slice(8).map(row).join("")+'</div><button type="button" class="fc-more">残り'+(L.length-8)+'か所も見る</button>':"")+'</section>'+
+  box.innerHTML=yomu(y,F,L,JV)+'<section style="--k:'+KY[y]+'"><h3>どの役所から受けたか<small>'+y+'年度・'+L.length+'か所。押すと、下の一覧をその役所にしぼる</small></h3><div>'+L.slice(0,8).map(row).join("")+'</div>'+(L.length>8?'<div hidden>'+L.slice(8).map(row).join("")+'</div><button type="button" class="fc-more">残り'+(L.length-8)+'か所も見る</button>':"")+'</section>'+
     '<section><h3>月ごとの契約額<small>契約した月で分けたもの</small></h3><div class="kg">'+YS.slice().reverse().map(function(z){return '<span style="--k:'+KY[z]+'">'+z+'年度</span>';}).join("")+'<span class="kh">いちばん高い棒は'+yen(mx)+'</span></div><div class="km">'+M[2025].map(function(_,i){return '<button type="button" data-m="'+i+'" aria-pressed="false" aria-label="'+((i+3)%12+1)+'月">'+[2025,2026].map(function(z){var a=M[z][i].a;return '<u style="background:'+KY[z]+';height:'+(a>0?Math.max(a/mx*96,1.5):0)+'%"></u>';}).join("")+'</button>';}).join("")+'</div><div class="kx">'+M[2025].map(function(_,i){return '<span>'+((i+3)%12+1)+'</span>';}).join("")+'</div><p class="kv"></p></section>'+
     '<section class="wide" data-ob><h3>国家公務員だった人の再就職の公表</h3><p class="fc-l">読み込んでいます…</p></section>';
   var kv=box.querySelector(".kv"), base='競争入札 '+C(R.length-zu.length)+'件・'+yen(sum(R.filter(function(r){return !r[5];})))+'、随意契約 '+C(zu.length)+'件・'+yen(sum(zu))+'（'+y+'年度）。随意契約は法律で認められた契約の方法で、多いことだけで問題があるとは言えません。<br><span style="color:#98a4b1">棒を押すと、その月の金額が出ます。2026年度は'+((lm+3)%12+1)+'月分までの途中の数字で、まだ公表していない役所の分は入っていません。何年分かをまとめた契約は、契約した月に全部の額を入れているので、支払った時期とは違います。</span>'; kv.innerHTML=base;
@@ -6919,7 +6936,7 @@ function open(o){ var X=$("deep"), my=++no; X.hidden=false; X.innerHTML='<p clas
       // 共同で受けた契約：相手の名前の中に、この会社の名前が出てくるもの。金額は受けた会社全部の合計なので、会社の合計には足さない
       KJ.innerHTML=JV.length?'<div class="fc-s"><button type="button" aria-pressed="true">1社で受けた契約　'+C(R.length)+'件　<i>'+yen(sum(R))+'</i></button><button type="button" aria-pressed="false">共同で受けた契約　'+C(JV.length)+'件　<i>'+yen(sum(JV))+'</i></button></div><p class="fc-l">共同で受けた契約の金額は、受けた会社全部の合計です。この会社の取り分は公表されていないため、上のグラフと合計には入れていません。相手の名前の中に、この会社の名前が書かれているものだけを集めました。</p>':'<p class="fc-l">この会社が1社で受けた契約だけです。ほかの会社と共同で受けた契約は、'+y+'年度には名前で見つかりませんでした。</p>';
       var KB=KJ.querySelectorAll("button"); if(KB[1]){KB[0].onclick=function(){red(R);[].forEach.call($("kc").querySelectorAll(".ko"),function(e){e.setAttribute("aria-pressed","false");});}; KB[1].onclick=function(){cards($("dl"),d,JV);tab(1);};}
-      card($("kc"),o,y,F,red); }
+      card($("kc"),o,y,F,red,JV); }
     X.querySelector(".fc-x").onclick=close; [].forEach.call(X.querySelectorAll("[data-y]"),function(b){b.onclick=function(){location.hash=link({y:b.dataset.y,q:o.q,c:o.c});};}); [].forEach.call(X.querySelectorAll("[data-c]"),function(b){b.onclick=function(){location.hash=link({y:y,c:b.dataset.c});};});
   }).catch(function(e){ if(my===no) X.innerHTML=FAIL; }); }
 function route(){ var o=st(); if(o.q||o.c) open(o); else if(o.o){ var y=+o.y||2026, s=$("yearSel"); if(s.value!==String(y)){s.value=String(y);s.dispatchEvent(new Event("change"));} var m=MINISTRIES_ACTIVE.filter(function(x){return x.id===o.o;})[0]; if(m){selectMinistry(m);document.querySelector(".layout").scrollIntoView();} } }
