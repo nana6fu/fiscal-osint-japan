@@ -1112,7 +1112,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
-      <span class="nt-ver">v60 / 2026.12.30</span>
+      <span class="nt-ver">v61 / 2026.12.30</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -1349,7 +1349,7 @@ function closeWelcomeCard(){
         <div style="background:#0a0e1a;height:10px;border-radius:5px;overflow:hidden;margin-bottom:8px;">
           <div style="background:linear-gradient(90deg,#4fb3d9,#4fb3d9);height:100%;width:59.7%;border-radius:5px;"></div>
         </div>
-        <div style="font-size:12px;color:#888;line-height:1.6;">「企画競争」「公募」が96+18件で多い。</div>
+        <div style="font-size:12px;color:#888;line-height:1.6;">「企画競争」「公募」が96+18件で多い。2025年4〜12月分で数えたもの。1年分がそろった今の一覧では218 / 370件（58.9%）。</div>
       </div>
 
       <!-- 2位：厚労省 -->
@@ -3343,49 +3343,6 @@ var MINISTRIES_2025 = [
     houjin_note:"出典：関東地方整備局 令和7年度入札結果。全国の会社別の集計は上の「会社・団体別 契約額」を参照。"
   },
   {
-    id:"daj", name:"デジタル庁", alert:false, tag:"GSS関連の契約が全体の61.2%",
-    note:"令和7年度のデジタル庁調達は、GSS（ガバメントソリューションサービス）への各省庁の移行が進み、関連契約が多い。12月には初の公共工事（大阪国際空港）も発注。※R7第4四半期（2026/1-3）データは2026年7月頃に更新予定。",
-    primary_facts:[
-      {text:"<strong>GSS（ガバメントソリューションサービス）の契約が多い年度：¥979億（全契約61.2%）</strong>：R7契約総額¥1,599億のうち¥979億がGSS関連。GSS関連の内訳はNEC ¥503億・NTT東日本 ¥145億・KDDI ¥141億など。出典：<a href='https://www.digital.go.jp/procurement/proper-public-procurement' target='_blank' style='color:#4a8aff'>デジタル庁 公共調達適正化情報公表（令和7年度）</a>", src:"daj_r7_proc"},
-      {text:"<strong>NEC：全契約の合計¥553億（うちGSS関連¥503億）</strong>：2位はNTTデータ¥166億。NECは「GSS運用一式」¥231億（随意）・「国税庁等GSS移行端末借入」¥171.6億（競争）・「GSS移行端末借入」¥54.3億（競争）・「GSS機器構築・保守」¥37.4億（競争）を受注。", src:"daj_r7_proc"},
-      {text:"<strong>落札率100%の競争入札：落札率が公表された109件のうち22件（20.2%）</strong>。競争入札は全部で135件。109件の平均は87.75%。100%落札の最大はPwCコンサル¥3.85億（GSS府省LAN統合作業支援）、次いでNTTデータ¥1.55億（第二期政府共通プラットフォーム支援）。", src:"daj_r7_proc"},
-      {text:"<strong>個別契約一覧で「応札者数」「再就職役員数」欄を全343契約で空欄</strong>：デジタル庁の公共調達適正化情報公表PDFでは、個別契約一覧の「応札者数」「再就職役員数」欄が全343契約で空欄。落札率「ー」（予定価格非公表）も45件。", src:"daj_r7_proc"},
-      {text:"<strong>12月にデジタル庁初の公共工事</strong>：株式会社マイスター（大阪府摂津市）が「大阪国際空港庁舎原状回復工事（地下埋設物撤去・空調機移設）」¥2,535万を受注。", src:"daj_r7_proc"},
-      {text:"<strong>NTTコミュニケーションズ→NTTドコモビジネス商号変更</strong>：法人番号7010001064648で名寄せ確認。2025年7月のNTTドコモによる吸収合併の影響でR7途中で商号変更、デジタル庁の契約一覧に両表記が混在（4契約・計¥17.3億）。", src:"daj_r7_proc"},
-    ],
-    houjin:[
-      {name:"日本電気株式会社（NEC）", region:"GSS関連ほか", gyomu:"GSS運用一式¥231億（随）・国税庁GSS移行端末¥171.6億（競）・GSS移行端末¥54.3億（競）・GSS機器構築保守¥37.4億（競）等", amount_oku:552.9},
-      {name:"株式会社NTTデータ", region:"各種行政システム", gyomu:"マイナンバーカードSP搭載SMP構築¥37.1億・REPS連携¥16.2億・政府共通PF支援等", amount_oku:166.3},
-      {name:"NTT東日本（東日本電信電話）", region:"GSS通信基盤", gyomu:"GSS通信サービス用機器¥87.9億・出入国在留GSSネットワーク¥33億等", amount_oku:149.7},
-      {name:"KDDI株式会社", region:"裁判所・気象庁GSS", gyomu:"最高裁判所GSS移行ネットワーク機器¥104億・気象庁GSS¥23.8億", amount_oku:141.6},
-      {name:"日本マイクロソフト株式会社", region:"GSS Microsoft365", gyomu:"GSSにおけるMicrosoft365等購入（単価契約）¥75.9億等", amount_oku:79.3},
-      {name:"NECフィールディング株式会社", region:"経産省GSS", gyomu:"経産省（外局・地方経産局含む）GSS移行ネットワーク（単独契約）", amount_oku:67.6},
-      {name:"アクセンチュア株式会社", region:"情報提供等記録開示システム他", gyomu:"", amount_oku:39.7},
-      {name:"富士ソフト株式会社", region:"公共サービスメッシュ等", gyomu:"公共サービスメッシュ機関間情報連携運用保守¥21.6億等", amount_oku:32.2},
-      {name:"富士通株式会社", region:"e-Gov関連", gyomu:"e-Gov関連等", amount_oku:32.2},
-      {name:"一般社団法人行政情報システム研究所", region:"調査研究系", gyomu:"全件随意契約", amount_oku:29.6},
-      {name:"PwCコンサルティング合同会社", region:"コンサル系", gyomu:"GSS府省LAN統合作業支援¥3.85億（100%落札）等", amount_oku:21.5},
-      {name:"フューチャーアーキテクト株式会社", region:"全件随意契約", gyomu:"全件随意契約", amount_oku:21.1},
-      {name:"株式会社日立製作所", region:"マイキープラットフォーム等", gyomu:"マイキープラットフォーム関連等", amount_oku:20.0},
-      {name:"富士通ネットワークソリューションズ株式会社", region:"GSSヘルプデスク", gyomu:"GSSヘルプデスクサービス（単独契約）", amount_oku:18.0},
-      {name:"NTTコミュニケーションズ／NTTドコモビジネス", region:"R7途中で商号変更", gyomu:"2025年7月吸収合併でR7途中で商号変更、両表記混在（4契約）", amount_oku:17.3},
-      {name:"SBテクノロジー株式会社", region:"クラウド系", gyomu:"クラウド系運用保守等", amount_oku:16.5},
-      {name:"シンプレクス株式会社", region:"全件随意契約", gyomu:"全件随意契約", amount_oku:15.8},
-      {name:"デロイトトーマツコンサルティング合同会社", region:"調査研究・コンサル系", gyomu:"調査研究・コンサル系", amount_oku:13.2},
-    ],
-    houjin_note:"令和7年度・公表ファイル19本（2025年4-12月分・全343契約）を集計。NTT東日本・NTTコミュニケーションズ・KDDIは法人番号で名寄せ済み。※R7第4四半期（2026/1-3）データ未公開、2026年7月以降に更新予定。",
-    accounts:[
-      {name:"GSS（ガバメントソリューションサービス）関連",amount_oku:979,alert:false,
-       note:"R7契約総額¥1,599億のうち¥979億（61.2%）がGSS関連。NEC ¥503億・NTT東日本 ¥145億・KDDI ¥141億。霞が関全省庁の統合システム移行年。",
-       contract:"競争入札・随意契約混在",
-       src_key:"daj_r7_proc",src_url:"https://www.digital.go.jp/procurement/proper-public-procurement"},
-      {name:"NEC（日本電気）",amount_oku:553,alert:false,
-       note:"日本電気が¥553億で1位、2位NTTデータ¥166億の3.3倍。GSS関連だけで¥503億。「GSS運用一式」¥231億（随意）・「国税庁GSS移行端末」¥171.6億（競争）等を受注。",
-       contract:"競争入札8件＋随意契約5件",
-       src_key:"daj_r7_proc",src_url:"https://www.digital.go.jp/procurement/proper-public-procurement"},
-    ]
-  },
-  {
     id:"soumu", name:"総務省", alert:false, tag:"電波監視・マイナンバー・無線局監理",
     note:"令和7年度の総務省本省（大臣官房会計課）調達は、集計した契約総額￥525.22億（11ヶ月・236契約・≥￥1M案件のみ採録、R7.10公共調達PDFは未公表）。J-LIS（地方公共団体情報システム機構）は4件￥55.34億を受注（3件は随意契約、1件は競争入札）。IBMは「総合無線局監理」コンピュータ機器再借入で￥39.82億。FY末（R8.2）にACCESS￥27.9億・BCG￥18.5億の大型2件。地方総合通信局11局のうち関東総合通信局R7（独立小規模・3PDF集計）を追加。",
     primary_facts:[
@@ -3718,7 +3675,7 @@ document.getElementById("yearSel").addEventListener("change", function(){
 var MINISTRY_TOTALS = {
   2023:{mhlw:[3444,"調達の合計"],mof:[184.2,"本省の随意契約"],daj:[337.5,"随意契約（11か月分）"],mlit:[3529.87,"6地方整備局の契約"],maff_2023:[3574,"調達の合計"],meti:[970.02,"本省の契約"],fukkocho:[75.74,"公共調達"]},
   2024:{mhlw_2024:[2304,"調達の合計"],mof:[222,"本省の随意契約"],daj:[827.8,"随意契約"],maff_2024:[3146,"調達の合計"],meti:[801.85,"本省の契約"],fukkocho:[89.29,"公共調達"]},
-  2025:{mlit_r7_kanto:[17825.33,"地方整備局等の契約"],daj:[1599,"契約の合計"],soumu:[525.22,"本省の契約"],mhlw:[1724.22,"本省の契約"],mof:[655.78,"本省の契約"],maff_2025:[3404,"調達の合計"],meti:[716.98,"本省の契約"],fukkocho:[124.55,"公共調達"]},
+  2025:{mlit_r7_kanto:[17825.33,"地方整備局等の契約"],soumu:[525.22,"本省の契約"],mhlw:[1724.22,"本省の契約"],mof:[655.78,"本省の契約"],maff_2025:[3404,"調達の合計"],meti:[716.98,"本省の契約"],fukkocho:[124.55,"公共調達"]},
   2026:{fukkocho:[88.13,"当初予算の配分"]}
 };
 function ministryTotal(m){
@@ -3734,7 +3691,7 @@ MINISTRIES_2026=(AUTO.years["2026"]||[]).concat(MINISTRIES_2026.filter(function(
 (function(){ // 2025年度は、同じ省庁の古い集計を出さない。総務省・農林水産省は、以前の集計のほうが範囲が広いので残す
   var A=(AUTO.years["2025"]||[]).filter(function(m){return m.id!=="soumu"&&m.id!=="maff";}), O={}; if(!A.length) return;
   MINISTRIES_2025.forEach(function(m){O[m.id]=m;});
-  MINISTRIES_2025=[O.daj,O.soumu,O.maff_2025].filter(Boolean).concat(A);
+  MINISTRIES_2025=[O.soumu,O.maff_2025].filter(Boolean).concat(A);
 })();
 Object.keys(AUTO.years).forEach(function(y){
   var sel=document.getElementById("yearSel");
@@ -5676,25 +5633,25 @@ var CROSS_COMPANIES_R7 = {
        {name:"厚生労働省", oku:46.1, gyomu:"統計・LAN関連等"},
        {name:"財務省", oku:32.7, gyomu:"財務省行政情報化LAN¥29.01億・行政LAN端末¥2.44億等"}
      ], alert:true, note:"4省庁すべてで受注"},
-    {name:"株式会社NTTデータ", total_oku:360.6, ministry_count:2,
+    {name:"株式会社NTTデータ", total_oku:366.73, ministry_count:2,
      ministries:[
-       {name:"デジタル庁", oku:166.3, gyomu:"第二期政府共通プラットフォーム等"},
+       {name:"デジタル庁", oku:172.4, gyomu:"第二期政府共通プラットフォーム等"},
        {name:"財務省", oku:194.3, gyomu:"官庁会計システム（ADAMS）¥133.9億・運用保守¥33億等"}
      ], alert:true, note:"厚生労働省の分は合計を見直し中のため、入れていない"},
-    {name:"富士通株式会社", total_oku:322.63, ministry_count:4,
+    {name:"富士通株式会社", total_oku:322.95, ministry_count:4,
      ministries:[
-       {name:"デジタル庁", oku:32.2, gyomu:"GSS関連・東京センチュリーJV"},
+       {name:"デジタル庁", oku:32.5, gyomu:"GSS関連・東京センチュリーJV"},
        {name:"総務省", oku:16.8, gyomu:"総務省統計関連等"},
        {name:"厚生労働省", oku:74.2, gyomu:"厚労省システム¥74億等"},
        {name:"財務省", oku:199.5, gyomu:"予算編成支援システム8次¥80億・財務省理財局更改¥40億等26件"}
      ], alert:true, note:"4省庁すべてで受注"},
-    {name:"NTT東日本", total_oku:149.70, ministry_count:1,
-     ministries:[{name:"デジタル庁", oku:149.70, gyomu:"GSS関連¥145億等"}], alert:false, note:""},
-    {name:"KDDI株式会社", total_oku:144.50, ministry_count:2,
+    {name:"KDDI株式会社", total_oku:194.47, ministry_count:2,
      ministries:[
-       {name:"デジタル庁", oku:141.6, gyomu:"GSS関連¥141億等"},
+       {name:"デジタル庁", oku:191.6, gyomu:"GSS関連。みずほリースと共同の¥104億を含む"},
        {name:"財務省", oku:2.9, gyomu:"財務省理財局情報システム通信回線等6件"}
      ], alert:false, note:""},
+    {name:"NTT東日本", total_oku:149.70, ministry_count:1,
+     ministries:[{name:"デジタル庁", oku:149.70, gyomu:"GSS関連¥145億等"}], alert:false, note:""},
     {name:"アクセンチュア株式会社", total_oku:87.41, ministry_count:2,
      ministries:[
        {name:"デジタル庁", oku:39.7, gyomu:"GSS関連等"},
@@ -5710,9 +5667,9 @@ var CROSS_COMPANIES_R7 = {
     {name:"NECフィールディング株式会社", total_oku:67.60, ministry_count:1,
      ministries:[{name:"デジタル庁", oku:67.60, gyomu:"NEC子会社・GSS関連保守"}],
      alert:false, note:"NEC本体と合わせるとNEC関連¥765億"},
-    {name:"株式会社日立製作所", total_oku:54.01, ministry_count:2,
+    {name:"株式会社日立製作所", total_oku:54.28, ministry_count:2,
      ministries:[
-       {name:"デジタル庁", oku:20.0, gyomu:"GSS関連・JECC JV含む"},
+       {name:"デジタル庁", oku:20.3, gyomu:"GSS関連・JECC JV含む"},
        {name:"厚生労働省", oku:34.0, gyomu:"厚労省関連システム"}
      ], alert:false, note:""},
     {name:"日本アイ・ビー・エム株式会社", total_oku:39.82, ministry_count:1,
@@ -5722,14 +5679,14 @@ var CROSS_COMPANIES_R7 = {
     {name:"NEC関連グループ", total_oku:764.94,
      parts:[{n:"日本電気株式会社", oku:697.34}, {n:"NECフィールディング株式会社", oku:67.60}],
      note:"NEC本体（4省庁全部）+ NECフィールディング（デジタル庁向けの受注）。R7主要4省庁の17%。"},
-    {name:"NTTグループ", total_oku:510.3,
-     parts:[{n:"株式会社NTTデータ", oku:360.6}, {n:"NTT東日本", oku:149.70}],
+    {name:"NTTグループ", total_oku:516.43,
+     parts:[{n:"株式会社NTTデータ", oku:366.73}, {n:"NTT東日本", oku:149.70}],
      note:"NTTデータとNTT東日本。デジタル庁・財務省の分だけ（厚生労働省の分は見直し中）。"},
-    {name:"富士通グループ", total_oku:340.63,
-     parts:[{n:"富士通株式会社", oku:322.63}, {n:"富士通ネットワークソリューションズ", oku:18.00}],
+    {name:"富士通グループ", total_oku:340.95,
+     parts:[{n:"富士通株式会社", oku:322.95}, {n:"富士通ネットワークソリューションズ", oku:18.00}],
      note:"本体（4省庁すべてで受注）+ ネットワーク子会社。"}
   ],
-  totals: {ministries_total:4504, top4_it:1938.16, top4_pct:43.0, top7_it:2206.95, top7_pct:49.0}
+  totals: {ministries_total:4564, top4_it:1938.16, top4_pct:43.0, top7_it:2206.95, top7_pct:49.0}
 };
 
 function renderCrossCompanies() {
@@ -5744,7 +5701,7 @@ function renderCrossCompanies() {
   var h = '';
   h += '<div style="background:rgba(255,90,90,0.08);border:1px solid #c44;border-radius:8px;padding:20px 24px;margin-top:36px;">';
   h += '<h2 style="color:#ff8080;font-size:22px;margin:0 0 6px 0;">🏢 受注額の多い企業（R7主要4省庁・IT系）</h2>';
-  h += '<div style="color:#bbb;font-size:13px;margin-bottom:18px;line-height:1.6;">デジタル庁・総務省・厚生労働省・財務省の令和7年度の主な受注を、会社ごとに足したもの。東芝デジタルソリューションズなど、厚生労働省の合計を見直し中の会社は載せていません。<strong style="color:#ffcc66">金額は原本と再照合していない参考値です（2026年12月27日時点）。</strong></div>';
+  h += '<div style="color:#bbb;font-size:13px;margin-bottom:18px;line-height:1.6;">デジタル庁・総務省・厚生労働省・財務省の令和7年度の主な受注を、会社ごとに足したもの。東芝デジタルソリューションズなど、厚生労働省の合計を見直し中の会社は載せていません。<strong style="color:#ffcc66">デジタル庁の分は、2026年12月30日に1年分の公表資料と照らして直しました。ほかの金額は原本と再照合していない参考値です（2026年12月27日時点）。</strong></div>';
   
   h += '<h3 style="color:#ffcc66;font-size:15px;margin:20px 0 8px 0;">会社ごとの金額（多い順）</h3>';
   h += '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:760px;">';
@@ -6917,7 +6874,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=60-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=61-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
@@ -7009,7 +6966,7 @@ function open(o){ var X=$("deep"), my=++no; X.hidden=false; X.innerHTML='<p clas
     X.innerHTML='<button type="button" class="fc-x">× 閉じる</button><h2>'+nm+'</h2><div class="fc-s">'+YS.map(function(z){return '<button type="button" data-y="'+z+'" aria-pressed="'+(z===y)+'">'+z+'年度'+(z===2026?"（途中）":"")+'　'+C(F[z].length)+'件　<i>'+yen(sum(F[z]))+'</i></button>';}).join("")+'</div>'+
       (G.length===1?'<button type="button" class="fc-more" style="margin:12px 0" data-c="'+E(G[0].c.key)+'">📊 '+E(G[0].c[0])+' のまとめを見る<span style="font-weight:400">（役所ごと・月ごと・再就職）</span></button>':G.length>1?'<p class="fc-l">📊 会社を押すと、その会社のまとめ（役所ごと・月ごと・再就職）が出ます</p><div class="fc-c">'+G.slice(0,12).map(function(x){return '<button type="button" data-c="'+E(x.c.key)+'">'+E(x.c[0])+' <i>'+C(x.n)+'件</i></button>';}).join("")+'</div>':"")+
       (o.c&&R.length?'<div id="kc"></div><h2 style="font-size:16px">契約の一覧</h2><div id="kj"></div>':"")+(R.length?'<div id="dl"></div>':'<p class="fc-l">'+y+'年度には見つかりませんでした。会社名の一部だけにするか、「株式会社」を取って試してください。</p>')+
-      '<p class="fc-l">'+(J.length&&!o.c?"このうち"+C(J.length)+"件は共同で受けた契約で、金額は受けた会社全部の合計です。":"")+'探せるのは2025年度と2026年度です。2026年度は毎週更新する途中の数字です。2025年度は、デジタル庁、北海道防衛局、沖縄総合事務局、総務省の4〜11月分、農林水産省の特別会計の分などが入っていません。外務省と公正取引委員会は2026年度の分だけです。外務省は、大使館などの在外公館の分も入っていません。どちらの年度も、金融庁、観光庁、気象庁、海上保安庁、自衛隊の部隊が結んだ契約などは、まだ入っていません。</p>';
+      '<p class="fc-l">'+(J.length&&!o.c?"このうち"+C(J.length)+"件は共同で受けた契約で、金額は受けた会社全部の合計です。":"")+'探せるのは2025年度と2026年度です。2026年度は毎週更新する途中の数字です。2025年度は、北海道防衛局、沖縄総合事務局、総務省の4〜11月分、農林水産省の特別会計の分などが入っていません。外務省と公正取引委員会は2026年度の分だけです。外務省は、大使館などの在外公館の分も入っていません。どちらの年度も、金融庁、観光庁、気象庁、海上保安庁、自衛隊の部隊が結んだ契約などは、まだ入っていません。</p>';
     if(R.length) cards($("dl"),d,R); if(o.c&&R.length) { var red=function(Q){cards($("dl"),d,Q); tab(0);}, KJ=$("kj"), jn=NM(F[y][0]?d.co[F[y][0][1]][0]:""), JV=jn.length<3?[]:d.r.filter(function(r){var c=d.co[r[1]];return c[2]&&NM(c[0]).indexOf(jn)>=0;}), tab=function(n){[].forEach.call(KJ.querySelectorAll("button"),function(b,i){b.setAttribute("aria-pressed",i===n);});};
       // 共同で受けた契約：相手の名前の中に、この会社の名前が出てくるもの。金額は受けた会社全部の合計なので、会社の合計には足さない
       KJ.innerHTML=JV.length?'<div class="fc-s"><button type="button" aria-pressed="true">1社で受けた契約　'+C(R.length)+'件　<i>'+yen(sum(R))+'</i></button><button type="button" aria-pressed="false">共同で受けた契約　'+C(JV.length)+'件　<i>'+yen(sum(JV))+'</i></button></div><p class="fc-l">共同で受けた契約の金額は、受けた会社全部の合計です。この会社の取り分は公表されていないため、上のグラフと合計には入れていません。相手の名前の中に、この会社の名前が書かれているものだけを集めました。</p>':'<p class="fc-l">この会社が1社で受けた契約だけです。ほかの会社と共同で受けた契約は、'+y+'年度には名前で見つかりませんでした。</p>';
