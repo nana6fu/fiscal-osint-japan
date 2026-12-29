@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新しい特別会計2.9兆円は、まず誰に渡るのか | Fiscal OSINT Japan</title>
+<meta name="description" content="2027年度予算案で新設される「危機管理投資・成長投資特別会計（仮称）」。2兆8,709億円がどこから来て、どの省を通り、最初に誰に渡るのかを、公表された事業資料の図から集計した。国の借金の数字にどう出るかも整理する。">
+<meta property="og:title" content="新しい特別会計2.9兆円は、まず誰に渡るのか">
+<meta property="og:description" content="2027年度予算案で新設される「危機管理投資・成長投資特別会計（仮称）」。2兆8,709億円がどこから来て、どの省を通り、最初に誰に渡るのかを、公表された事業資料の図から集計した。国の借金の数字にどう出るかも整理する。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nana6fu.github.io/fiscal-osint-japan/articles/shin-tokkai.html">
+<meta property="og:image" content="https://nana6fu.github.io/fiscal-osint-japan/articles/img/shin-tokkai.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="https://nana6fu.github.io/fiscal-osint-japan/articles/shin-tokkai.html">
+<link rel="alternate" hreflang="en" href="https://nana6fu.github.io/fiscal-osint-japan/articles/en/shin-tokkai.html">
+<link rel="canonical" href="https://nana6fu.github.io/fiscal-osint-japan/articles/shin-tokkai.html">
+<style>
+:root{--bg:#0a0e1a;--card:#0f1729;--card2:#141d35;--accent:#4ade80;--accent2:#fbbf24;--accent3:#ef4444;--text:#e0e0e0;--muted:#888;--border:#2a2f3e;--link:#60a5fa;}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;line-height:1.85;margin:0;padding:0;font-size:16px;}
+.container{max-width:820px;margin:0 auto;padding:24px 20px 80px;}
+header{padding:20px 0 16px;border-bottom:1px solid var(--border);margin-bottom:32px;}
+header .breadcrumb{font-size:12px;color:var(--muted);margin-bottom:8px;}
+header .breadcrumb a{color:var(--link);text-decoration:none;}
+header .lang-switch{float:right;font-size:12px;color:var(--muted);}
+header .lang-switch a{color:var(--link);text-decoration:none;margin-left:8px;}
+header h1{font-size:26px;font-weight:700;line-height:1.45;margin:16px 0 12px;color:#fff;}
+header .sub{font-size:13px;color:var(--muted);margin-bottom:10px;}
+header .series-badge{display:inline-block;background:#1a3a5a;color:#60a5fa;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;margin-right:8px;}
+header .meta{font-size:12px;color:var(--muted);}
+h2{font-size:22px;font-weight:700;color:#fff;margin:48px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--accent);scroll-margin-top:20px;}
+h3{font-size:18px;font-weight:600;color:var(--accent2);margin:32px 0 12px;}
+h4{font-size:16px;font-weight:600;color:#fff;margin:24px 0 8px;}
+p{margin:0 0 16px;}
+a{color:var(--link);}
+a:hover{text-decoration:underline;}
+.lead{font-size:17px;line-height:1.9;color:#ddd;margin:0 0 24px;padding:16px 20px;background:linear-gradient(135deg,#0d1f2d 0%,#1a2a1a 100%);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;}
+.source-box{background:#0d1729;border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:18px 0;font-size:13px;}
+.source-box .label{color:var(--accent);font-weight:600;font-size:12px;margin-bottom:6px;display:block;}
+.source-box a{display:inline-block;margin-top:4px;font-size:12px;word-break:break-all;}
+.fact-box{background:#1a1410;border-left:4px solid var(--accent2);border-radius:0 6px 6px 0;padding:14px 18px;margin:18px 0;font-size:14px;}
+.fact-box strong{color:var(--accent2);}
+.warning-box{background:#1a1010;border-left:4px solid var(--accent3);border-radius:0 6px 6px 0;padding:14px 18px;margin:18px 0;font-size:14px;}
+.warning-box strong{color:var(--accent3);}
+.quote{background:#0d1729;border-left:4px solid var(--muted);padding:12px 18px;margin:16px 0;font-style:normal;color:#bbb;font-size:14px;}
+.quote .attribution{display:block;font-size:12px;color:var(--muted);margin-top:8px;text-align:right;}
+.bs-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:13px;background:#0d1729;border-radius:6px;overflow:hidden;}
+.bs-table th{background:#1a2a4a;color:#fff;padding:10px 12px;text-align:left;font-weight:600;border-bottom:2px solid var(--accent);}
+.bs-table td{padding:10px 12px;border-bottom:1px solid var(--border);}
+.bs-table .num{text-align:right;font-family:Menlo,Monaco,monospace;}
+.bs-table tr:last-child td{border-bottom:none;}
+.bs-table tr.total td{background:#1a2a3a;font-weight:600;}
+.cap{font-size:11px;color:var(--muted);margin-top:4px;}
+.score-A{color:#22c55e;font-weight:700;}
+.score-B{color:#84cc16;font-weight:700;}
+.score-C{color:#eab308;font-weight:700;}
+.score-D{color:#f97316;font-weight:700;}
+.score-E{color:#ef4444;font-weight:700;}
+.score-F{color:#991b1b;font-weight:700;}
+.toc{background:#0d1729;border:1px solid var(--border);border-radius:6px;padding:18px 24px;margin:24px 0 40px;font-size:14px;}
+.toc h3{margin:0 0 12px;font-size:14px;color:var(--accent);border:none;}
+.toc ol{margin:0;padding-left:20px;color:#bbb;}
+.toc li{margin:4px 0;}
+.toc a{color:#bbb;text-decoration:none;}
+.toc a:hover{color:var(--link);}
+.divider{border-top:1px dashed var(--border);margin:40px 0;}
+.author-note{background:linear-gradient(135deg,#1a1410 0%,#0d1729 100%);border:1px solid var(--accent2);border-radius:6px;padding:16px 20px;margin:32px 0;font-size:13px;color:#ddd;}
+.author-note strong{color:var(--accent2);}
+.layer-box{background:#0d1729;border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin:14px 0;}
+.layer-box h4{margin:0 0 8px;color:#fff;font-size:15px;}
+.layer-box .num-big{font-size:18px;font-weight:700;color:var(--accent2);}
+.layer-box .pm{font-size:14px;color:var(--accent3);}
+footer{border-top:1px solid var(--border);margin-top:60px;padding:24px 0;font-size:12px;color:var(--muted);text-align:center;}
+footer a{color:var(--link);}
+.ai-block{background:linear-gradient(135deg,#0d1f2d 0%,#1a2a1a 100%);border:1px solid var(--accent);border-radius:8px;padding:18px 20px;margin:24px 0;}
+.ai-block h4{color:var(--accent);margin:0 0 10px;font-size:14px;}
+.ai-block .ai-btn{display:inline-block;background:#1a3a2a;color:var(--accent);border:1px solid var(--accent);padding:8px 14px;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer;margin:4px;font-family:inherit;transition:all .15s;}
+.ai-block .ai-btn:hover{background:#2a5a3a;}
+.ai-result{display:none;background:#0a0e1a;border-radius:6px;padding:16px 18px;margin-top:12px;font-size:13px;line-height:1.8;white-space:pre-wrap;}
+.ai-result.show{display:block;}
+.ai-result .ai-title{color:var(--accent);font-size:13px;font-weight:600;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.ai-loading{color:var(--muted);font-size:12px;}
+@media (max-width:600px){
+  .container{padding:16px 14px 60px;}
+  header h1{font-size:21px;}
+  h2{font-size:19px;}
+  h3{font-size:16px;}
+  .bs-table{font-size:12px;}
+  .bs-table th,.bs-table td{padding:8px 6px;}
+}
+.tbl{overflow-x:auto;}details{margin:20px 0;}summary{cursor:pointer;color:var(--link);}.bs-table td{vertical-align:top;}ul{padding-left:22px;}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="breadcrumb"><a href="../index.html">← Fiscal OSINT Japan</a> / <a href="./index.html">記事一覧</a> / <a href="en/shin-tokkai.html">English</a></div>
+<h1>新しい特別会計2.9兆円は、まず誰に渡るのか<br>— 事業費の少なくとも64%は独立行政法人や政府系の機関へ。NEDOには少なくとも7,231億円</h1>
+<div class="sub">12月25日に決まった予算案の事業資料を、1枚ずつ読んで集計した。</div>
+<div class="meta"><span class="series-badge">📚 シリーズ「日本の財政の真実」第7号</span>2026年12月29日 公開 / 約4,900字 / 推定読了時間 8分</div>
+</header>
+
+<div class="lead">
+<p>政府は2026年12月25日に決めた2027年度予算案で、新しい特別会計を設けることにした。名前は「危機管理投資・成長投資特別会計（仮称）」。AI、半導体、重要鉱物、薬など、経済安全保障で重要とされる分野に使う。初年度は2兆8,709億円、5年間では20兆円程度を見込む（<a href="https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/pdf/jgs_plan2026.pdf#page=3" target="_blank" rel="noopener">日本成長戦略実行計画、PDF3ページ</a>）。</p>
+<p><strong>内閣府が公表した事業資料の図を集計すると、少なくとも事業費の64%にあたる1兆8,144億円は、最初に独立行政法人や政府系の機関へ渡る。最も多いのは、経済産業省が所管するNEDO（新エネルギー・産業技術総合開発機構）で、少なくとも7,231億円になる。その先でどの企業が受け取るかは、事業の資料には書かれていない。</strong></p>
+<p style="margin:0">設置には法律の改正が必要で、政府は次の通常国会に法案を出すことを目指している（<a href="https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/pdf/sankou3.pdf" target="_blank" rel="noopener">法案の一覧</a>）。この記事は、特別会計を作ることの賛否は扱わない。不正を示すものでもない。</p>
+</div>
+<div class="toc"><h3>目次</h3><ol><li><a href="#chap1">お金はどこから来るのか</a></li><li><a href="#chap2">どの省の、どんな事業に使うのか</a></li><li><a href="#chap3">最初に受け取るのは誰か</a></li><li><a href="#chap4">国の借金の数字には、出る表と出ない表がある</a></li><li><a href="#chap5">国会と審議会で出ている論点</a></li><li><a href="#chap6">この先、お金の行き先をどう追うか</a></li><li><a href="#chap7">言えることと言えないこと</a></li></ol></div>
+
+<h2 id="chap1">1. お金はどこから来るのか</h2>
+<div class="tbl"><table class="bs-table"><tr><th>2027年度の収入</th><th>金額</th><th>割合</th></tr>
+<tr><td>国債（つなぎ国債）</td><td class="num">1兆9,144億円</td><td class="num">67%</td></tr>
+<tr><td>一般会計から<br><span class="cap">うち日本銀行からの納付金 9,535億円、とん税 30億円</span></td><td class="num">9,565億円</td><td class="num">33%</td></tr>
+<tr class="total"><td>合計</td><td class="num">2兆8,709億円</td><td class="num">100%</td></tr></table></div>
+<p class="cap">とん税は、外国貿易のために港に入る船にかかる税。支出は、事業費2兆8,322億円、国債の返済などを扱う会計への繰り入れ286億円、予備費100億円など。出典：<a href="https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/19.pdf#page=15" target="_blank" rel="noopener">財務省 防衛、安全保障政策係予算（PDF15ページ）</a>。</p>
+<p>つなぎ国債は、返すためのお金の出どころをあらかじめ決めて発行する国債のことだ。今回は、日本銀行が持つETF（上場投資信託）を、これまでより速く売って増える利益などを返済に充てる。日銀は2027年1月から、売る額を帳簿上の値段で年3,300億円程度から8,600億円程度に増やす。それでも売り終わるまでに約43年かかる（<a href="https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261030c.pdf" target="_blank" rel="noopener">日本銀行、2026年10月の決定</a>）。</p>
+<p>入ってくるのは少しずつで、使うのは先になる。<strong>仮に日銀の納付金が毎年9,535億円のまま変わらないとすると、5年で約4.8兆円。20兆円との差の約15兆円を同じ額で返すと、利子を除いても約16年かかる。</strong>これは本サイトの単純な計算で、政府の見通しではない。実際の額は株価などで変わる。確認した資料に、返し終える期限は書かれていなかった。</p>
+
+<h2 id="chap2">2. どの省の、どんな事業に使うのか</h2>
+<div class="tbl"><table class="bs-table"><tr><th>事業を行う省</th><th>金額</th><th>割合</th></tr><tr><td>経済産業省</td><td class="num">1兆9,211億円</td><td class="num">68%</td></tr><tr><td>文部科学省</td><td class="num">2,229億円</td><td class="num">8%</td></tr><tr><td>厚生労働省</td><td class="num">2,082億円</td><td class="num">7%</td></tr><tr><td>内閣官房・内閣府</td><td class="num">2,033億円</td><td class="num">7%</td></tr><tr><td>総務省</td><td class="num">1,758億円</td><td class="num">6%</td></tr><tr><td>財務省</td><td class="num">400億円</td><td class="num">1%</td></tr><tr><td>国土交通省</td><td class="num">273億円</td><td class="num">1%</td></tr><tr><td>環境省・外務省・農林水産省</td><td class="num">335億円</td><td class="num">1%</td></tr><tr class="total"><td>合計</td><td class="num">2兆8,322億円</td><td class="num">100%</td></tr></table></div>
+<p class="cap">事業ごとの資料の金額を足したもの。端数を丸める前の合計は、公式の事業費と一致する。表の数字だけを足すと、丸めのため1億円ずれる。出典：<a href="https://www.cao.go.jp/yosan/jigyou/r09/kikiseityou02_r09.pdf" target="_blank" rel="noopener">内閣府 予算案の概要</a>、<a href="https://www.cao.go.jp/yosan/yosan.html" target="_blank" rel="noopener">省ごとの事業資料</a>。</p>
+<p>約3分の2が経済産業省の事業である。金額の大きい11事業は次のとおり。上の5事業だけで、事業費の47%を占める。</p>
+<div class="tbl"><table class="bs-table"><tr><th>事業</th><th>金額</th><th>最初の受け取り手</th></tr><tr><td>AIロボット向けの基盤モデルの開発<br><span class="cap">経産</span></td><td class="num">4,390億円</td><td>NEDO</td></tr><tr><td>重要鉱物の鉱山や製錬への出資<br><span class="cap">経産</span></td><td class="num">3,350億円</td><td>JOGMEC</td></tr><tr><td>AIロボットの開発・量産・導入<br><span class="cap">経産</span></td><td class="num">2,619億円</td><td>NEDOと民間事業者</td></tr><tr><td>半導体の供給網の強化<br><span class="cap">経産</span></td><td class="num">1,729億円</td><td>NEDO</td></tr><tr><td>先端半導体の国内工場<br><span class="cap">経産</span></td><td class="num">1,112億円</td><td>NEDO</td></tr><tr><td>AIロボットの中核拠点<br><span class="cap">経産</span></td><td class="num">985億円</td><td>産業技術総合研究所</td></tr><tr><td>量子コンピュータの産業化<br><span class="cap">経産</span></td><td class="num">949億円</td><td>NEDOと産業技術総合研究所</td></tr><tr><td>防衛・民生両用品の生産設備<br><span class="cap">経産</span></td><td class="num">850億円</td><td>独法等（名前なし）</td></tr><tr><td>航空・宇宙の研究開発<br><span class="cap">文科</span></td><td class="num">774億円</td><td>JAXA</td></tr><tr><td>情報収集衛星の強化<br><span class="cap">内閣官房</span></td><td class="num">767億円</td><td>記載なし</td></tr><tr><td>ワクチンの国内生産の維持<br><span class="cap">厚労</span></td><td class="num">672億円</td><td>製造販売業者等</td></tr></table></div>
+<p class="cap">事業名は短く言いかえた。出典：<a href="https://www.cao.go.jp/yosan/keisann/r09/kikiseityou11_r09.pdf" target="_blank" rel="noopener">経済産業省</a>、<a href="https://www.cao.go.jp/yosan/monnka/r09/kikiseityou08_r09.pdf" target="_blank" rel="noopener">文部科学省</a>、<a href="https://www.cao.go.jp/yosan/kourou/r09/kikiseityou09_r09.pdf" target="_blank" rel="noopener">厚生労働省</a>の事業資料ほか。</p>
+
+<h2 id="chap3">3. 最初に受け取るのは誰か</h2>
+<p>事業資料の多くには、国からお金が誰に渡り、次に誰へ行くかを示す図や説明がある。1事業100億円以上の45事業（事業費の95%）について1枚ずつ確認し、<strong>国から最初に受け取る相手</strong>で分けた。</p>
+<svg viewBox="0 0 720 196" role="img" aria-label="事業費2兆8,322億円の最初の受け取り手。独立行政法人や政府系の機関1兆8,144億円、民間企業・団体3,597億円、機関と民間の両方3,125億円、図に相手が書かれていない2,014億円、100億円未満（分類せず）1,442億円" style="width:100%;height:auto;background:#0d1729;border-radius:6px"><text x="222" y="30" fill="#ddd" font-size="14" text-anchor="end">独立行政法人や政府系の機関</text><rect x="234" y="14" width="280.0" height="24" rx="2" fill="#fbbf24"/><text x="522.0" y="31" fill="#fff" font-size="14">1兆8,144億円（64%）</text><text x="222" y="66" fill="#ddd" font-size="14" text-anchor="end">民間企業・団体</text><rect x="234" y="50" width="55.5" height="24" rx="2" fill="#60a5fa"/><text x="297.5" y="67" fill="#fff" font-size="14">3,597億円（13%）</text><text x="222" y="102" fill="#ddd" font-size="14" text-anchor="end">機関と民間の両方</text><rect x="234" y="86" width="48.2" height="24" rx="2" fill="#34d399"/><text x="290.2" y="103" fill="#fff" font-size="14">3,125億円（11%）</text><text x="222" y="138" fill="#ddd" font-size="14" text-anchor="end">図に相手が書かれていない</text><rect x="234" y="122" width="31.1" height="24" rx="2" fill="#94a3b8"/><text x="273.1" y="139" fill="#fff" font-size="14">2,014億円（7%）</text><text x="222" y="174" fill="#ddd" font-size="14" text-anchor="end">100億円未満（分類せず）</text><rect x="234" y="158" width="22.3" height="24" rx="2" fill="#64748b"/><text x="264.3" y="175" fill="#fff" font-size="14">1,442億円（5%）</text></svg>
+<p class="cap">事業費2兆8,322億円の内訳。本サイトの集計。「機関と民間の両方」は、内訳の金額が書かれていないため分けていない。四捨五入のため、割合の合計は100%にならないことがある。</p>
+<p>「独立行政法人や政府系の機関」の1兆8,144億円を、相手ごとに分けると次のようになる。</p>
+<div class="tbl"><table class="bs-table"><tr><th>最初の受け取り手</th><th>金額</th><th>主な使い道</th></tr>
+<tr><td><strong>NEDO</strong><br><span class="cap">新エネルギー・産業技術総合開発機構</span></td><td class="num">7,231億円</td><td>AIの基盤モデル、半導体</td></tr>
+<tr><td><strong>JOGMEC</strong><br><span class="cap">エネルギー・金属鉱物資源機構</span></td><td class="num">3,697億円</td><td>重要鉱物への出資、備蓄</td></tr>
+<tr><td>産業技術総合研究所</td><td class="num">985億円</td><td>AIロボットの拠点</td></tr>
+<tr><td>NEDOと産業技術総合研究所</td><td class="num">949億円</td><td>量子コンピュータ（内訳の記載なし）</td></tr>
+<tr><td>国際協力銀行（JBIC）</td><td class="num">800億円</td><td>海外の事業への出資など</td></tr>
+<tr><td>JAXA（宇宙航空研究開発機構）</td><td class="num">774億円</td><td>ロケット、衛星、月面探査</td></tr>
+<tr><td>医薬基盤・健康・栄養研究所</td><td class="num">514億円</td><td>抗菌薬の原料の国産化</td></tr>
+<tr><td>JST（科学技術振興機構）</td><td class="num">490億円</td><td>経済安全保障の重要技術</td></tr>
+<tr><td>NICT（情報通信研究機構）</td><td class="num">361億円</td><td>次世代通信、量子暗号</td></tr>
+<tr><td>AMED（日本医療研究開発機構）</td><td class="num">100億円</td><td>医療機器の新興企業</td></tr>
+<tr><td>「独法等」「研究開発法人等」<br><span class="cap">名前の記載なし</span></td><td class="num">2,243億円</td><td>防衛・民生両用の製品や技術、重要技術</td></tr>
+<tr class="total"><td>合計</td><td class="num">1兆8,144億円</td><td></td></tr></table></div>
+<p>NEDOはこのほか、AIロボットの2,619億円の一部も受け取る。</p>
+<p>資料の図では、NEDOなどの機関から先は「民間企業等」とあり、補助や委託の形でお金が渡る。会社の名前は書かれていない。つまり、<strong>今回の事業資料で分かるのは「どの機関に渡すか」までで、「どの企業に渡るか」はその次の段階になる</strong>。産業技術総合研究所のように、機関が自分で使う事業もある。</p>
+<p>もう一つの特徴は、出資の多さである。重要鉱物（3,350億円）、国際協力銀行（800億円）、新興企業への出資（500億円）を合わせると4,650億円になる。いずれも資料の図で、国からの矢印に「出資」と書かれている（<a href="https://www.cao.go.jp/yosan/keisann/r09/kikiseityou11_r09.pdf" target="_blank" rel="noopener">経済産業省</a>、<a href="https://www.cao.go.jp/yosan/zaimu/r09/kikiseityou07_r09.pdf" target="_blank" rel="noopener">財務省</a>）。補助金と違い、事業がうまくいけば戻ってくる可能性があり、失敗すれば損になる。</p>
+
+<h2 id="chap4">4. 国の借金の数字には、出る表と出ない表がある</h2>
+<p>「国の借金に入らない」と言われることがあるが、正確には、<strong>表によって違う</strong>。</p>
+<div class="tbl"><table class="bs-table"><tr><th>数字</th><th>新しい国債（1兆9,144億円）</th></tr>
+<tr><td>一般会計の新規国債 39兆5,120億円</td><td>入らない（別の行に書かれる）</td></tr>
+<tr><td>国債の発行総額 189兆270億円</td><td><strong>入る</strong></td></tr>
+<tr><td>普通国債の残高 2027年度末 1,176.5兆円</td><td><strong>入る</strong>（除いた数字も併記）</td></tr>
+<tr><td>政府が目標の評価に使う、債務残高のGDP比や基礎的財政収支</td><td>除いて示す</td></tr></table></div>
+<p class="cap">出典：<a href="https://www.mof.go.jp/jgbs/issuance_plan/fy2027/issuanceplan261225.pdf" target="_blank" rel="noopener">令和9年度国債発行予定額</a>、<a href="https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/04.pdf#page=14" target="_blank" rel="noopener">我が国の財政事情（PDF14ページ）</a>、<a href="https://www5.cao.go.jp/keizai1/yokihoushin/r9_yosanhensei.pdf#page=4" target="_blank" rel="noopener">令和9年度予算編成の基本方針（PDF4ページ、脚注17）</a>。</p>
+<p>財務省の表では、2027年度末の普通国債の残高はGDPの160.9%である。復興債やGXの国債など、同じ種類の国債をすべて除くと158.7%になる。差は約16兆円で、今回の1.9兆円はその一部だ。別枠にする扱いは今回が初めてではなく、GXや半導体・AIの国債でも行われている。</p>
+
+<h2 id="chap5">5. 国会と審議会で出ている論点</h2>
+<div class="fact-box"><strong>政府の説明</strong><br>先に資金を用意し、何年も続けて支援すると約束することで、企業が見通しを立てやすくなり、民間の投資を呼び込める（<a href="https://kokkai.ndl.go.jp/txt/122215392X00220261113/46" target="_blank" rel="noopener">高市首相、2026年11月13日</a>）。返すお金の出どころは複数年度で確保するため、財政の指標からは、使う額と財源の両方を除く（<a href="https://kokkai.ndl.go.jp/txt/122215254X00520261111/13" target="_blank" rel="noopener">同、11月11日</a>）。</div>
+<div class="fact-box"><strong>国会での指摘（野党の2議員）</strong><br>日銀の納付金は、本来なら一般会計に入って政策の費用や国債の返済に使われるもので、指標から除けば国の借金が見えにくくなる（<a href="https://kokkai.ndl.go.jp/txt/122215392X00320261116/132" target="_blank" rel="noopener">柴愼一議員、11月16日</a>）。株価で大きく変わる売却益は、返済の財源として確実とは言いにくい（<a href="https://kokkai.ndl.go.jp/txt/122214370X00320261119/20" target="_blank" rel="noopener">森ゆうこ議員、11月19日</a>）。</div>
+<div class="fact-box"><strong>財務相の諮問機関（財政制度等審議会）</strong><br>つなぎ国債は、返す財源が決まっている点で特例国債（赤字国債）などと違う。ただ市場では同じ国債として区別なく取引されているので、つなぎ国債を含む指標もあわせて確認することが重要だ（<a href="https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_fiscal_system/report/zaiseia20261120/01.pdf#page=22" target="_blank" rel="noopener">11月20日の建議、PDF22ページ</a>）。</div>
+
+<h2 id="chap6">6. この先、お金の行き先をどう追うか</h2>
+<p>本サイトは、国の役所が公表した契約の一覧を集めている。2025年度と2026年度（途中まで）で約8.1万件ある。ところが、今回いちばん多く受け取るNEDOは、その中に契約の相手として1件も出てこない。資料の図では、NEDOへのお金は契約の代金ではなく、交付金や補助金とされている。<strong>少なくともNEDOに渡る分（事業費の約4分の1）は、国の契約の一覧を見ても出てこない</strong>ことになる。</p>
+<p>一方で、契約として出てくる事業もある。海底の鉱物資源の調査は、2025年度も2026年度も、経済産業省が随意契約でJOGMECに委託した。金額は88.5億円と95億円だった。新しい特別会計には、名前がほぼ同じ事業が126億円で入っている。資料では相手は「民間企業等」とだけ書かれ、2027年度に誰が受けるかは分からない。</p>
+<p>行き先を知るには、契約の一覧に加えて、各機関が発表する採択の結果や、基金の公表資料を見る必要がある。</p>
+
+<h2 id="chap7">7. 言えることと言えないこと</h2>
+<div class="fact-box"><strong>公式資料で確認できること</strong><ul style="margin:8px 0 0"><li>初年度は2兆8,709億円。収入の67%が国債、33%が一般会計から</li><li>事業費の約3分の2は経済産業省の事業</li><li>100億円以上の事業を図で分けると、少なくとも1兆8,144億円がまず独立行政法人や政府系の機関に渡る</li><li>新しい国債は、発行総額と普通国債の残高には入り、政府が目標の評価に使う指標からは除かれる</li></ul></div>
+<div class="warning-box"><strong>分からないこと</strong><ul style="margin:8px 0 0"><li>最後にどの企業が、いくら受け取るか</li><li>国債をいつまでに返し終えるか、ETFの利益が足りないときにどうするか</li><li>5年間の20兆円程度を、どの事業にいくら使うか</li><li>投資の効果がどれだけ出るか</li></ul></div>
+<p>予算案と法案の審議は、2027年の通常国会で行われる見通しだ。金額や名前は変わることがある。</p>
+
+<h2>集計方法と出典</h2>
+<ul><li>内閣府のサイトに載っている省ごとの事業資料（全10省庁分）から、事業ごとの金額を読み取った。合計は、公式の事業費2兆8,322億円と一致した</li><li>「最初の受け取り手」は、資料の図や「事業主体」の欄で、国のすぐ次に書かれている相手。機関の中で使うのか、さらに企業へ渡すのかは区別していない</li><li>「政府系の機関」は国際協力銀行。「独法等」「研究開発法人等」とだけ書かれた事業（合わせて2,243億円）も、この分類に入れた</li><li>図に相手が書かれていない事業（情報収集衛星、国際核融合実験炉の機器など）は、推測で分けていない</li><li>金額は億円単位の公表の数字。四捨五入のため、足した数字が合計と少しずれることがある</li></ul>
+<div class="author-note"><strong>AIの利用と訂正について</strong><br>資料の収集、図の読み取り、計算、下書きにはAI（Claude）を使い、数字は公式の原本のPDFで確かめた。原稿は別のAI（DeepSeek）に査読させた。誤りの指摘は<a href="https://x.com/FiscalOSINT_JP" target="_blank" rel="noopener">X（@FiscalOSINT_JP）</a>で受け付け、訂正した場合は履歴を残す。</div>
+<footer><p>Fiscal OSINT Japan / シリーズ「日本の財政の真実」第7号</p>
+<p>2026年12月29日 公開 / 編集：Saito（SN0W8ALL LLC）</p><p><a href="../index.html">トップに戻る</a> / <a href="./index.html">記事一覧</a></p></footer>
+</div>
+</body>
+</html>
