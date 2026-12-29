@@ -1103,16 +1103,16 @@ body { padding-top: var(--nav-h,110px) !important; }
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
-      <span class="nt-ver">v57 / 2026.12.29</span>
+      <span class="nt-ver">v58 / 2026.12.29</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
     <a href="#nav-ministries" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">📋 省庁別</a>
+    <a href="dantai/" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">🏛 財団・社団</a>
     <a href="#nav-discretionary" style="color:#ffd700;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#2a2510;border:1px solid #ffd700;white-space:nowrap;font-weight:600;transition:all .15s;">随契の割合</a>
     <a href="#nav-defense" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">👥 OB再就職</a>
     <a href="#nav-companies" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">🏢 受注上位企業</a>
     <a href="#nav-ob" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">📈 再就職先と受注額</a>
-    <a href="dantai/" style="color:#c9d1d9;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a1f2e;border:1px solid #30363d;white-space:nowrap;transition:all .15s;">🏛 財団・社団</a>
     <a href="articles/" style="color:#4a8aff;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;transition:all .15s;">📝 記事</a>
     <a href="articles/en/index.html" style="color:#86efac;text-decoration:none;font-size:12px;padding:5px 10px;border-radius:4px;background:#0d3a1f;border:1px solid #4ade80;white-space:nowrap;transition:all .15s;">🌐 EN</a>
     <a href="us-investment.html" style="color:#4a8aff;font-size:12px;padding:5px 10px;border-radius:4px;background:#1a3a5a;border:1px solid #4a8aff;white-space:nowrap;text-decoration:none;transition:all .15s;">→ 80兆対米投資</a>
@@ -6894,7 +6894,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=57-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=58-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
