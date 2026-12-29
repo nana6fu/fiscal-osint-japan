@@ -19,13 +19,14 @@ SRC = {
   "clb": ("内閣法制局", "https://www.clb.go.jp/news/procurement/disclosure/"),
   "fukko": ("復興庁", "https://www.reconstruction.go.jp/topics/post_39.html"),
   "moj": ("法務省", "https://www.moj.go.jp/kaikei/bunsho/kaikei03_00194.html"),
+  "jftc": ("公正取引委員会", "https://www.jftc.go.jp/soshiki/tyoutatsu/tekiseika.html"),   # 外務省と同じく、人が保存する。1年分がたまっていく一覧が2つ
   "mofa": ("外務省", "https://www.mofa.go.jp/mofaj/annai/shocho/chotatsu/index.html"),   # 自動の取得を断っているサイトなので、人がブラウザで保存したファイルを data/auto/raw/mofa に置く
   "mhon": ("国土交通省 本省", "https://www.mlit.go.jp/page/kanbo05_hy_000673.html"),
 }
 MLIT = {"kaikei": "page/kanbo05_hy_000833.html", "sogo": "sogoseisaku/sosei_tk_000015.html", "kokudo": "kokudoseisaku/kokudoseisaku_tk1_000059.html", "tochi": "totikensangyo/totikensangyo_tk1_000012.html", "toshi": "appli/toshi_fr1_000019.html", "mizu": "mizukokudo/river/mizukokudo03_fr_000010.html",
         "mizsei": "mizukokudo/mizsei/mizukokudo_mizsei_tk1_000052.html", "road": "road/road_fr4_000037.html", "house": "jutakukentiku/house/jutakukentiku_house_tk1_000010.html", "jidosha": "jidosha/jidosha_fr1_000062.html", "kowan": "kowan/kowan_fr1_000082.html", "koku": "koku/koku_tk1_000033.html"}   # 国交省の本省は、局ごとに別のページで、1年分を1つのファイルにまとめて公表している
 BYMONTH = {"naik", "atla", "court", "moj", "mofa"}
-MANUAL = {"mofa": "2026年12月28日"}   # 自動では取りに行かない役所と、ファイルを受け取った日。新しい月を足したら、ここと下の SC の日付も直す
+MANUAL = {"mofa": "2026年12月28日", "jftc": "2026年12月29日"}   # 自動では取りに行かない役所と、ファイルを受け取った日。新しい月を足したら、ここと下の SC の日付も直す
 _COM = "国の行為を秘密にする必要がある契約や、金額の小さい契約は、もともと公表の対象になっていない。契約したあとで変わった金額は、別に載っているものを除き反映していない。"
 SC = {
   "cao": "内閣府と内閣官房の本府・本庁の分（内閣衛星情報センター、日本学術会議、食品安全委員会などを含む）。沖縄総合事務局の分は入っていない。月は契約日で分けた。",
@@ -37,6 +38,7 @@ SC = {
   "clb": "内閣法制局の分。契約の数が少ない小さな役所で、公表されているのは物品・役務だけ。月は契約日で分けた。",
   "fukko": "復興庁が直接結んだ物品・役務の契約の分。補助金と、復興の予算のうちほかの省庁が使った分は入っていない。予定価格は公表されていない。月は契約日で分けた。",
   "moj": "法務省の本省と、全国の法務局、検察庁、刑務所・少年院、保護観察所、出入国在留管理局、公安調査庁などの分。同じページにある「公益法人に対する支出」の一覧は、この一覧と同じ契約の抜き出しなので、足していない。ほかの省庁と共同で調達した契約は、法務省の分として書かれている金額だけを入れた。電話・水道・ガスなどの長期継続契約で、契約日も金額も書かれていないものは入れていない。",
+  "jftc": "公正取引委員会が公表している物品・役務などの契約の一覧から集計した。公共工事の一覧は入っていない。契約日が2026年10月15日までのもの。競争入札の一覧には、予定価格と落札率が書かれていない。公募で何社とも結んだ契約（会議室、タクシー）は、会社ごとに1件と数えた。金額の分からない契約のうち7件は、備考に「調達予定総額」（合わせて9,827万円）が書かれているが、契約した金額ではないため合計に入れていない。清掃の2件の金額は、公表資料に「4官署合計」とあり、公正取引委員会だけの額は分からない。書かれた額のまま合計に入れた。公正取引委員会のサイトは自動での取得ができないため、2026年12月29日に人が保存したファイルで集計していて、毎週の自動更新の対象ではない。",
   "mofa": "外務省の本省が結んだ分。大使館や総領事館などの在外公館が結んだ契約は、別の一覧で公表されていて、ここには入れていない。無償資金協力などの援助で、相手の国が結ぶ契約も入っていない。単価契約でも、金額の欄に10万円以上の額が書かれているものは、その額を合計に入れた（総額なのか見込みの額なのか、公表資料に説明はない）。公共工事の一覧は、手に入ったファイルがある月だけを集計した。外務省のサイトは自動での取得ができないため、2026年12月28日に人が保存したファイルで集計していて、毎週の自動更新の対象ではない。",
   "mhon": "国土交通省の本省の分（大臣官房会計課、総合政策局、国土政策局、不動産・建設経済局、都市局、水管理・国土保全局、道路局、住宅局、物流・自動車局、港湾局、航空局）。官庁営繕部、北海道局、国土地理院、国土技術政策総合研究所、地方運輸局、東京航空局と大阪航空局（航空局の地方の役所）、観光庁、気象庁、海上保安庁の分は入っていない。契約名・契約日・相手・金額がすべて同じ行が2つあるときは、重なりとみて1件として1回だけ足した。一覧を新しくする時期は局ごとに違うので、最近の月は、まだ載っていない局がある。月は契約日で分けた。",
   "naik": "防衛省の大臣官房会計課と整備計画局が結んだ分。装備品は防衛装備庁、基地の工事などは地方防衛局の項目に分けて載せている。陸・海・空の自衛隊の部隊が結んだ契約は入れていない。",
@@ -123,7 +125,7 @@ def load(blob, s, fname, stop):
             x.update(src=s, y=int(fname[:4]), m=int(fname[4:6]))
         return rows
     for rows, title, pdf in grids(blob, fname):
-        c = None
+        c = last = None
         for ln, r in rows:
             r = [x.translate(MARU) if isinstance(x, str) else x for x in r]
             H = [J(x) for x in r]; al = "".join(H)
@@ -145,6 +147,9 @@ def load(blob, s, fname, stop):
             nm = O(J(g("name")) if pdf else g("name")); a = g("amt"); d = day(g("date")); w = f"{fname} {title} {ln}{'ページ' if pdf else '行目'}「{nm[:20]}」"
             if s == "kunai" and not nm and not J(d) and money(a) is None and J(g("party")) and out and out[-1]["row"] >= ln - 6 and out[-1]["file0"] == title:   # 1つの契約を何社かで受けたときの、2社目から
                 o = out[-1]; o.update(party=(o["party"] + "、" + tail(party(g("party"), pdf)[0]))[:160], hojin="", jv0=True); continue
+            if s == "jftc" and not nm and not J(d) and J(g("party")) and last:   # 公募で何社とも結んだ契約は、契約名などの欄が1つにまとめてある。会社ごとに1件とする
+                r = [last[i] if i in (c["name"], c["date"], c["how"], c["plan"], c["amt"], c["note"]) and not J(x) else x for i, x in enumerate(r)]; nm = O(g("name")); a = g("amt"); d = day(g("date")); w = f"{fname} {title} {ln}行目「{nm[:20]}」"
+            if s == "jftc" and nm: last = r
             if s == "mofa" and not nm and not J(d) and not J(g("party")) and not money(a): continue   # 計算式だけが残った空の行
             if not J(d) and money(a) is None: continue   # 見出しの2段目、注、工期などの続きの行
             if not nm: stop(f"{w}: 契約名がない"); continue
@@ -289,7 +294,7 @@ def verify(s, names, R, FIRST, stop):
             y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     else:
         for k in {re.match(r"r\d+", x)[0] for x in names}:
-            f = [x for x in names if x.startswith(k + "_")]; need = {"env": 4, "cfa": 4, "mext": 3, "npa": 2, "cao": 2, "kunai": 4, "clb": 2, "fukko": 2, "mhon": len(MLIT)}[s]
+            f = [x for x in names if x.startswith(k + "_")]; need = {"env": 4, "cfa": 4, "mext": 3, "npa": 2, "cao": 2, "kunai": 4, "clb": 2, "fukko": 2, "jftc": 2, "mhon": len(MLIT)}[s]
             if len(f) < need or (s != "mhon" and not any("zui" in x for x in f)): stop(f"{n}: いつもある一覧がない（{'・'.join(sorted(f))}）")
 def dedupe(R):
     """文科省：四半期の一覧どうしや、競争と随意の一覧の両方に、同じ契約が載っていることがある。別のファイルか、離れた行にある同じ契約は1件にする（すぐ隣の行は、別々の契約とみなす）"""

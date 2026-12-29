@@ -36,7 +36,7 @@ SRC = {k: SRC[k] for k in ("daj", "mof", "hkd", "thr", "ktr", "hrr", "cbr", "kkr
 SRC.update({k: bouei.conf(k) for k in ("mhkd", "mthk", "mnkt", "mskt", "mkkc", "mtok", "mcgs", "mkys", "mokn")})   # 画面に並べる順
 SRC = {**{k: SRC[k] for k in ("daj", "mof")}, **{k: honsho.conf(k) for k in honsho.SRC}, **{k: v for k, v in SRC.items() if k not in ("daj", "mof")}}
 SRC.update({k: kakusho.conf(k) for k in kakusho.SRC})
-ORDER = ["cao", "kunai", "clb", "npa", "cfa", "daj", "fukko", "soumu", "moj", "mofa", "mof", "mext", "mhlw", "maff", "meti", "mhon", "hkd", "thr", "ktr", "hrr", "cbr", "kkr", "skr", "qsr", "env", "naik", "atla", "mhkd", "mthk", "mnkt", "mskt", "mkkc", "mtok", "mcgs", "mkys", "mokn", "court"]   # 画面に並べる順（国の組織の並び順）
+ORDER = ["cao", "kunai", "clb", "jftc", "npa", "cfa", "daj", "fukko", "soumu", "moj", "mofa", "mof", "mext", "mhlw", "maff", "meti", "mhon", "hkd", "thr", "ktr", "hrr", "cbr", "kkr", "skr", "qsr", "env", "naik", "atla", "mhkd", "mthk", "mnkt", "mskt", "mkkc", "mtok", "mcgs", "mkys", "mokn", "court"]   # 画面に並べる順（国の組織の並び順）
 assert set(ORDER) == set(SRC); SRC = {k: SRC[k] for k in ORDER}
 UA = {"User-Agent": "Mozilla/5.0 (compatible; FiscalOSINTJapan/1.0; +https://github.com/nana6fu/fiscal-osint-japan)"}
 problems = []
@@ -270,7 +270,7 @@ def short(s): return re.sub(r"\s*一式$", "", re.sub(r"\s*\(賃貸借期間.*$"
 
 def kakko(s):
     """「」で囲む契約名の中に「」があるとき、内側を『』にする（外務省の契約名は「…」業務委嘱、の形）"""
-    return s.replace("「", "『").replace("」", "』") if s.startswith("「") else s
+    return s.replace("「", "『").replace("」", "』")
 
 def okno(h):
     """法人番号の検査数字が合うか（合わなければ、公表資料の書き誤り）"""
