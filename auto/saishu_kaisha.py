@@ -6,7 +6,8 @@ import collections, datetime, json, re, unicodedata, openpyxl
 from saishu import ROOT, YEARS, rows, s, n as N
 def key(x):
     x = re.sub(r"\s+", "", unicodedata.normalize("NFKC", s(x))).lower().replace("髙", "高").replace("﨑", "崎")
-    return re.sub(r"[‐‑–—―ー−]", "-", x.replace("(株)", "株式会社").replace("(有)", "有限会社"))
+    for s1, s2 in (("(株)", "株式会社"), ("(有)", "有限会社"), ("(一財)", "一般財団法人"), ("(一社)", "一般社団法人"), ("(公財)", "公益財団法人"), ("(公社)", "公益社団法人")): x = x.replace(s1, s2)   # index.html の KN と同じにする
+    return re.sub(r"[‐‑–—―ー−]", "-", x)
 ORG = r"株式会社|有限会社|合同会社|法人|機構|協会|組合|財団|公社|銀行|金庫|大学"
 def day(v):
     if isinstance(v, (int, float)): v = datetime.datetime(1899, 12, 30) + datetime.timedelta(days=int(v))

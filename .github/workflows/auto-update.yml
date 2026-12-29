@@ -27,13 +27,15 @@ jobs:
         run: python auto/update.py
       - name: 再就職の公表を、契約のある会社と結びつけ直す
         run: python auto/saishu_kaisha.py || echo "前回のまま"
+      - name: 財団・社団の一覧とページを作り直す
+        run: python auto/dantai.py || { git checkout -- dantai sitemap.xml; echo "前回のまま"; }
       - name: 今週の気づきを作る
         run: python auto/kizuki.py || echo "前回のまま"
       - name: 公開
         run: |
           git config user.name "foj-auto"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/auto datasets data/saishu_kaisha.js
+          git add data/auto datasets data/saishu_kaisha.js dantai sitemap.xml
           git diff --cached --quiet && exit 0
           git commit -m "契約データの自動更新"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
