@@ -83,7 +83,7 @@ def tail(p):
     p = re.sub(r"((?:株式会社|\(株\)|有限会社|合同会社|法人\S*))\s+(?:東京都|北海道|(?:京都|大阪)府|[一-龥]{2,3}県)\S*\d.*$", r"\1", p)
     p = re.sub(r"\s+(?:ディレクター\s+)?[ァ-ヶー一-龥]*(?:王国|共和国|中華民国|大韓民国|合衆国)(?:\s|[^\s会法機]{1,20}[市州]).*$|\s*\(代表者\).*$", "", p)
     return re.sub(r"\s+Chief Exec.*$", "", p).strip()
-FOREIGN = r"(?i)hotel|service|\bS\.?A\b|\bN\.?V\b|\bB\.?V\b|\bSE\b|LLP|L\.L\.C|LLC|\bInc|Ltd|Limited|group|monitoring|institut|ministry|data|universit|resort|associat|organi[sz]|cent(?:er|re)|press|bank|company|corp|agency|garden|council|society|foundation|\bPT\b|GmbH"
+FOREIGN = r"(?i)hotel|service|\bS\.?A\b|\bN\.?V\b|\bB\.?V\b|\bSE\b|LLP|L\.L\.C|LLC|\bInc|Ltd|Limited|group|monitoring|institut|ministry|data|universit|resort|associat|organi[sz]|cent(?:er|re)|press|bank|company|corp|agency|garden|council|society|foundation|\bPT\b|GmbH|\bAB\b|\bsystems?\b"
 def court_party(v):
     """最高裁のPDF：会社名のあとの行から住所が始まる。住所らしい行の手前までをつなぐ"""
     L = [x.strip() for x in N(v).split("\n") if x.strip()]
