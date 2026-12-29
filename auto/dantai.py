@@ -109,6 +109,7 @@ FOOT = '''</main>
 </html>
 '''
 ZUI = "随意契約は、会計法などで決められた場合に使える契約の方法です。多いことだけで問題があるとは言えません。"
+SDF = "自衛隊員だった人の再就職は、防衛省が別に公表していて、ここには入っていません。"
 def app(g, y=None):
     from urllib.parse import quote
     y = y or max(g["keys"]); return f"../#y={y}&c=" + quote(g["keys"][y], safe="")
@@ -147,9 +148,9 @@ def page(g, rank, total, Y, span):
     h += '<p class="go">' + "".join(f'<a href="{E(app(g, y))}">{y}年度の契約をすべて見る →</a>' for y in sorted(g["keys"], reverse=True)) + "</p>\n"
     h += '<h2>国家公務員だった人の再就職の公表<small>2021〜2025年度に公表された分</small></h2>\n'
     if g["dup"]: h += '<p class="nt">同じ名前の団体がほかにもあり、どちらか決められないため、載せていません。</p>'
-    elif not g["ob"]: h += '<p class="nt">この団体の名前での届出は、見つかりませんでした。管理職だった人などが離職から2年以内に出した届出が対象なので、公務員だった人がいないという意味ではありません。</p>'
+    elif not g["ob"]: h += f'<p class="nt">この団体の名前での届出は、見つかりませんでした。管理職だった人などが離職から2年以内に出した届出が対象なので、公務員だった人がいないという意味ではありません。{SDF}</p>'
     else:
-        h += f'<p>届出は{C(len(g["ob"]))}件。契約と並べていますが、<strong>再就職と契約に関係があることを示すものではありません</strong>。届出と公表は、法律で決められた手続きです。</p>\n<div class="tw"><table class="ob"><thead><tr><th>再就職した月</th><th>元の役職</th><th>この団体での地位</th></tr></thead><tbody>' + "".join(f"<tr><td>{ymj(r[0][:7])}</td><td>{E(r[1])}</td><td>{E(r[2]) or '—'}<br><small>{E(r[4])}</small></td></tr>" for r in g["ob"]) + '</tbody></table></div>\n<p class="nt">出典：<a href="https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/nendokouhyo.html">内閣人事局 国家公務員の再就職状況の公表</a>。公表資料に法人番号がないため、名前が同じものだけを結びつけました。地位の下の番号は、公表資料の年度と番号です。</p>'
+        h += f'<p>届出は{C(len(g["ob"]))}件。契約と並べていますが、<strong>再就職と契約に関係があることを示すものではありません</strong>。届出と公表は、法律で決められた手続きです。</p>\n<div class="tw"><table class="ob"><thead><tr><th>再就職した月</th><th>元の役職</th><th>この団体での地位</th></tr></thead><tbody>' + "".join(f"<tr><td>{ymj(r[0][:7])}</td><td>{E(r[1])}</td><td>{E(r[2]) or '—'}<br><small>{E(r[4])}</small></td></tr>" for r in g["ob"]) + '</tbody></table></div>\n<p class="nt">出典：<a href="https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/nendokouhyo.html">内閣人事局 国家公務員の再就職状況の公表</a>。公表資料に法人番号がないため、名前が同じものだけを結びつけました。' + SDF + '地位の下の番号は、公表資料の年度と番号です。</p>'
     A = articles(g)
     if A: h += '\n<h2>この団体が出てくる記事</h2>\n<ul class="ar">' + "".join(f'<li><a href="{E(u)}">{E(t)}</a></li>' for u, t in A) + "</ul>"
     pg = {o["name"]: o["page"] for d in Y.values() for o in d["top"]["offices"]}
@@ -174,7 +175,7 @@ def index(G, Y, span, made):
 <button id="m" type="button" hidden>続きを見る</button>
 <p class="lg"><i class="z"></i>随意契約<i class="k"></i>競争入札</p>
 <h2>この一覧の見方</h2>
-<ul class="nt"><li>{ZUI}</li><li>再就職の公表の件数は、2021〜2025年度に公表された届出のうち、名前が同じ団体のもの。</li><li>年度は、役所が公表資料に載せた月で分けています。団体は法人番号でまとめ、番号がないものは名前でまとめました。</li><li>国が公表した「金額を減らす変更」は、マイナスのまま合計に入れています。変更の前の契約が集めた範囲にないと、合計がマイナスになります。</li><li>単独で受けた契約だけを数えています。共同で受けた契約は、団体ごとの分け前が公表されていないため入れていません。</li><li>補助金・助成金は入っていません。国以外（都道府県・市町村・独立行政法人）との契約も入っていません。</li><li>2026年度は途中の数字です。{f"{ya}年度には、" + "、".join(gap) + "の分が入っていません。集めた月が一部だけの役所もあります。" if gap else ""}順位は目安として見てください。</li><li>医療法人、学校法人、社会福祉法人などは対象外です。</li><li>元のデータは <a href="../datasets/">datasets</a> から、だれでも自由に使えます。</li></ul>
+<ul class="nt"><li>{ZUI}</li><li>再就職の公表の件数は、2021〜2025年度に公表された届出のうち、名前が同じ団体のもの。{SDF}</li><li>年度は、役所が公表資料に載せた月で分けています。団体は法人番号でまとめ、番号がないものは名前でまとめました。</li><li>国が公表した「金額を減らす変更」は、マイナスのまま合計に入れています。変更の前の契約が集めた範囲にないと、合計がマイナスになります。</li><li>単独で受けた契約だけを数えています。共同で受けた契約は、団体ごとの分け前が公表されていないため入れていません。</li><li>補助金・助成金は入っていません。国以外（都道府県・市町村・独立行政法人）との契約も入っていません。</li><li>2026年度は途中の数字です。{f"{ya}年度には、" + "、".join(gap) + "の分が入っていません。集めた月が一部だけの役所もあります。" if gap else ""}順位は目安として見てください。</li><li>医療法人、学校法人、社会福祉法人などは対象外です。</li><li>元のデータは <a href="../datasets/">datasets</a> から、だれでも自由に使えます。</li></ul>
 <script>
 (function(){{
 var $=function(i){{return document.getElementById(i);}},l=$("l"),A=[].slice.call(l.children),n=50,N=function(s){{return s.normalize("NFKC").toLowerCase().replace(/[\\s・]/g,"").replace(/[‐-―ー−-]/g,"-");}};
