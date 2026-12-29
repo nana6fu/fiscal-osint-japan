@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A ¥3.4 Billion Audit Contract, and Only One Bidder | Fiscal OSINT Japan</title>
+<meta name="description" content="A Japanese foundation won a contract worth about ¥3.416 billion to audit company-led childcare facilities. It was the only bidder, at 99.0% of the government's ceiling price. We check where the money goes, how much is outsourced, the ex-bureaucrats it hired and what the Diet asked, using public records.">
+<meta property="og:title" content="A ¥3.4 Billion Audit Contract, and Only One Bidder">
+<meta property="og:description" content="A Japanese foundation won a contract worth about ¥3.416 billion to audit company-led childcare facilities. It was the only bidder, at 99.0% of the government's ceiling price. We check where the money goes, how much is outsourced, the ex-bureaucrats it hired and what the Diet asked, using public records.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nana6fu.github.io/fiscal-osint-japan/articles/en/hoiku-kansa-34oku.html">
+<meta property="og:image" content="https://nana6fu.github.io/fiscal-osint-japan/articles/img/hoiku-kansa-34oku-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nana6fu.github.io/fiscal-osint-japan/articles/en/hoiku-kansa-34oku.html">
+<style>
+:root{--bg:#0a0e1a;--card:#0f1729;--card2:#141d35;--accent:#4ade80;--accent2:#fbbf24;--accent3:#ef4444;--text:#e0e0e0;--muted:#888;--border:#2a2f3e;--link:#60a5fa;}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;line-height:1.85;margin:0;padding:0;font-size:16px;}
+.container{max-width:820px;margin:0 auto;padding:24px 20px 80px;}
+header{padding:20px 0 16px;border-bottom:1px solid var(--border);margin-bottom:32px;}
+header .breadcrumb{font-size:12px;color:var(--muted);margin-bottom:8px;}
+header .breadcrumb a{color:var(--link);text-decoration:none;}
+header .lang-switch{float:right;font-size:12px;color:var(--muted);}
+header .lang-switch a{color:var(--link);text-decoration:none;margin-left:8px;}
+header h1{font-size:26px;font-weight:700;line-height:1.45;margin:16px 0 12px;color:#fff;}
+header .sub{font-size:13px;color:var(--muted);margin-bottom:10px;}
+header .series-badge{display:inline-block;background:#1a3a5a;color:#60a5fa;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;margin-right:8px;}
+header .meta{font-size:12px;color:var(--muted);}
+h2{font-size:22px;font-weight:700;color:#fff;margin:48px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--accent);scroll-margin-top:20px;}
+h3{font-size:18px;font-weight:600;color:var(--accent2);margin:32px 0 12px;}
+h4{font-size:16px;font-weight:600;color:#fff;margin:24px 0 8px;}
+p{margin:0 0 16px;}
+a{color:var(--link);}
+a:hover{text-decoration:underline;}
+.lead{font-size:17px;line-height:1.9;color:#ddd;margin:0 0 24px;padding:16px 20px;background:linear-gradient(135deg,#0d1f2d 0%,#1a2a1a 100%);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;}
+.source-box{background:#0d1729;border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin:18px 0;font-size:13px;}
+.source-box .label{color:var(--accent);font-weight:600;font-size:12px;margin-bottom:6px;display:block;}
+.source-box a{display:inline-block;margin-top:4px;font-size:12px;word-break:break-all;}
+.fact-box{background:#1a1410;border-left:4px solid var(--accent2);border-radius:0 6px 6px 0;padding:14px 18px;margin:18px 0;font-size:14px;}
+.fact-box strong{color:var(--accent2);}
+.warning-box{background:#1a1010;border-left:4px solid var(--accent3);border-radius:0 6px 6px 0;padding:14px 18px;margin:18px 0;font-size:14px;}
+.warning-box strong{color:var(--accent3);}
+.quote{background:#0d1729;border-left:4px solid var(--muted);padding:12px 18px;margin:16px 0;font-style:normal;color:#bbb;font-size:14px;}
+.quote .attribution{display:block;font-size:12px;color:var(--muted);margin-top:8px;text-align:right;}
+.bs-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:13px;background:#0d1729;border-radius:6px;overflow:hidden;}
+.bs-table th{background:#1a2a4a;color:#fff;padding:10px 12px;text-align:left;font-weight:600;border-bottom:2px solid var(--accent);}
+.bs-table td{padding:10px 12px;border-bottom:1px solid var(--border);}
+.bs-table .num{text-align:right;font-family:Menlo,Monaco,monospace;}
+.bs-table tr:last-child td{border-bottom:none;}
+.bs-table tr.total td{background:#1a2a3a;font-weight:600;}
+.cap{font-size:11px;color:var(--muted);margin-top:4px;}
+.score-A{color:#22c55e;font-weight:700;}
+.score-B{color:#84cc16;font-weight:700;}
+.score-C{color:#eab308;font-weight:700;}
+.score-D{color:#f97316;font-weight:700;}
+.score-E{color:#ef4444;font-weight:700;}
+.score-F{color:#991b1b;font-weight:700;}
+.toc{background:#0d1729;border:1px solid var(--border);border-radius:6px;padding:18px 24px;margin:24px 0 40px;font-size:14px;}
+.toc h3{margin:0 0 12px;font-size:14px;color:var(--accent);border:none;}
+.toc ol{margin:0;padding-left:20px;color:#bbb;}
+.toc li{margin:4px 0;}
+.toc a{color:#bbb;text-decoration:none;}
+.toc a:hover{color:var(--link);}
+.divider{border-top:1px dashed var(--border);margin:40px 0;}
+.author-note{background:linear-gradient(135deg,#1a1410 0%,#0d1729 100%);border:1px solid var(--accent2);border-radius:6px;padding:16px 20px;margin:32px 0;font-size:13px;color:#ddd;}
+.author-note strong{color:var(--accent2);}
+.layer-box{background:#0d1729;border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin:14px 0;}
+.layer-box h4{margin:0 0 8px;color:#fff;font-size:15px;}
+.layer-box .num-big{font-size:18px;font-weight:700;color:var(--accent2);}
+.layer-box .pm{font-size:14px;color:var(--accent3);}
+footer{border-top:1px solid var(--border);margin-top:60px;padding:24px 0;font-size:12px;color:var(--muted);text-align:center;}
+footer a{color:var(--link);}
+.ai-block{background:linear-gradient(135deg,#0d1f2d 0%,#1a2a1a 100%);border:1px solid var(--accent);border-radius:8px;padding:18px 20px;margin:24px 0;}
+.ai-block h4{color:var(--accent);margin:0 0 10px;font-size:14px;}
+.ai-block .ai-btn{display:inline-block;background:#1a3a2a;color:var(--accent);border:1px solid var(--accent);padding:8px 14px;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer;margin:4px;font-family:inherit;transition:all .15s;}
+.ai-block .ai-btn:hover{background:#2a5a3a;}
+.ai-result{display:none;background:#0a0e1a;border-radius:6px;padding:16px 18px;margin-top:12px;font-size:13px;line-height:1.8;white-space:pre-wrap;}
+.ai-result.show{display:block;}
+.ai-result .ai-title{color:var(--accent);font-size:13px;font-weight:600;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.ai-loading{color:var(--muted);font-size:12px;}
+@media (max-width:600px){
+  .container{padding:16px 14px 60px;}
+  header h1{font-size:21px;}
+  h2{font-size:19px;}
+  h3{font-size:16px;}
+  .bs-table{font-size:12px;}
+  .bs-table th,.bs-table td{padding:8px 6px;}
+}
+.tbl{overflow-x:auto;}details{margin:20px 0;}summary{cursor:pointer;color:var(--link);}.bs-table td{vertical-align:top;}ul{padding-left:22px;}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="breadcrumb"><a href="../../index.html">← Fiscal OSINT Japan</a> / <a href="./index.html">Articles</a> / <a href="../hoiku-kansa-34oku.html">日本語</a></div>
+<h1>A ¥3.4 Billion Audit Contract, and Only One Bidder<br>— The foundation that hands out ¥219.4 billion in childcare subsidies also audits the recipients</h1>
+<div class="sub">Contracts, accounts, post-retirement jobs and Diet records on the Jido Ikusei Kyokai, the foundation hired to audit Japan's company-led childcare facilities.</div>
+<div class="meta"><span class="series-badge">📚 Series: The Truth of Japan's Fiscal Reality #5</span>Published December 29, 2026 (Japanese original: December 28) / about 8 min read</div>
+</header>
+
+<div class="lead">
+<p>Among the fiscal 2025 contracts of Japan's Children and Families Agency is one worth about ¥3.416 billion. It covers audits and training for "company-led childcare" facilities, which are nurseries set up mainly by companies. The contractor is a public interest incorporated foundation, the Jido Ikusei Kyokai (児童育成協会, literally "child development association").</p>
+<p><strong>It was an open tender, but there was one bidder. The winning bid was 99.0% of the government's ceiling price. In the same fiscal year, the foundation distributed about ¥219.4 billion in subsidies, funded by the state, to childcare facilities.</strong></p>
+<p style="margin:0">Is it just a middleman taking a cut? Is it a landing spot for retired bureaucrats? The numbers invite those suspicions. The records show that some of this holds up and some of it does not, and this article separates the two. It does not show any illegality or wrongdoing.</p>
+</div>
+<div class="toc"><h3>Contents</h3><ol><li><a href="#chap1">One bidder for a ¥3.4 billion contract</a></li><li><a href="#chap2">Is the money simply passed down the line?</a></li><li><a href="#chap3">Paying out and checking up</a></li><li><a href="#chap4">Jobs for former bureaucrats</a></li><li><a href="#chap5">Did the Diet raise it?</a></li><li><a href="#chap6">What we can and cannot say</a></li></ol></div>
+
+<h2 id="chap1">1. One bidder for a ¥3.4 billion contract</h2>
+<p>The contract lists published by the Children and Families Agency show the following. Japan's fiscal year runs from April to March.</p>
+<div class="tbl"><table class="bs-table"><tr><th>Item</th><th>Fiscal 2025</th><th>Fiscal 2026</th></tr>
+<tr><td>Contract</td><td colspan="2">Guidance and audits, training and consultation support for the company-led childcare program</td></tr>
+<tr><td>Ceiling price</td><td>¥3,449.14 million</td><td>¥3,452.00 million</td></tr>
+<tr><td>Contract amount</td><td><strong>¥3,416.49 million</strong></td><td><strong>¥3,435.85 million</strong></td></tr>
+<tr><td>Contract as share of ceiling</td><td>99.0%</td><td>99.5%</td></tr>
+<tr><td>Number of bidders</td><td><strong>1</strong></td><td>Not confirmed</td></tr></table></div>
+<p class="cap">Both were open tenders scored on price and proposal quality, with contracts dated April 1. Amounts are rounded down to the nearest ¥10,000. Sources: <a href="https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/2b3c7225-ef4d-4eb4-b9e7-d9b8a997a923/73169258/20251205_procurement_proper-public-procurement_r07_15.pdf" target="_blank" rel="noopener">Children and Families Agency, fiscal 2025 contract list (PDF, first row of page 1)</a>; for fiscal 2026, <a href="https://www.cfa.go.jp/procurement/proper-public-procurement/" target="_blank" rel="noopener">the agency's procurement disclosure page</a>.</p>
+<p>The company-led childcare program began in fiscal 2016. The facilities fall outside Japan's licensed-nursery category (認可外), but they can receive subsidies funded by the state. In fiscal 2025, 4,323 facilities were subject to on-site audits.</p>
+
+<h2 id="chap2">2. Is the money simply passed down the line?</h2>
+<p>The foundation's accounts are broken down by program. It spent about ¥224.3 billion on company-led childcare in fiscal 2025. Of that, about ¥219.4 billion was subsidies paid to childcare facilities. The remaining <strong>¥4.93 billion</strong> is what it cost to run the screening, audits and other work.</p>
+<svg viewBox="0 0 720 336" role="img" aria-label="Breakdown of ¥4.93 billion in program costs excluding subsidies: staff ¥2.13 billion, outsourcing ¥0.73 billion, and others" style="width:100%;height:auto;background:#0d1729;border-radius:6px"><text x="190" y="27" fill="#ddd" font-size="14" text-anchor="end">Staff costs</text><rect x="202" y="12" width="360.0" height="22" rx="2" fill="#60a5fa"/><text x="570.0" y="28" fill="#fff" font-size="14">¥2.13B (43%)</text><text x="190" y="59" fill="#ddd" font-size="14" text-anchor="end">Outsourcing</text><rect x="202" y="44" width="122.8" height="22" rx="2" fill="#fbbf24"/><text x="332.8" y="60" fill="#fff" font-size="14">¥0.73B (15%)</text><text x="190" y="91" fill="#ddd" font-size="14" text-anchor="end">Provisions for losses</text><rect x="202" y="76" width="66.9" height="22" rx="2" fill="#60a5fa"/><text x="276.9" y="92" fill="#fff" font-size="14">¥0.40B (8%)</text><text x="190" y="123" fill="#ddd" font-size="14" text-anchor="end">Rent and leases</text><rect x="202" y="108" width="65.9" height="22" rx="2" fill="#60a5fa"/><text x="275.9" y="124" fill="#fff" font-size="14">¥0.39B (8%)</text><text x="190" y="155" fill="#ddd" font-size="14" text-anchor="end">Misc. services</text><rect x="202" y="140" width="51.0" height="22" rx="2" fill="#60a5fa"/><text x="261.0" y="156" fill="#fff" font-size="14">¥0.30B (6%)</text><text x="190" y="187" fill="#ddd" font-size="14" text-anchor="end">Depreciation</text><rect x="202" y="172" width="40.4" height="22" rx="2" fill="#60a5fa"/><text x="250.4" y="188" fill="#fff" font-size="14">¥0.24B (5%)</text><text x="190" y="219" fill="#ddd" font-size="14" text-anchor="end">Travel</text><rect x="202" y="204" width="35.2" height="22" rx="2" fill="#60a5fa"/><text x="245.2" y="220" fill="#fff" font-size="14">¥0.21B (4%)</text><text x="190" y="251" fill="#ddd" font-size="14" text-anchor="end">Taxes and dues</text><rect x="202" y="236" width="34.1" height="22" rx="2" fill="#60a5fa"/><text x="244.1" y="252" fill="#fff" font-size="14">¥0.20B (4%)</text><text x="190" y="283" fill="#ddd" font-size="14" text-anchor="end">Temp agency fees</text><rect x="202" y="268" width="28.7" height="22" rx="2" fill="#60a5fa"/><text x="238.7" y="284" fill="#fff" font-size="14">¥0.17B (3%)</text><text x="190" y="315" fill="#ddd" font-size="14" text-anchor="end">Other</text><rect x="202" y="300" width="28.6" height="22" rx="2" fill="#60a5fa"/><text x="238.6" y="316" fill="#fff" font-size="14">¥0.17B (3%)</text></svg>
+<p class="cap">Breakdown of the ¥4.93 billion, excluding subsidies paid out. It combines costs under the ¥3.4 billion contract with the cost of running the subsidy program, such as screening applications, and the contract's share cannot be separated. Staff costs are the total of salaries, contract staff pay, bonus provisions, retirement benefits, and welfare and statutory benefit costs. Figures may not add up because of rounding. Source: compiled by Fiscal OSINT Japan from <a href="https://www.kodomono-shiro.or.jp/sites/default/files/upload/2026-06/r7-kessan.pdf" target="_blank" rel="noopener">the foundation's fiscal 2025 accounts</a>.</p>
+<p><strong>Outsourcing came to ¥0.73 billion, or about 15%.</strong> The largest item was staff costs, at ¥2.13 billion. Outsourcing was ¥0.88 billion the year before, so it has also fallen. Going by the accounts, at least, the foundation is not passing on most of what it receives.</p>
+<p>The number of audits points the same way. In fiscal 2025, the foundation itself carried out general on-site audits at 4,023 of the 4,323 facilities (93.1%) and subcontracted 300. Separately, specialist audits of labor practices at 450 facilities and of finances at 350 facilities were subcontracted. Public documents refer to the subcontractors only by labels such as "A, B, C", with neither names nor amounts (<a href="https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/be79ecac-1966-46d2-a146-cc4acfd90c3b/ccc82b35/20260312_councils_kigyou-shudou_be79ecac_02.pdf" target="_blank" rel="noopener">document from the agency's review and evaluation committee</a>).</p>
+<p>The picture was different in the past. In fiscal 2018, the foundation outsourced part of the audits to the staffing company Pasona Inc. for about ¥690 million (<a href="https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b197070.htm" target="_blank" rel="noopener">written government answer to the Diet</a>). According to that answer, Pasona Foster Inc. was contracted to run 12 company-led childcare facilities, and the neutrality of the audits was questioned in the Diet. The record also includes a remark that the "greater part" of the audits had been outsourced to the private sector (<a href="https://kokkai.ndl.go.jp/txt/119804889X00320190306/76" target="_blank" rel="noopener">March 6, 2019</a>). At that time, criticism that the work was being passed on had a basis.</p>
+
+<h2 id="chap3">3. Paying out and checking up</h2>
+<p>The foundation has two roles. One is to receive state funds, screen applications from childcare facilities and pay out subsidies. The other is to carry out audits and training under the ¥3.4 billion contract. The facilities being audited are the ones that received the subsidies.</p>
+<p>It is not unusual for the body that hands out money to check how it is used. What stands out is that fewer organizations are coming forward. The body that distributes the subsidies has been chosen through public calls for applicants.</p>
+<div class="tbl"><table class="bs-table"><tr><th>Call for applicants</th><th>Applicants</th><th>Result</th></tr>
+<tr><td>May 2016</td><td>Chosen from 2 organizations</td><td>Jido Ikusei Kyokai</td></tr>
+<tr><td>October 2019</td><td>Chosen from 2 organizations</td><td>Jido Ikusei Kyokai</td></tr>
+<tr><td>December 2022</td><td><strong>1 organization</strong></td><td>Jido Ikusei Kyokai</td></tr></table></div>
+<p class="cap">Source: <a href="https://kokkai.ndl.go.jp/txt/121705267X00120250227/46" target="_blank" rel="noopener">government answer, House of Representatives Budget Committee, Subcommittee 5 (February 27, 2025)</a>.</p>
+<p>The 2019 call was a fresh start after a run of improperly obtained subsidies and facility suspensions. The other applicant ran company-led childcare facilities itself. It was dropped because it would have been on both sides of the audits, a conflict of interest. The minister in charge at the time explained that the Jido Ikusei Kyokai was the only one left as a result (<a href="https://kokkai.ndl.go.jp/txt/120114889X00520200318/25" target="_blank" rel="noopener">House of Councillors Committee on Cabinet, March 18, 2020</a>).</p>
+<p>An organization that runs childcare facilities is hard to choose as their auditor. Tomoko Tamura, then a member of the House of Councillors, pointed out that the better an organization knows the field, the more it is suspected of a conflict of interest, until no one is left to choose (<a href="https://kokkai.ndl.go.jp/txt/120114889X00520200318/128" target="_blank" rel="noopener">record of the same day</a>). The foundation's own performance is checked by a government review and evaluation committee.</p>
+
+<h2 id="chap4">4. Jobs for former bureaucrats</h2>
+<p>In 2009, the Ministry of Internal Affairs and Communications published a list of organizations where former bureaucrats had held the same post five or more times in a row. The post of <strong>president</strong> (理事長) at the foundation, as it then was, is on the list.</p>
+<div class="fact-box"><strong>Final government posts of the five presidents</strong> (most recent first)<br>Director-General, Pension Bureau, Ministry of Health, Labour and Welfare; official attached to the Minister's Secretariat, Ministry of Health and Welfare; Counsellor, Commissioner's Secretariat, Social Insurance Agency; Director-General, Social Affairs Bureau, Ministry of Health and Welfare; Director-General, Children and Families Bureau, Ministry of Health and Welfare</div>
+<p class="cap">The document marks people whose new jobs were confirmed to have been arranged by their ministry. None of the five is marked. They are the president as of May 14, 2009 and the four before. Translations of titles are ours. Source: <a href="https://www.soumu.go.jp/main_content/000049681.pdf" target="_blank" rel="noopener">Ministry of Internal Affairs and Communications, December 25, 2009 (page 5)</a>.</p>
+<p>That record predates the company-led childcare program. What about now? The government's published reports on post-retirement jobs show two cases in the 2020s.</p>
+<ul><li>June 2025: from a post attached to the Minister's Secretariat of the Ministry of Health, Labour and Welfare to <strong>head of the guidance and audit section</strong>, in the foundation's guidance and audit division (fiscal 2025 list, no. 833)</li><li>June 2021: from director of the National Musashino Gakuin, a state-run children's facility, to deputy head of the foundation's child development division (fiscal 2021 list, no. 751)</li></ul>
+<p class="cap">Source: <a href="https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/nendokouhyo.html" target="_blank" rel="noopener">Cabinet Bureau of Personnel Affairs, reports on re-employment of national public employees</a>.</p>
+<p>The section in the first case handles guidance and audits, as its name says. However, the ¥3.4 billion contract is issued by the Children and Families Agency, not by the person's former ministry. Responsibility for childcare moved from the Ministry of Health, Labour and Welfare to the new agency in April 2023. We have found no document showing a link between the re-employment and the contract.</p>
+<p>In the contract list, the column for the number of re-employed officials serving as executives shows "-". The titles of the six directors in the <a href="https://www.kodomono-shiro.or.jp/about" target="_blank" rel="noopener">list of officers</a> as of June 2026 mention no government posts either, though such a list does not give full career histories.</p>
+
+<h2 id="chap5">5. Did the Diet raise it?</h2>
+<p>It did. Since 2016, the foundation's name appears in 316 remarks in the Diet record. Of these, 201 are from 2019, when subsidy fraud cases and facility suspensions came one after another.</p>
+<div class="tbl"><table class="bs-table"><tr><th>Period</th><th>Main exchanges</th></tr>
+<tr><td>2018–2019</td><td>Members pressed the government on the neutrality of audits outsourced to Pasona and on lax screening. In March 2019 the foundation reported to the government, as an interim improvement measure, that it would not outsource to for-profit companies (<a href="https://kokkai.ndl.go.jp/txt/119804889X01120190410/53" target="_blank" rel="noopener">government answer, April 10, 2019</a>). Subcontracting to staffing companies later resumed: in fiscal 2022, Adecco and Persol handled a total of 500 facilities (<a href="https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/740028a6-726e-46d4-9b0d-8ba0e757dc41/c0be17c1/20231213_councils_meetings_9dYr40v6_01.pdf" target="_blank" rel="noopener">agency document</a>)</td></tr>
+<tr><td>March 2020</td><td>Tamura and others questioned why the same foundation had been chosen again. Minister Seiichi Eto said the supervising ministries also bore responsibility (<a href="https://kokkai.ndl.go.jp/txt/120114889X00520200318/25" target="_blank" rel="noopener">record</a>)</td></tr>
+<tr><td>February 2025</td><td>Tomoko Ichiki, a member of the House of Representatives, asked about the single bidder, the growth in staff and administrative costs (<a href="https://kokkai.ndl.go.jp/txt/121705267X00120250227/45" target="_blank" rel="noopener">record</a>)</td></tr></table></div>
+<p>In its 2025 answers, the government confirmed that the foundation's staff had grown from 2 in fiscal 2016 to 330 in fiscal 2024, and that ¥3.4 billion was budgeted for outsourcing the audits and related work. Ichiki said she did not deny the need for audits, but that the criticism that the program had grown fat off the troubles could not be dispelled. She also pointed to the lack of public information on the audits and asked whether it was time to review the program (<a href="https://kokkai.ndl.go.jp/txt/121705267X00120250227/53" target="_blank" rel="noopener">record</a>).</p>
+<p>Meanwhile, the word <em>amakudari</em> (天下り, "descent from heaven", the usual term for retired bureaucrats taking jobs at related organizations) does not appear once in the 316 remarks. The use of money and the quality of audits were debated repeatedly, but the hiring of former officials was not raised, at least not in that word. The count covers only remarks that mention the foundation by name.</p>
+
+<h2 id="chap6">6. What we can and cannot say</h2>
+<div class="fact-box"><strong>Confirmed by public documents</strong><ul style="margin:8px 0 0"><li>The ¥3.4 billion contract for fiscal 2025 had one bidder and went for 99.0% of the ceiling price</li><li>The same foundation distributed about ¥219.4 billion in subsidies and also audits the facilities that received them</li><li>Outsourcing was ¥0.73 billion, about 15% of costs excluding subsidies</li><li>As of the 2009 disclosure, five presidents in a row were former bureaucrats</li></ul></div>
+<div class="warning-box"><strong>Still unknown</strong><ul style="margin:8px 0 0"><li>How the ¥3.4 billion alone was spent, and the names of subcontractors and the amounts they received</li><li>Why other organizations did not bid</li><li>Whether ¥3.4 billion matches the amount of work</li><li>Whether the people re-employed were involved in this contract</li></ul></div>
+<p>The picture of a retirement post that just takes a cut and passes the money down does not match the current accounts. But it is a fact that both jobs, paying out and checking up, sit with one foundation that was the only applicant in the latest call. The next things to watch are whether the names and amounts of subcontractors are published, and whether a second applicant appears next time.</p>
+
+<h2>Method and sources</h2>
+<p class="cap">Sources are in Japanese. Translations are ours.</p>
+<ul><li>Contracts were checked against the agency's published lists and this site's <a href="../../index.html">contract search</a> (in Japanese). Entering 児童育成協会 in the company-name search shows the fiscal 2025 and 2026 contracts</li><li><a href="https://www.kodomono-shiro.or.jp/sites/default/files/upload/2026-06/r7-kessan.pdf" target="_blank" rel="noopener">The foundation's fiscal 2025 accounts</a> and <a href="https://www.kodomono-shiro.or.jp/sites/default/files/upload/2026-06/r6-kessan.pdf" target="_blank" rel="noopener">fiscal 2024 accounts</a>: we used the column for the company-led childcare subsidy program</li><li><a href="https://kokkai.ndl.go.jp/" target="_blank" rel="noopener">Diet proceedings search system</a>: remarks containing 児童育成協会 since January 2016, retrieved December 28, 2026</li><li>Percentages are rounded</li></ul>
+<div class="author-note"><strong>Use of AI and corrections</strong><br>AI (Claude) was used to collect documents, calculate, draft and translate, and a separate AI (DeepSeek) reviewed the text. Percentages and totals were computed by program from published figures. Please report errors on <a href="https://x.com/FiscalOSINT_JP" target="_blank" rel="noopener">X (@FiscalOSINT_JP)</a>. Corrections are recorded.</div>
+<footer><p>Fiscal OSINT Japan / Series: The Truth of Japan's Fiscal Reality #5</p>
+<p>Published December 29, 2026 / Editor: Saito (SN0W8ALL LLC)</p><p><a href="../../index.html">Home (Japanese)</a> / <a href="./index.html">Articles</a></p></footer>
+</div>
+</body>
+</html>
