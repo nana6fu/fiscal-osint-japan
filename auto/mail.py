@@ -6,8 +6,9 @@
 import datetime, html, json, os, pathlib, re, sys, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent; SITE = "https://nana6fu.github.io/fiscal-osint-japan/"
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
-new = lambda d: 1 <= (TODAY - d).days <= 7   # 前の月曜から昨日まで。送る当日に出した記事は次の週に入れる（抜けも重なりもなくす）
-recent = lambda d: 0 <= (TODAY - d).days < 7   # 契約は、当日の朝の自動更新の分から
+FIRST = datetime.date(2026, 12, 30)   # 第1号を送った日。ここまでの分は送信済み
+new = lambda d: d > FIRST and 1 <= (TODAY - d).days <= 7   # 前の月曜から昨日まで。送る当日に出した記事は次の週に入れる（抜けも重なりもなくす）
+recent = lambda d: d > FIRST and 0 <= (TODAY - d).days < 7   # 契約は、当日の朝の自動更新の分から
 txt = lambda s: re.sub(r"([\\`*_\[\]<>#|~])", r"\\\1", html.unescape(re.sub(r"<[^>]+>", "", s)).strip())
 yen = lambda a: f"{a/1e8:,.1f}億円" if a else "金額の記載なし"
 
