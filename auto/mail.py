@@ -39,3 +39,8 @@ if __name__ == "__main__":
     if not key: print("鍵が未登録なので、下書きは作らない"); sys.exit(0)
     r = urllib.request.Request("https://api.buttondown.com/v1/emails", json.dumps({"subject": m[0], "body": m[1], "status": "draft"}).encode(), {"Authorization": "Token " + key, "Content-Type": "application/json"})
     with urllib.request.urlopen(r, timeout=30) as q: print("下書きを置いた", q.status)
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if topic:
+        n = dict(topic=topic, title="FOJ 新着メールの下書きができました", message=m[0] + "\nButtondownの Emails で中身を見て、送信してください", priority=3, click="https://buttondown.com/emails")
+        try: urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", json.dumps(n).encode(), {"Content-Type": "application/json"}), timeout=20); print("通知した")
+        except Exception as e: print("通知を送れなかった:", type(e).__name__)

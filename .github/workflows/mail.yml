@@ -1,0 +1,17 @@
+name: 新着メールの下書きを作る
+on:
+  schedule:
+    - cron: "23 2 * * 1"   # 毎週月曜 11:23（日本時間）。9:17の自動更新のあと
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 auto/mail.py --draft
