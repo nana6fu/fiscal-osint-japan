@@ -1112,7 +1112,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
-      <span class="nt-ver">v64 / 2026.12.30</span>
+      <span class="nt-ver">v65 / 2026.12.30</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -1306,7 +1306,8 @@ function closeWelcomeCard(){
 #bs .bt>div+div{border-left:1px solid #30363d}
 #bs .bt p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px;margin:0;padding:4px 0;font-size:13px;line-height:1.5}
 #bs .bt p b{font-size:16px;font-weight:900;white-space:nowrap;margin-left:auto}
-#bs .bt .to{margin-top:auto;border-top:1px solid #6e7681;color:var(--text-bright)}
+#bs .bt .to span{font-size:11px;white-space:nowrap}
+#bs .bt .to{gap:0 4px;margin-top:auto;border-top:1px solid #6e7681;color:var(--text-bright)}
 #bs svg{display:block;width:100%;height:158px;touch-action:pan-y;cursor:pointer}
 #bs .bo{margin-top:8px;font:inherit;font-size:12px;color:#c9d1d9;background:#0d1117;border:1px solid #30363d;border-radius:4px;padding:7px 12px;cursor:pointer}
 #bs .bo:hover{border-color:#6e7681}
@@ -1344,7 +1345,7 @@ var FOJ_BS=(function(){
     s+='<line x1="8" x2="'+(W-8)+'" y1="134" y2="134" stroke="#30363d"/>';
     s+='<polygon points="'+l.concat(a.slice().reverse()).join(" ")+'" fill="#f4a261" opacity=".13"/>';
     s+='<polyline points="'+l.join(" ")+'" fill="none" stroke="#e63946" stroke-width="2.5"/><polyline points="'+a.join(" ")+'" fill="none" stroke="#4895ef" stroke-width="2.5"/>';
-    s+='<text x="12" y="'+(H(T[Y0][1])-9)+'" fill="#ff7b84" font-size="13" font-weight="700">負債</text><text x="12" y="'+(H(T[Y0][0])+19)+'" fill="#7db4f5" font-size="13" font-weight="700">資産</text><text x="'+(X(2015))+'" y="'+(H((T[2015][0]+T[2015][1])/2)+5)+'" text-anchor="middle" fill="#f4a261" font-size="13" font-weight="700">差額</text>';
+    s+='<text x="12" y="'+(H(T[Y0][1])-9)+'" fill="#ff7b84" font-size="13" font-weight="700">負債</text><text x="12" y="'+(H(T[Y0][0])+19)+'" fill="#7db4f5" font-size="13" font-weight="700">資産</text><text x="'+(X(2015))+'" y="'+(H((T[2015][0]+T[2015][1])/2)+5)+'" text-anchor="middle" fill="#f4a261" font-size="13" font-weight="700">純資産のマイナス</text>';
     var x=X(cur), an=cur>2020?"end":cur<2006?"start":"middle";
     s+='<line x1="'+x+'" x2="'+x+'" y1="'+H(T[cur][1])+'" y2="134" stroke="#f0f6fc" stroke-dasharray="3 3" opacity=".6"/><circle cx="'+x+'" cy="'+H(T[cur][1])+'" r="4.5" fill="#e63946" stroke="#fff"/><circle cx="'+x+'" cy="'+H(T[cur][0])+'" r="4.5" fill="#4895ef" stroke="#fff"/>';
     [2003,2008,2013,2018,2025].forEach(function(y){ if(Math.abs(y-cur)>2||y===cur) s+='<text x="'+X(y)+'" y="153" text-anchor="'+(y===Y0?"start":y===Y1?"end":"middle")+'" fill="'+(y===cur?"#f0f6fc":"#8b949e")+'" font-size="12"'+(y===cur?' font-weight="700"':'')+'>'+y+'</text>'; });
@@ -1355,13 +1356,13 @@ var FOJ_BS=(function(){
     var v=T[cur];
     $("bsW").innerHTML=(wait?wait+"<br>":"")+"<b>"+cur+"年度末</b>（"+(cur+1)+"年3月末）"+(cur===2025?"・速報値":"")+"　グラフを押すと年度が変わります";
     $("bsB").innerHTML='<div class="bt"><div><p style="color:#7db4f5"><span>資産</span><b>'+f(v[0])+'兆円</b></p><p class="to"><span>合計</span><b>'+f(v[0])+'兆円</b></p></div>'
-      +'<div><p style="color:#ff7b84"><span>負債</span><b>'+f(v[1])+'兆円</b></p><p style="color:#f4a261"><span>差額</span><b>−'+f(v[2])+'兆円</b></p><p class="to"><span>合計</span><b>'+f(v[0])+'兆円</b></p></div></div>'
-      +'<p class="bw" style="margin:8px 0 0">差額は、会社の決算書の「純資産」にあたる欄です。負債が資産より多いため、マイナスになっています。</p>';
+      +'<div><p style="color:#ff7b84"><span>負債</span><b>'+f(v[1])+'兆円</b></p><p style="color:#f4a261"><span>純資産</span><b>−'+f(v[2])+'兆円</b></p><p class="to"><span>負債＋純資産</span><b>'+f(v[0])+'兆円</b></p></div></div>'
+      +'<p class="bw" style="margin:8px 0 0">純資産は、財務省の表では「資産・負債差額」と呼ばれています。負債が資産より多いため、マイナスです。</p>';
     chart(); if(open) detail();
   }
-  function rows(h,c,n,v,t,e){ return '<div><h3 style="color:'+c+'">'+h+'　'+f(t)+'兆円</h3>'+n.map(function(x,i){return '<div class="r"><span>'+x[0]+(x[1]?'<small>'+x[1]+'</small>':'')+'</span><span>'+f(v[i])+'兆円</span></div>';}).join("")+(e||"")+'<div class="r" style="border-top-color:#6e7681;color:#f0f6fc"><span>合計</span><span>'+f(T[cur][0])+'兆円</span></div></div>'; }
+  function rows(h,c,n,v,t,e){ return '<div><h3 style="color:'+c+'">'+h+'　'+f(t)+'兆円</h3>'+n.map(function(x,i){return '<div class="r"><span>'+x[0]+(x[1]?'<small>'+x[1]+'</small>':'')+'</span><span>'+f(v[i])+'兆円</span></div>';}).join("")+(e||"")+'<div class="r" style="border-top-color:#6e7681;color:#f0f6fc"><span>'+(e?"負債＋純資産":"資産の合計")+'</span><span>'+f(T[cur][0])+'兆円</span></div></div>'; }
   function detail(){
-    var h=A[cur]?'<div class="bd">'+rows("資産","#7db4f5",AN,A[cur],T[cur][0])+rows("負債","#ff7b84",LN,L[cur],T[cur][1],'<div class="r" style="color:#f4a261"><span>資産・負債差額<small>会社の「純資産」にあたる欄</small></span><span>−'+f(T[cur][2])+'兆円</span></div>')+'</div>'
+    var h=A[cur]?'<div class="bd">'+rows("資産","#7db4f5",AN,A[cur],T[cur][0])+rows("負債","#ff7b84",LN,L[cur],T[cur][1],'<div class="r" style="color:#f4a261"><span>純資産<small>財務省の呼び名は「資産・負債差額」</small></span><span>−'+f(T[cur][2])+'兆円</span></div>')+'</div>'
       :'<p class="bn">'+cur+'年度の内訳は、今の財務省サイトの推移の資料に載っていないため、合計だけを出しています。内訳は2003年度と、2008年度からあります。</p>';
     var s=cur===2025?'<a href="'+SOK+'" target="_blank" rel="noopener">財務省 令和7年度 国の財務書類（速報値）</a>。確定値は2027年1月に公表予定'
       :'<a href="'+PT+'" target="_blank" rel="noopener">財務省 令和6年度「国の財務書類」のポイント</a>'+(cur>=2008&&cur<=2013?'、<a href="'+P18+'" target="_blank" rel="noopener">平成30年度版</a>（内訳）':'');
@@ -6954,7 +6955,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=64-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=65-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
