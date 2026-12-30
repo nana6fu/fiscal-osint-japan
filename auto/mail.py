@@ -6,7 +6,8 @@
 import datetime, html, json, os, pathlib, re, sys, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent; SITE = "https://nana6fu.github.io/fiscal-osint-japan/"
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
-new = lambda d: 0 <= (TODAY - d).days < 7
+new = lambda d: 1 <= (TODAY - d).days <= 7   # 前の月曜から昨日まで。送る当日に出した記事は次の週に入れる（抜けも重なりもなくす）
+recent = lambda d: 0 <= (TODAY - d).days < 7   # 契約は、当日の朝の自動更新の分から
 txt = lambda s: re.sub(r"([\\`*_\[\]<>#|~])", r"\\\1", html.unescape(re.sub(r"<[^>]+>", "", s)).strip())
 yen = lambda a: f"{a/1e8:,.1f}億円" if a else "金額の記載なし"
 
@@ -19,7 +20,7 @@ def articles():
 def build():
     A = list(articles()); N = [x for x in json.loads((ROOT / "auto/oshirase.json").read_text(encoding="utf-8")) if new(datetime.date.fromisoformat(x["day"]))]
     K = json.loads((ROOT / "data/auto/kizuki.js").read_text(encoding="utf-8").split("window.FOJ_KZ=")[1].rstrip().rstrip(";"))["new"]
-    fresh = K["n"] and any(new(datetime.date.fromisoformat(d)) for d in K["days"])
+    fresh = K["n"] and any(recent(datetime.date.fromisoformat(d)) for d in K["days"])
     if not (A or N or fresh): return None
     B = []
     if A: B += ["## 新しい記事", ""] + [x for t, u, s in A for x in (f"**[{t}]({u})**", "", s, "")]
