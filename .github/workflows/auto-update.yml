@@ -31,6 +31,8 @@ jobs:
         run: python auto/dantai.py || { git checkout -- dantai sitemap.xml; echo "前回のまま"; }
       - name: 今週の気づきを作る
         run: python auto/kizuki.py || echo "前回のまま"
+      - name: 画面のデータのCSVを作る
+        run: python auto/site_csv.py || { git checkout -- datasets/foundations.csv datasets/contracts_yoy.csv datasets/contracts_monthly.csv; echo "前回のまま"; }
       - name: 公開
         run: |
           git config user.name "foj-auto"

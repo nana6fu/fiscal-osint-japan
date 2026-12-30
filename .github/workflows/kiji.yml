@@ -1,8 +1,8 @@
-name: 記事のデータ（CSV）を作る
+name: 記事と画面のデータ（CSV）を作る
 on:
   push:
     branches: [main]
-    paths: ["articles/*.html", "articles/en/*.html", "auto/kiji_csv.py"]
+    paths: ["articles/*.html", "articles/en/*.html", "auto/kiji_csv.py", "auto/site_csv.py", "index.html", "data/reemployment_data.js", "data/saishu/**"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,21 +19,26 @@ jobs:
         run: |
           python3 auto/kiji_csv.py || echo "bad=1" >> "$GITHUB_OUTPUT"
           python3 auto/kiji_csv.py --check || echo "bad=1" >> "$GITHUB_OUTPUT"
+      - name: 画面のデータのCSVを作る
+        id: site
+        run: |
+          pip install -q openpyxl==3.1.5
+          python3 auto/site_csv.py || { git checkout -- datasets; python3 auto/kiji_csv.py; echo "bad=1" >> "$GITHUB_OUTPUT"; }
       - name: 公開
         run: |
           git config user.name "foj-auto"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add articles datasets/kiji
+          git add articles datasets
           git diff --cached --quiet && exit 0
-          git commit -m "記事のデータ（CSV）を自動で更新"
+          git commit -m "CSVを自動で更新"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
           exit 1
       - name: 作れない記事があったら止める
-        if: steps.make.outputs.bad == '1'
+        if: steps.make.outputs.bad == '1' || steps.site.outputs.bad == '1'
         run: exit 1
       - name: 止まったらスマホに知らせる（ntfy）
         if: failure()
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          test -z "$NTFY_TOPIC" || curl -s -o /dev/null -H "Title: FOJ" -d "記事のCSVが作れませんでした。GitHubの実行の記録を見てください" "https://ntfy.sh/$NTFY_TOPIC"
+          test -z "$NTFY_TOPIC" || curl -s -o /dev/null -H "Title: FOJ" -d "記事か画面のCSVが作れませんでした。GitHubの実行の記録を見てください" "https://ntfy.sh/$NTFY_TOPIC"

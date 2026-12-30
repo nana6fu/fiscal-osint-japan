@@ -1120,7 +1120,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
       <button id="ml-b" type="button" aria-expanded="false" aria-controls="ml">✉ 新着</button>
-      <span class="nt-ver">v71 / 2026.12.31</span>
+      <span class="nt-ver">v72 / 2026.12.31</span>
     </div>
     <form id="ml" hidden action="https://buttondown.com/api/emails/embed-subscribe/fiscal-osint-japan" method="post" target="_blank">
       <label for="ml-e">新着をメールで受け取る</label>
@@ -1339,7 +1339,7 @@ function closeWelcomeCard(){
 <div class="bg"><div><h2>国の資産と負債</h2><p class="bw" id="bsW"></p><div id="bsB"></div><button type="button" class="bo" id="bsO" aria-expanded="false" aria-controls="bsD">内訳を見る</button></div>
 <div><svg id="bsC" height="158" role="img" aria-label="2003年度から2025年度までの資産と負債の推移"></svg></div></div>
 <div id="bsD" hidden></div>
-</section>
+<p class="csvl">CSV：<a href="datasets/national_balance_sheet.csv" download>国の資産と負債（2003〜2025年度末）</a></p></section>
 <script>
 // 国の資産と負債（一般会計・特別会計の合算、各年度末、兆円）。出典：財務省「国の財務書類」
 var FOJ_BS=(function(){
@@ -1389,9 +1389,9 @@ var FOJ_BS=(function(){
   return {T:T,A:A,L:L,set:function(y){ y=+y; wait=y>Y1?y+"年度末の額はまだ公表されていないため、公表済みで最も新しい年度を出しています。":""; cur=Math.max(Y0,Math.min(Y1,y)); draw(); }};
 })();
 </script>
-<section id="nen" aria-labelledby="nent" hidden><h2 id="nent">契約の年度のちがい</h2><div class="nt-b" role="group" aria-label="比べる年度"></div><div class="g2"><div><h3></h3><div class="nb"></div></div><div><h3>役所ごとの増減<small>押すと、その役所の画面へ</small></h3><div class="dx" aria-hidden="true"></div><div class="dl"></div><button type="button" class="fc-more" hidden></button></div></div><p class="nn"></p></section>
+<section id="nen" aria-labelledby="nent" hidden><h2 id="nent">契約の年度のちがい</h2><div class="nt-b" role="group" aria-label="比べる年度"></div><div class="g2"><div><h3></h3><div class="nb"></div></div><div><h3>役所ごとの増減<small>押すと、その役所の画面へ</small></h3><div class="dx" aria-hidden="true"></div><div class="dl"></div><button type="button" class="fc-more" hidden></button></div></div><p class="nn"></p><p class="csvl">CSV：<a href="datasets/contracts_yoy.csv" download>役所ごとの増減</a>、<a href="datasets/contracts_monthly.csv" download>役所ごと・月ごとの契約額</a></p></section>
 <style>
-.nb{display:grid;gap:14px}.nb h4{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 4px;font-size:13.5px;font-weight:700;color:#e6edf3;line-height:1.5}.nb h4 i{font-style:normal;font-weight:400;font-size:12.5px;color:#c9d1d9}
+.csvl{font-size:12.5px;line-height:1.9;color:#98a4b1;margin:10px 0 0}.csvl a{color:#7dd3fc;display:inline-block;padding:3px 0}.nb{display:grid;gap:14px}.nb h4{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 4px;font-size:13.5px;font-weight:700;color:#e6edf3;line-height:1.5}.nb h4 i{font-style:normal;font-weight:400;font-size:12.5px;color:#c9d1d9}
 .nb p{display:grid;grid-template-columns:4.6em minmax(0,1fr) 12em;gap:8px;align-items:center;margin:0;padding:2px 0;font-size:12.5px;color:#98a4b1;line-height:1.4}.nb p u{display:block;height:14px;border-radius:0 4px 4px 0;min-width:2px}.nb p b{font-weight:700;color:#e6edf3;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.nb p b i{font-style:normal;font-weight:400;color:#98a4b1;font-size:12px;margin-left:6px}
 .nt-b{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.nt-b button{padding:7px 12px;min-height:36px;border:1px solid #30363d;border-radius:6px;background:#0d1117;color:#c9d1d9;font:inherit;font-size:13px;cursor:pointer;text-align:left}.nt-b button[aria-pressed=true]{border-color:#7dd3fc;color:#f0f6fc;background:#10243a}.nt-b button:focus-visible,#nen button:focus-visible,#nen a:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
 .nn ul{margin:2px 0 8px;padding-left:1.2em}.nn b{color:#e6edf3}#nen [hidden]{display:none}.nn{font-size:12.5px;line-height:1.75;color:#98a4b1;margin:10px 0 0;max-width:60em}
@@ -1686,6 +1686,7 @@ var FOJ_BS=(function(){
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;border-bottom:1px solid #30363d;padding-bottom:12px" id="reempTabs"></div>
     <div style="font-size:12px;color:#6e7681;margin-bottom:12px">違う再就職先が3か所以上あった人の一覧です。名前を押すと、再就職先が出ます</div>
     <div id="reempPersons"></div>
+    <p class="csvl">CSV：<a href="datasets/reemployment.csv" download>再就職の公表（1件ずつ、氏名なし）</a>、<a href="datasets/reemployment_summary.csv" download>年度ごとの件数</a></p>
     <div id="hoshu" style="margin-top:32px"></div>
     <script src="data/hoshu.js?v=51"></script>
     <script>
@@ -6884,7 +6885,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=71-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=72-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
@@ -6986,7 +6987,7 @@ function open(o){ var X=$("deep"), my=++no; X.hidden=false; X.innerHTML='<p clas
     X.innerHTML='<button type="button" class="fc-x">× 閉じる</button><h2>'+nm+'</h2><div class="fc-s">'+YS.map(function(z){return '<button type="button" data-y="'+z+'" aria-pressed="'+(z===y)+'">'+z+'年度'+(z===2026?"（途中）":"")+'　'+C(F[z].length)+'件　<i>'+yen(sum(F[z]))+'</i></button>';}).join("")+'</div>'+
       (G.length===1?'<button type="button" class="fc-more" style="margin:12px 0" data-c="'+E(G[0].c.key)+'">📊 '+E(G[0].c[0])+' のまとめを見る<span style="font-weight:400">（役所ごと・月ごと・再就職）</span></button>':G.length>1?'<p class="fc-l">📊 会社を押すと、その会社のまとめ（役所ごと・月ごと・再就職）が出ます</p><div class="fc-c">'+G.slice(0,12).map(function(x){return '<button type="button" data-c="'+E(x.c.key)+'">'+E(x.c[0])+' <i>'+C(x.n)+'件</i></button>';}).join("")+'</div>':"")+
       (o.c&&R.length?'<div id="kc"></div><h2 style="font-size:16px">契約の一覧</h2><div id="kj"></div>':"")+(R.length?'<div id="dl"></div>':'<p class="fc-l">'+y+'年度には見つかりませんでした。会社名の一部だけにするか、「株式会社」を取って試してください。</p>')+
-      '<p class="fc-l">'+(J.length&&!o.c?"このうち"+C(J.length)+"件は共同で受けた契約で、金額は受けた会社全部の合計です。":"")+'探せるのは2024年度から2026年度です。2026年度は毎週更新する途中の数字です。2025年度は、沖縄総合事務局、総務省の4〜11月分、農林水産省の特別会計の分などが入っていません。2024年度は、資料がもう公表されていない役所が多く、法務省、総務省、経済産業省、北陸・近畿・中国・四国・九州の地方整備局、九州防衛局の分と、東北地方整備局の4〜11月分が入っていません。外務省と公正取引委員会は2026年度の分だけです。外務省は、大使館などの在外公館の分も入っていません。どの年度も、金融庁、観光庁、気象庁、海上保安庁、自衛隊の部隊が結んだ契約などは、まだ入っていません。</p>';
+      '<p class="fc-l">'+(J.length&&!o.c?"このうち"+C(J.length)+"件は共同で受けた契約で、金額は受けた会社全部の合計です。":"")+'探せるのは2024年度から2026年度です。2026年度は毎週更新する途中の数字です。2025年度は、沖縄総合事務局、総務省の4〜11月分、農林水産省の特別会計の分などが入っていません。2024年度は、資料がもう公表されていない役所が多く、法務省、総務省、経済産業省、北陸・近畿・中国・四国・九州の地方整備局、九州防衛局の分と、東北地方整備局の4〜11月分が入っていません。外務省と公正取引委員会は2026年度の分だけです。外務省は、大使館などの在外公館の分も入っていません。どの年度も、金融庁、観光庁、気象庁、海上保安庁、自衛隊の部隊が結んだ契約などは、まだ入っていません。</p><p class="csvl">CSV：<a href="datasets/contracts_fy2026.csv" download>2026年度の契約</a>、<a href="datasets/contracts_fy2025.csv" download>2025年度</a>、<a href="datasets/contracts_fy2024.csv" download>2024年度</a></p>';
     if(R.length) cards($("dl"),d,R); if(o.c&&R.length) { var red=function(Q){cards($("dl"),d,Q); tab(0);}, KJ=$("kj"), jn=NM(F[y][0]?d.co[F[y][0][1]][0]:""), JV=jn.length<3?[]:d.r.filter(function(r){var c=d.co[r[1]];return c[2]&&NM(c[0]).indexOf(jn)>=0;}), tab=function(n){[].forEach.call(KJ.querySelectorAll("button"),function(b,i){b.setAttribute("aria-pressed",i===n);});};
       // 共同で受けた契約：相手の名前の中に、この会社の名前が出てくるもの。金額は受けた会社全部の合計なので、会社の合計には足さない
       KJ.innerHTML=JV.length?'<div class="fc-s"><button type="button" aria-pressed="true">1社で受けた契約　'+C(R.length)+'件　<i>'+yen(sum(R))+'</i></button><button type="button" aria-pressed="false">共同で受けた契約　'+C(JV.length)+'件　<i>'+yen(sum(JV))+'</i></button></div><p class="fc-l">共同で受けた契約の金額は、受けた会社全部の合計です。この会社の取り分は公表されていないため、上のグラフと合計には入れていません。相手の名前の中に、この会社の名前が書かれているものだけを集めました。</p>':'<p class="fc-l">この会社が1社で受けた契約だけです。ほかの会社と共同で受けた契約は、'+y+'年度には名前で見つかりませんでした。</p>';
