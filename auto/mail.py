@@ -42,6 +42,6 @@ if __name__ == "__main__":
     with urllib.request.urlopen(r, timeout=30) as q: print("下書きを置いた", q.status)
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if topic:
-        n = dict(topic=topic, title="FOJ 新着メールの下書きができました", message=m[0] + "\nButtondownの Emails で中身を見て、送信してください", priority=3, click="https://buttondown.com/emails")
+        n = dict(topic=topic, title="FOJ 新着メールの下書きができました", message=m[0] + "\nButtondownに【FOJのアカウント】で入り、Emails で中身を見て送信してください（TWIのアカウントには出ません）", priority=3)
         try: urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", json.dumps(n).encode(), {"Content-Type": "application/json"}), timeout=20); print("通知した")
         except Exception as e: print("通知を送れなかった:", type(e).__name__)
