@@ -1120,7 +1120,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
       <button id="ml-b" type="button" aria-expanded="false" aria-controls="ml">✉ 新着</button>
-      <span class="nt-ver">v69 / 2026.12.30</span>
+      <span class="nt-ver">v70 / 2026.12.30</span>
     </div>
     <form id="ml" hidden action="https://buttondown.com/api/emails/embed-subscribe/fiscal-osint-japan" method="post" target="_blank">
       <label for="ml-e">新着をメールで受け取る</label>
@@ -6884,7 +6884,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=69-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=70-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
@@ -6892,9 +6892,9 @@ var FAIL='<p class="fc-l">契約の一覧を読み込めませんでした。通
 // ---- 四角の並び（並べかえ・方法でしぼる・押すと案件詳細）
 function detail(x,d,r,ti){
   var c=d.co[r[1]],o=d.of[r[0]],kd=r[5]?"随意契約":"競争入札";
-  var w=function(a,v){return '<div class="mlit-inline-detail-row"><span>'+a+'</span><span>'+v+'</span></div>';}, solo=c[0].charAt(0)!=="（"&&!c[2];
+  var w=function(a,v){return '<div class="mlit-inline-detail-row"><span>'+a+'</span><span>'+v+'</span></div>';}, solo=c[0].charAt(0)!=="（"&&!c[2]&&st().c!==c.key;
       x.innerHTML='<div class="mlit-inline-detail-title">'+ti+'</div><div class="mlit-inline-detail-project">'+E(r[2])+'</div>'+w("発注",E(o.name))+w("方式",kd)+w("受注者",E(c[0])+(solo?'<br><button type="button" class="lk">📊 この会社のまとめを見る</button>':""))+w("契約額",r[4]==null?E(r[8]||"記載なし")+"（公表資料の書き方のまま）":C(r[4])+"円"+(c[2]?"（受けた会社全部の合計）":""))+(r[7]!=null?w("落札率",r[7]+"%（予定価格に対する割合）"):"")+w("契約日",E(day(r[3])))+w("出典",'<a href="'+E(o.page)+'" target="_blank" rel="noopener">'+E(o.name)+'の公表ページ</a>（'+E(r[9].replace(/^(\d+)-0?(\d+)$/,"$1年$2月分"))+'）')+'<div style="font-size:11.5px;color:#8fa3bf;line-height:1.7;margin-top:8px">公表資料をそのまま並べたもので、会社や役所を評価するものではありません。</div>';
-      var k=x.querySelector(".lk"); if(k) k.onclick=function(){location.hash=link({y:d.y,c:c.key});}; }
+      var k=x.querySelector(".lk"); if(k) k.onclick=function(){var h=link({y:d.y,c:c.key}); if(location.hash===h) route(); else location.hash=h;}; }
 function cards(box,d,R,ki0){
   var so="a",ki=ki0||"",n=20,cur; box.className="fc";
   box.innerHTML='<div class="fc-t"><label>並べかえ<select><option value="a">金額の大きい順</option><option value="d">新しい順</option></select></label><label>方法<select><option value="">すべて</option><option value="0">競争入札</option><option value="1">随意契約</option></select></label><span></span></div><div></div><button type="button" class="fc-more">続きを見る</button>';
