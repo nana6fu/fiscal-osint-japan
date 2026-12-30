@@ -1,14 +1,15 @@
-"""2025年度だけ：いま役所のサイトから取り直せない3つの局（関東・中国・北海道）の入札結果を、2026年春に集めた手元の資料（mlit_*_dl/*_r7_all_full.json）から足し、
+"""2025年度だけ：いま役所のサイトから取り直せない2つの局（中国・北海道）の入札結果を、2026年春に集めた手元の資料（mlit_*_dl/*_r7_all_full.json）から足し、
 search_fy2025.js・top_fy2025.js・contracts_fy2025.csv・auto2025.js を作る。1回だけ使う。
 使い方: FOJ_FY=2025 FOJ_WORK=<集めた資料の置き場> FOJ_NEW=<今回集めた役所> python3 auto/legacy2025.py
 手元の資料の契約金額は税抜き。ほかの局の7,500件あまりで、1.1倍すると公表資料の契約金額（税込み）と合うことを確かめた。"""
 import datetime, json, os, re, unicodedata, sys
 import update as U
+from legacy2024 import tasu
 P = U.ROOT; NF = lambda s: re.sub(r"\s+", " ", unicodedata.normalize("NFKC", s or "")).strip()
 U.SRC["cgr"] = dict(U.SRC["thr"], name="国土交通省 中国地方整備局", page="https://www.cgr.mlit.go.jp/", src="国土交通省 中国地方整備局 入札結果")
-for k, n, u in (("ktr", "関東地方整備局", "https://www.ktr.mlit.go.jp/"), ("hkd", "北海道開発局", "https://www.hkd.mlit.go.jp/")): U.SRC[k] = dict(U.SRC["thr"], name="国土交通省 " + n, page=u, src=f"国土交通省 {n} 入札結果")
+for k, n, u in (("hkd", "北海道開発局", "https://www.hkd.mlit.go.jp/"),): U.SRC[k] = dict(U.SRC["thr"], name="国土交通省 " + n, page=u, src=f"国土交通省 {n} 入札結果")
 FACT = "<strong>元の資料</strong>：この局の分は、2026年春に集めた「入札結果」の一覧から作った。ほかの局の「契約の公表」の一覧とは資料が違う。金額は税抜きで書かれているため、1.1倍して税込みにそろえた。"
-for k in ("ktr", "cgr", "hkd"): U.SRC[k].update(fact=FACT, extra="", nonum="総額の書かれていない")
+for k in ("cgr", "hkd"): U.SRC[k].update(fact=FACT, extra="", nonum="総額の書かれていない")
 U.SRC["atla"].update(fact="<strong>役所がまとめた実績との比較</strong>：防衛装備庁が別に公表している「中央調達における令和7年度調達実績」は6,660件・4兆7,887億円。このサイトの集計のほうが52件・約596億円少ない。1件ずつの公表に出ていない契約があるとみられるが、差の内訳は公表資料からは分からない。")
 U.SRC["fukko"].update(fact="<strong>福島国際研究教育機構（F-REI）の敷地整備</strong>：都市再生機構との103.54億円の随意契約が、この年度の合計の半分あまりを占める。公表資料には、公募したところ、ほかに参加の意思を示した者がいなかったことが、理由として書かれている。")
 U.SRC["mhon"].update(fact="<strong>入れていない契約</strong>：公表資料の契約日が令和7年度の外になっている、または空欄の3件は、書きまちがいとみられるが確かめられないため、入れていない。")
@@ -26,11 +27,11 @@ def legacy(k, d):
 def main():
     now = datetime.datetime.now(U.JST); st = json.loads(U.STATE.read_text()); R = []; new = f"{now:%Y年%-m月%-d日}"
     for s in U.SRC:
-        if s in ("ktr", "cgr", "hkd"): R += legacy(s, {"ktr": "kanto", "cgr": "chugoku", "hkd": "hokkaido"}[s]); continue
+        if s in ("cgr", "hkd"): R += legacy(s, {"cgr": "chugoku", "hkd": "hokkaido"}[s]); continue
         f = {f"{s}/{p.name}": p.read_bytes() for p in (U.RAW / s).glob("*") if p.suffix in (".xlsx", ".xls", ".pdf")}
         if f: R += U.load(f)
     # 手元の資料には、同じ年度の外の契約が混ざっていないか
-    R = [r for r in R if U.fy(r["y"], r["m"]) == 2025]; U.problems.clear()
+    R = tasu([r for r in R if U.fy(r["y"], r["m"]) == 2025], "mlit_kanto_dl/kanto_r7_all_full.json", "2026年3月の工事など"); U.problems.clear()
     for r in R:
         if re.match(r"Sky\s*株式\s*(/\s*)?大阪府", r["party"], re.I): r["party"] = re.sub(r"^Sky\s*株式\s*(/\s*)?大阪府", "Sky株式会社 / 大阪府", r["party"], flags=re.I)   # 公表資料の書き落とし
         if r["src"] == "daj" and r["party"] == "個人": r["party"] = "個人（名前は書かれていない）"

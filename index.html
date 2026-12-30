@@ -1120,7 +1120,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
       <button id="ml-b" type="button" aria-expanded="false" aria-controls="ml">✉ 新着</button>
-      <span class="nt-ver">v68 / 2026.12.30</span>
+      <span class="nt-ver">v69 / 2026.12.30</span>
     </div>
     <form id="ml" hidden action="https://buttondown.com/api/emails/embed-subscribe/fiscal-osint-japan" method="post" target="_blank">
       <label for="ml-e">新着をメールで受け取る</label>
@@ -1228,7 +1228,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
 .kc .ko b{font-weight:400;overflow-wrap:anywhere;line-height:1.35}.kc .ko u{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--k);min-width:2px}.kc .ko s{text-decoration:none;text-align:right;font-variant-numeric:tabular-nums}.kc .ko s i{font-style:normal;color:#8b98a6;margin-left:6px;font-size:12px}
 @media(max-width:480px){.kc .ko{grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:5px 4px}.kc .ko u{grid-column:1/-1;grid-row:2;height:8px}}
 .kc .km{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:1px solid #30363d}.kc .km button{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0;border:0;background:none;cursor:pointer}.kc .km button:hover,.kc .km button[aria-pressed=true]{background:#101a28}
-.kc .km u{display:block;width:42%;max-width:14px;border-radius:4px 4px 0 0}.kc .kx{display:flex;gap:4px;font-size:11.5px;color:#98a4b1;margin-top:4px}.kc .kx span{flex:1;text-align:center}
+.kc .km u{display:block;width:28%;max-width:11px;border-radius:4px 4px 0 0}.kc .kx{display:flex;gap:4px;font-size:11.5px;color:#98a4b1;margin-top:4px}.kc .kx span{flex:1;text-align:center}
 .kc .kg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#c9d1d9;margin-bottom:8px}.kc .kg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);margin-right:6px}.kc .kg .kh{color:#98a4b1}.kc .kg .kh::before{display:none}.kc .kv{min-height:3.4em;margin:8px 0 0;font-size:13px;line-height:1.7;color:#c9d1d9}
 .kc .ky{margin:0;padding:0;list-style:none}.kc .ky li{padding:7px 0;border-bottom:1px solid #18222f;font-size:14px;line-height:1.75;color:#d5dce4;overflow-wrap:anywhere}.kc .ky strong{color:#8ff0b4}
 .kc .kt{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}.kc .kt th{text-align:left;font-weight:400;font-size:12px;color:#98a4b1;padding:4px 10px 4px 0;border-bottom:1px solid #30363d}.kc .kt td{padding:6px 10px 6px 0;border-bottom:1px solid #18222f;color:#d5dce4;vertical-align:top;overflow-wrap:anywhere}.hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}.hs>div{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:14px 16px}.hs p{margin:0 0 4px;font-size:13.5px;line-height:1.7}.hs ul{list-style:none;margin:8px 0;padding:0}.hs li{display:grid;grid-template-columns:5em 7.5em 1fr;gap:4px 8px;align-items:baseline;border-top:1px solid #21262d;padding:7px 0;font-size:12.5px}.hs li b{color:#ffa657;font-size:15px}.gb{all:unset;cursor:pointer;color:#7dd3fc;text-decoration:underline;text-underline-offset:3px}.gb:focus-visible{outline:2px solid #4ade80;outline-offset:2px}#gp{margin:auto;border:1px solid #30363d;border-radius:10px;background:#0d1117;color:#c9d1d9;padding:16px;width:min(900px,94vw);max-width:none;max-height:88vh;overflow:auto;box-sizing:border-box;font-size:14px;line-height:1.7}#gp::backdrop{background:rgba(0,0,0,.7)}#gp p{margin:0 0 8px}#gp button{float:right;background:#161b22;color:#c9d1d9;border:1px solid #30363d;border-radius:6px;padding:7px 12px;font-size:13px;cursor:pointer}#gp .gi{overflow-x:auto;background:#fff;border-radius:6px;margin:10px 0;clear:both}#gp img{display:block;width:100%;min-width:560px;height:auto}#gp a{color:#7dd3fc}#gp small{color:#8b949e}.hs small{font-size:11.5px;color:#8b949e;line-height:1.6}@media(max-width:480px){.hs li{grid-template-columns:5em 1fr}.hs li div{grid-column:1/3}}
@@ -1389,6 +1389,19 @@ var FOJ_BS=(function(){
   return {T:T,A:A,L:L,set:function(y){ y=+y; wait=y>Y1?y+"年度末の額はまだ公表されていないため、公表済みで最も新しい年度を出しています。":""; cur=Math.max(Y0,Math.min(Y1,y)); draw(); }};
 })();
 </script>
+<section id="nen" aria-labelledby="nent" hidden><h2 id="nent">契約の年度のちがい</h2><div class="nt-b" role="group" aria-label="比べる年度"></div><div class="g2"><div><h3></h3><div class="nb"></div></div><div><h3>役所ごとの増減<small>押すと、その役所の画面へ</small></h3><div class="dx" aria-hidden="true"></div><div class="dl"></div><button type="button" class="fc-more" hidden></button></div></div><p class="nn"></p></section>
+<style>
+.nb{display:grid;gap:14px}.nb h4{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 4px;font-size:13.5px;font-weight:700;color:#e6edf3;line-height:1.5}.nb h4 i{font-style:normal;font-weight:400;font-size:12.5px;color:#c9d1d9}
+.nb p{display:grid;grid-template-columns:4.6em minmax(0,1fr) 12em;gap:8px;align-items:center;margin:0;padding:2px 0;font-size:12.5px;color:#98a4b1;line-height:1.4}.nb p u{display:block;height:14px;border-radius:0 4px 4px 0;min-width:2px}.nb p b{font-weight:700;color:#e6edf3;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.nb p b i{font-style:normal;font-weight:400;color:#98a4b1;font-size:12px;margin-left:6px}
+.nt-b{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.nt-b button{padding:7px 12px;min-height:36px;border:1px solid #30363d;border-radius:6px;background:#0d1117;color:#c9d1d9;font:inherit;font-size:13px;cursor:pointer;text-align:left}.nt-b button[aria-pressed=true]{border-color:#7dd3fc;color:#f0f6fc;background:#10243a}.nt-b button:focus-visible,#nen button:focus-visible,#nen a:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
+.nn ul{margin:2px 0 8px;padding-left:1.2em}.nn b{color:#e6edf3}#nen [hidden]{display:none}.nn{font-size:12.5px;line-height:1.75;color:#98a4b1;margin:10px 0 0;max-width:60em}
+#nen{scroll-margin-top:calc(var(--nav-h,110px) + 4px);border-bottom:1px solid var(--border);padding:14px 18px 14px;background:rgba(8,12,16,.55)}#nen h2{font-size:14px;font-weight:900;color:var(--text-bright);margin:0 0 8px}#nen .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}@media(max-width:720px){#nen .g2{grid-template-columns:minmax(0,1fr);gap:18px}}
+#nen h3{font-size:13px;font-weight:700;color:#e6edf3;margin:0 0 6px}#nen h3 small{font-weight:400;color:#98a4b1;font-size:12px;margin-left:6px}
+.dv{display:block;color:inherit;text-decoration:none;padding:5px 4px 6px;border-radius:4px}.dv:hover{background:#101a2a}.dv span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:12.5px;line-height:1.5;color:#c9d1d9}.dv span i{font-style:normal;color:#98a4b1;font-variant-numeric:tabular-nums}.dv span i b{color:#e6edf3;margin-left:6px;display:inline-block;min-width:4em;text-align:right}
+.dv em{display:block;position:relative;height:12px;margin-top:2px;background:linear-gradient(#6e7681,#6e7681) 33.33% 0/1px 100% no-repeat}.dv em u{position:absolute;top:1px;height:10px;min-width:2px}
+.dx{position:relative;height:18px;font-size:11.5px;color:#98a4b1;margin:0 4px}.dx i{position:absolute;line-height:18px;top:0;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+</style>
+
 
 <div class="layout">
   <div id="nav-ministries" style="position:relative;top:-60px;"></div>
@@ -1945,6 +1958,7 @@ Fiscal OSINT Japan に掲載される情報は、各省庁・自治体・法人�
 
 <script src="data/auto/contracts.js"></script>
 <script src="data/auto/contracts_fy2025.js"></script>
+<script src="data/auto/contracts_fy2024.js"></script>
 <script>
 var API_KEY = "YOUR_API_KEY_HERE";
 
@@ -2313,7 +2327,7 @@ DVD収録ファイルは本PDF1件。収録PDFのみからは、個々の黒塗�
   },
   {
     id:"daj", name:"デジタル庁", alert:false, tag:"マイナンバー・ガバメントクラウド・行政DX",
-    note:"令和5年度のデジタル庁随意契約は11ヶ月集計で337.5億円（2月分はデジタル庁サーバー側のURL変更により取得不能・欠損）。令和6年度の827.8億円と比べると約3分の1規模。令和5年度はNTTグループ（NTTコミュニケーションズ43.1億・NTTデータ33.8億）が最も多い。",
+    note:"令和5年度のデジタル庁随意契約は11ヶ月集計で337.5億円（2月分はデジタル庁サーバー側のURL変更により取得不能・欠損）。令和6年度の949.93億円と比べると約3分の1規模。令和5年度はNTTグループ（NTTコミュニケーションズ43.1億・NTTデータ33.8億）が最も多い。",
     primary_facts:[
       {text:"<strong>令和5年度 随意契約合計：337.5億円（11ヶ月集計・2月分欠損）</strong>。2月分はデジタル庁による公表URLの変更により取得不能。出典：デジタル庁 公共調達適正化情報公表（令和5年度）月次Excel11ヶ月集計", src:"daj_zuii_r5"},
       {text:"<strong>上位受注企業（令和5年度・随意契約）</strong>：行政情報システム研究所32.8億、東京センチュリー26.5億（リース）、NTTコミュニケーションズ24.7億、ミラボ19.6億、アクセンチュア16.6億、富士通13.0億。NTTデータは表記の違いで集計が分かれているため、見直し中", src:"daj_zuii_r5"},
@@ -2537,36 +2551,6 @@ DVD収録ファイルは本PDF1件。収録PDFのみからは、個々の黒塗�
 
 var MINISTRIES_2024 = [
   {
-    id:"mhlw_2024", name:"厚生労働省", alert:false, tag:"労働保険・年金特会・本省R6",
-    accounts:[
-      {name:"雇用保険特別会計（雇用勘定）",amount_oku:928,src_key:"mhlw_nenkin_r5",src_url:"https://www.mhlw.go.jp/sinsei/chotatu/zuii/24honsyo.html",alert:false},
-      {name:"年金特別会計（業務勘定）",amount_oku:906,src_key:"mhlw_nenkin_r5",src_url:"https://www.mhlw.go.jp/sinsei/chotatu/zuii/24honsyo.html",alert:false},
-      {name:"労働保険特別会計（労災勘定）",amount_oku:293,src_key:"mhlw_nenkin_r5",src_url:"https://www.mhlw.go.jp/sinsei/chotatu/zuii/24honsyo.html",alert:false},
-      {name:"労働保険特別会計（徴収勘定）",amount_oku:178,src_key:"mhlw_nenkin_r5",src_url:"https://www.mhlw.go.jp/sinsei/chotatu/zuii/24honsyo.html",alert:false},
-    ],
-    note:"令和6年度の集計した調達総額は4勘定合算で約2,304億円（R5比 -1,140億円）。うち随意契約は約1,202億円（52.2%）。年金特別会計はNTTデータが記録管理・基礎年金番号管理システム等で278億円、日立製作所が電子計算組織装置144億円をいずれも「競争不存在」の随意契約で受注し継続。雇用勘定ではハローワークシステム関連を富士通が266億円受注し、その97.6%が随意契約。徴収勘定では富士通＋東京センチュリーが労働保険適用徴収システム更改を128億円（1者応札・落札率98.5%）で受注。アクセンチュアは雇用勘定で助成金電子申請サブシステム76億円を新規獲得しR5(50億)から60%増。",
-    primary_facts:[
-      {text:"4勘定合計：<strong>2,304億円</strong>（R5比 -1,140億円。勘定別の数字は四捨五入しているため、足すと2,305億円になる）／随意契約比率<strong>52.2%</strong>・1,202億円", src:"mhlw_r6_pdf"},
-      {text:"競争入札437件中<strong>358件（81.9%）が1者応札</strong>・金額ベース63.9%が応札1者", src:"mhlw_r6_pdf"},
-      {text:"NTTデータ588億・富士通266億・日立161億の3社で<strong>1,015億円</strong>（全体の44%）。ほかに日本電気＋NECキャピタルが351億円", src:"mhlw_r6_pdf"},
-      {text:"NTTデータ随意比率<strong>59.5%</strong>（記録管理278億は随意、労基行政システムは競争入札で応札1者）", src:"mhlw_r6_pdf"},
-      {text:"富士通随意比率<strong>97.6%</strong>（ハローワークシステム：センター72億・拠点85億・改修63億等いずれも「競争不存在」随意）", src:"mhlw_r6_pdf"},
-      {text:"日立製作所随意比率<strong>99.8%</strong>（年金システム：電子計算組織装置144億・各種改修10件以上）", src:"mhlw_r6_pdf"},
-      {text:"アクセンチュア：R5(50億)→<strong>R6(81億)</strong>。ハローワーク助成金電子申請サブシステム76億を1者応札・落札率90.2%で受注", src:"mhlw_r6_pdf"},
-      {text:"勘定別：雇用928億・年金906億・労災293億・徴収178億。徴収はR5(28億)から<strong>178億に増加</strong>（労働保険徴収システム更改128億計上）", src:"mhlw_r6_pdf"},
-    ],
-    houjin:[
-      {name:"株式会社NTTデータ",region:"4勘定横断",amount_oku:588,gyomu:"年金記録管理278億・労基行政システム保守90億・労災レセプト48億・運用38億等（随意59.5%）"},
-      {name:"日本電気＋NECキャピタル",region:"年金（業務）勘定",amount_oku:351,gyomu:"年金経過管理・電子決裁更改：仮想化基盤211億＋データベース141億（2者応札・80%水準）"},
-      {name:"富士通株式会社",region:"4勘定横断（主に雇用）",amount_oku:266,gyomu:"ハローワーク拠点設備85億・センター設備72億・改修63億・トナー32億等（随意97.6%）"},
-      {name:"富士通＋東京センチュリー",region:"徴収・年金勘定",amount_oku:162,gyomu:"労働保険適用徴収システム更改128億（1者応札・98.5%）＋年金フェーズ2基盤34億"},
-      {name:"株式会社日立製作所",region:"年金（業務）勘定",amount_oku:161,gyomu:"電子計算組織装置賃貸借144億・職歴審査再構築5億・各種改修14件（随意99.8%）"},
-      {name:"アクセンチュア株式会社",region:"雇用保険勘定",amount_oku:81,gyomu:"助成金電子申請サブシステム運用76億（1者応札・落札率90.2%）＋年金システム関連5億"},
-      {name:"パソナ株式会社",region:"雇用保険勘定",amount_oku:41,gyomu:"キャリア形成・リスキリング推進事業3,685億のうち37億・育児介護休業推進・特区雇用相談"},
-      {name:"沖電気工業株式会社",region:"雇用保険勘定",amount_oku:32,gyomu:"ハローワーク消耗品（トナーカートリッジ類）1者応札・落札率90.8%"},
-    ],
-  },
-  {
     id:"mlit", name:"国土交通省", alert:false, tag:"道路・治水・港湾・空港",
     note:"2024年度は競争入札が原則。直轄事業（道路・治水・砂防・ダム・営繕等）総計約2.3兆円の入札データが全て公開。工事の内訳は治水・砂防が約6割、道路が約3割。発注者支援業務297件・計299.7億円の平均落札率85.0%（2006年の97.3%から12ポイント改善）。",
     primary_facts:[
@@ -2638,82 +2622,6 @@ var MINISTRIES_2024 = [
        note:"港湾空港部の入札結果は別途公開。",
        contract:"一般競争入札",src_key:"ktr_nyusatsu",src_url:"https://www.ktr.mlit.go.jp/nyuusatu/index00000028.html"},
     ]
-  },
-  {
-    id:"daj", name:"デジタル庁", alert:false, tag:"マイナンバー・ガバメントクラウド・行政DX",
-    note:"2021年9月発足。マイナポータル・ガバメントクラウド・行政システム標準化を所管。令和6年度随意契約全件合計：827.8億円（月次Excel全12ヶ月集計）。ガバメントクラウドはAWS・Google Cloud・Azure・OCI・さくらのクラウドが採択。",
-    primary_facts:[
-      {text:"<strong>アクセンチュア：デジタル庁が指名停止（令和7年9月26日〜令和8年1月25日）</strong>。必要な再委託の申請をせずに再委託していたことを「不正又は不誠実な行為」と認定。", src:"daj_meisho"},
-      {text:"<strong>ガバメントクラウド：AWS・Google Cloud・Azure・OCI・さくらのクラウドが採択</strong>。選定理由は非公表。", src:"daj_zuii_r6"},
-      {text:"<strong>e-Govのガバメントクラウド（AWS）移行の設計開発</strong>：NECが落札。応札は富士通・NECの2者。", src:"daj_zuii_r6"},
-      {text:"<strong>令和6年度 随意契約全件集計（12ヶ月・月次Excel全件）：合計827.8億円</strong>。①アクセンチュア228.8億（全体の27.6%）②NTTデータ148.4億（17.9%）③日立システムズ104.8億（単独）④日本マイクロソフト38.4億⑤パナソニックコネクト29.2億。上位3社で全体の58%。※4月分はデジタル庁が2024年12月に更新版を公表（修正後の最新値）。出典：デジタル庁 公共調達適正化情報公表（令和6年度）月次Excel全12ヶ月集計", src:"daj_zuii_r6"},
-    ],
-    houjin:[
-      {name:"アクセンチュア株式会社", region:"マイナポータル関連ほか", gyomu:"随意契約の合計（令和6年度・12か月集計。うちマイナポータル関連216億円）", amount_oku:228.8},
-      {name:"株式会社NTTデータ", region:"各種行政システム", gyomu:"国家資格等情報連携システム・e-Gov・補助金申請システム等", amount_oku:148.4},
-      {name:"株式会社日立システムズ＋日立製作所", region:"マイキープラットフォーム・各種システム", gyomu:"マイキープラットフォーム運用保守・各種システム保守", amount_oku:118},
-      {name:"Amazon Web Services（AWS）", region:"ガバメントクラウド", gyomu:"ガバメントクラウド基盤提供（採択クラウドサービス）", amount_oku:null},
-      {name:"Google Cloud", region:"ガバメントクラウド", gyomu:"ガバメントクラウド基盤提供（採択クラウドサービス）", amount_oku:null},
-      {name:"日本電気株式会社（NEC）", region:"e-Gov", gyomu:"e-Govガバメントクラウド移行 設計開発", amount_oku:null},
-      {name:"富士通株式会社", region:"e-Gov・各種行政システム", gyomu:"e-Gov・各種システム", amount_oku:null},
-    ],
-    houjin_note:"令和6年度・主な契約の抜粋。出典：デジタル庁 公共調達情報公表・入札等監視委員会議事概要",
-    accounts:[
-      {name:"マイナポータル関連（情報提供等記録開示システム）",amount_oku:216,alert:false,
-       note:"アクセンチュアが47億（随意公募）＋169億（随意企画競争）の計216億円を受注。2014年から継続開発のモノリシックな構造を理由に随意契約が続く。",
-       contract:"随意契約（公募・企画競争）→変更契約の連発",
-       src_key:"daj_kanshi_r6",src_url:"https://www.digital.go.jp/procurement/bid-surveillance-commission/ee294e66-d874-4595-a2e3-fb84217906a0"},
-      {name:"ガバメントクラウド（基盤整備）",amount_oku:25,alert:false,
-       note:"確認済み（令和6年度・随意契約月次Excel全12ヶ月集計）：ガバメントクラウド関連随意契約24.6億円。NTTデータが運用支援・GCAS開発支援等で最大受注。AWS・Google Cloud・Azure・OCI・さくらのクラウドが採択。クラウド利用料自体は各省庁・自治体が直接支払うため本集計には含まれない。令和7年度以降は利用者負担に移行。",
-       contract:"随意契約・公募（複数クラウド採択）",
-       src_key:"daj_zuii_r6",src_url:"https://www.digital.go.jp/procurement/proper-public-procurement/2024"},
-      {name:"行政システム標準化・その他",amount_oku:33,alert:false,
-       note:"確認済み（令和6年度・随意契約月次Excel全12ヶ月集計）：e-Gov関連14.6億（NEC・富士通等）・標準化関連2.4億・デジタル田園都市・Well-Being指標・オンライン申請等16億。合計約33億円。",
-       contract:"競争入札・随意契約混在",
-       src_key:"daj_zuii_r6",src_url:"https://www.digital.go.jp/procurement/proper-public-procurement/2024"},
-    ]
-  },
-  {
-    id:"mof", name:"財務省", alert:false, tag:"国債・国有財産・外貨資産・国税庁システム",
-    note:"財務省本省の令和6年度随意契約合計は222億円。野村證券27億円は東京メトロIPO株式売出しの引受契約（競争入札なし）。外貨資産運用はBlackRock・Nomura Internationalに随意委託。一方で本省のITシステム（富士通1.5億・NTTデータ0.04億）は小規模。国税庁の随意契約データは別途集計予定。",
-    primary_facts:[
-      {text:"<strong>財務省本省 随意契約合計：222億円（令和6年度・月次Excel全件集計）</strong>。最大は独立行政法人造幣局171億円（全体の77%）。出典：<a href='https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm' target='_blank' style='color:#4a8aff'>財務省本省 公共調達適正化情報公表</a>", src:"mof_zuii_r6"},
-      {text:"<strong>野村證券27億円：東京メトロIPO株式売出し引受契約（令和6年10月）</strong>。競争入札なし・随意契約。東京メトロ上場時の国保有株売出しを野村證券が単独引受。国際引受はNomura International plc（5.5億円）。BlackRock Financial Management（6.6億円）は外国為替資金特別会計の外貨資産運用委託。", src:"mof_zuii_r6"},
-      {text:"<strong>財務省本省のITシステム調達は小規模</strong>：富士通1.5億（国有財産総合情報管理システム改修）・NTTデータ0.04億（マルチペイメントネットワーク保守）。財務省本省のIT随意契約は国交省・厚労省・デジタル庁と比較して極めて小さい。", src:"mof_zuii_r6"},
-      {text:"<strong>国税庁KSK：随意契約250.2億円（令和6年度・11ヶ月集計）。最大はBIT170億・日立63億</strong>。BIT（ビー・エス・デーインフォメーションテクノロジー）がKSKシステム機器借入（区分5・113億）＋KSKシステム開発改修（57億）を随意契約で受注。日立製作所は機器借入（区分4・63億）を随意契約。行政事業レビュー確認：令和6年度KSKシステム全体執行額は開発整備396億＋運用保守256億＝652億円。次世代KSK2（2026年9月稼働予定）はアクセンチュア主幹・5社計614億円で開発中。", src:"nta_chotatsu"},
-    ],
-    houjin:[
-      {name:"独立行政法人造幣局", region:"財務省本省", gyomu:"貨幣製造・勲章等製造（財務省所管の独立行政法人への随意契約）", amount_oku:171},
-      {name:"野村證券株式会社", region:"財務省本省", gyomu:"東京メトロIPO株式売出し引受（令和6年10月・随意契約）", amount_oku:27},
-      {name:"BlackRock Financial Management", region:"外国為替資金特別会計", gyomu:"外貨資産運用委託（随意契約）", amount_oku:7},
-      {name:"Nomura International plc", region:"外国為替資金特別会計", gyomu:"東京メトロIPO国際引受・外貨資産運用委託（随意契約）", amount_oku:6},
-      {name:"株式会社ビー・エス・デーインフォメーションテクノロジー（BIT）", region:"国税庁（KSKシステム）", gyomu:"KSKシステム機器借入・開発改修（区分5）・KSK2開発（5社の主幹）", amount_oku:170},
-      {name:"株式会社日立製作所", region:"国税庁（KSKシステム）", gyomu:"KSKシステム機器借入（区分4）・システム保守", amount_oku:63},
-      {name:"富士通株式会社", region:"財務省本省", gyomu:"国有財産総合情報管理システム改修・FABNETシステム賃貸借", amount_oku:2},
-    ],
-    houjin_note:"令和6年度・財務省本省 随意契約月次Excel全件集計。国税庁・財務局・税関は別途集計中。出典：財務省本省 公共調達適正化情報公表",
-    accounts:[
-      {name:"財務省本省（物品・役務）",amount_oku:222,alert:false,
-       note:"令和6年度随意契約合計222億円。造幣局171億（77%）・野村證券27億（東京メトロIPO引受）・BlackRock6.6億・Nomura International5.5億。ITシステム関連は富士通1.5億・NTTデータ0.04億と小規模。",
-       contract:"随意契約（独立行政法人・金融機関への委託が中心）",
-       src_key:"mof_zuii_r6",src_url:"https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm"},
-      {name:"国税庁（KSKシステム・KSK2開発）",amount_oku:652,alert:false,
-       note:"確認済み（令和6年度・随意契約11ヶ月分Excel集計）：随意契約合計250.2億円。最大はBIT（ビー・エス・デーインフォメーションテクノロジー）170億円（KSKシステム機器借入・開発改修）・日立63億円（機器借入）。BITはKSK2開発の主幹5社の1社（文祥堂情報通信部門が前身）。行政事業レビュー確認済み：令和6年度KSKシステム全体執行額は開発整備396億＋運用保守256億＝合計652億円。KSK2（次世代システム）は2026年9月稼働予定でアクセンチュア・NTTデータ・日本IBM・野村総研・BITの5社が計614億円で開発受注中。",
-       contract:"随意契約・競争入札混在（KSK2開発は5社分割・アクセンチュアが主幹）",
-       src_key:"nta_chotatsu",src_url:"https://rssystem.go.jp/project/d358f48e-f987-4ee3-a076-f47c96c7cda5"},
-      {name:"国債整理基金特別会計",amount_oku:2137100,alert:false,
-       note:"歳出¥213.71兆（R6決算）。うち公債等償還¥200.42兆＋利払い¥8.90兆。歳入¥216.83兆のうち、一般会計から¥25.69兆を繰入（国民の税金から国債償還へ）。60年償還ルールで毎年大量の借換債を発行・償還。日本最大の特別会計。",
-       contract:"歳出合計（決算ベース）",
-       src_key:"mof_zuii_r6",src_url:"https://www.mof.go.jp/about_mof/mof_budget/special_account/kokusaiseiri/2024account.html"},
-      {name:"外国為替資金特別会計",amount_oku:1870300,alert:false,
-       note:"資金残高¥187.03兆（令和7年3月31日時点）。外貨準備の中核・主に米国債を保有。R6決算では運用収入¥4.84兆、剰余金¥5.36兆、うち¥3.20兆を令和7年度一般会計へ繰入。為替介入の原資・いわゆる「埋蔵金」の本体。",
-       contract:"資金残高（決算ベース）",
-       src_key:"mof_zuii_r6",src_url:"https://www.mof.go.jp/about_mof/mof_budget/special_account/gaitame/2024account.html"},
-    ,
-      {name:"財政投融資特別会計",amount_oku:234300,alert:false,
-       note:"R6決算歳出¥23.43兆（前年比+67%）。資金残高¥126.49兆（前年¥133.45兆から減少）。⚡R5に開始した防衛力強化繰入は全勘定でゼロに（単発措置と判明）。JBIC受領計はR5¥1兆557億→R6¥2,750億で減少（融資¥1,540億+出資¥1,210億）。投資勘定に産業革新投資機構¥905億が新規登場。",
-       contract:"全勘定合計（決算ベース）",
-       src_key:"mof_zuii_r6",src_url:"https://www.mof.go.jp/about_mof/mof_budget/special_account/zaitou/2024account.html"}]
   },
   {
     id:"soumu", name:"総務省", alert:false, tag:"電波利用料・無線局管理システム・PARTNER",
@@ -2815,51 +2723,6 @@ var MINISTRIES_2024 = [
        src_key:'meti_r6', src_url:'https://www.meti.go.jp/information_2/publicoffer/R_00_bid_news_list.html'},
     ],
   },
-  {
-    id:"fukkocho", name:"復興庁", alert:false, tag:"R6はF-REI造成本格化(UR¥10億)・用地取得41件と増加・広告PR3社¥9.85億",
-    note:"令和6年度の復興庁公共調達は221件¥89.29億で、随意契約93.9%。前年(R5)からの主な変化は2点。①F-REI(福島国際研究教育機構)敷地整備の本格化:R5の調査業務段階(¥2.28億・7社分散)から、UR都市機構が¥10.05億で随意契約受注。②個人地権者からの用地取得が22件→41件と倍増(¥4.18億→¥9.12億)、避難指示解除区域での買い上げが本格化。広告・PR3社(電通PR¥3.87億・読売新聞¥3.70億・大日本印刷¥2.28億)合計¥9.85億は前年と同水準。補助金は300件¥73.34億で福島県¥31.85億が最大。",
-    primary_facts:[
-      {text:"<strong>R6公共調達221件¥89.29億・随意契約93.9%</strong>:競争入札39件¥5.41億 vs 随意契約182件¥83.88億。出典:<a href='https://www.reconstruction.go.jp/topics/post_39.html' target='_blank' style='color:#4a8aff'>復興庁 予算執行等に係る情報の公表</a>", src:"fukko_r7_proc"},
-      {text:"<strong>F-REI敷地整備の本格化:UR都市機構が¥10.05億で随意契約受注</strong>:2024年度、独立行政法人都市再生機構東北震災復興支援本部が「福島国際研究教育機構施設整備の敷地整備に関する業務」¥10.05億を随意契約で受注。R5(¥449万の技術支援業務)から本格的な敷地整備フェーズに移行。「公募したが特定法人以外応募なし」を理由とする。", src:"fukko_r7_proc"},
-      {text:"<strong>F-REI関連業務6件¥10.71億(R5の¥2.28億から4.7倍に拡大)</strong>:UR都市機構¥10.05億のほか、陸奥テックコンサルタント(用地補償)・三和技術コンサルタント(地盤調査)・双葉グリーン土木(除草)・都市技術・デロイトトーマツ(官民連携調査)等が受注。", src:"fukko_r7_proc"},
-      {text:"<strong>個人地権者からの用地取得が41件¥9.12億(R5の22件¥4.18億から倍増)</strong>:避難指示解除区域での土地・家屋の買い上げが本格化した年。R5の22件→R6の41件→R7は1件と推移し、R6が用地取得のピーク。1件平均¥2,224万円。", src:"fukko_r7_proc"},
-      {text:"<strong>広告・PR3社で3件¥9.85億</strong>:電通PRコンサルティング(海外情報発信)¥3.87億・読売新聞東京本社(風評払拭)¥3.70億・大日本印刷(大阪万博復興PR)¥2.28億。全件「企画競争による選定」を理由とする随意契約。", src:"fukko_r7_proc"},
-      {text:"<strong>「大阪・関西万博」関連がR5の7倍に増加:大日本印刷¥2.28億</strong>:「令和6年度『大阪・関西万博』を契機とした復興に向けた情報発信強化事業」が¥31,959,240(R5)→¥227,737,386(R6)と7倍に拡大。", src:"fukko_r7_proc"},
-      {text:"<strong>補助金300件¥73.34億・福島県¥31.85億が最大</strong>:被災者支援総合交付金・福島再生加速化交付金等。1位福島県¥31.85億(9件)、2位浪江町¥4.39億、3位南相馬市¥4.08億、4位内閣共済組合¥3.35億。", src:"fukko_r7_proc"},
-      {text:"<strong>福島自治体への帰還・再生加速事業がR6でも継続:双葉郡市町村TOP上位</strong>:双葉町・浪江町¥10.37億・富岡町¥9.74億・双葉町¥7.77億・飯舘村¥5.70億・大熊町¥5.56億。全件「福島原子力災害避難区域等帰還・再生加速事業」名目で随意契約。", src:"fukko_r7_proc"},
-    ],
-    houjin:[
-      {name:"独立行政法人都市再生機構東北震災復興支援本部", region:"福島県いわき市", gyomu:"福島国際研究教育機構施設整備の敷地整備に関する業務(R6¥10.05億・随契)・R5は¥449万の技術支援業務", amount_oku:10.05},
-      {name:"株式会社電通PRコンサルティング", region:"R6¥3.87億・3年連続", gyomu:"令和6年度海外に向けた情報発信業務(企画競争による随意)", amount_oku:3.87},
-      {name:"株式会社読売新聞東京本社", region:"R6¥3.70億", gyomu:"令和6年度風評払拭のための多様なメディア・コンテンツによる情報発信事業(R7は電通東日本に切替)", amount_oku:3.70},
-      {name:"大日本印刷株式会社", region:"R6¥2.28億・3年連続受注", gyomu:"令和6年度「大阪・関西万博」を契機とした復興に向けた情報発信強化事業(R5¥0.32億→R6¥2.28億と7倍に増加)", amount_oku:2.28},
-      {name:"個人(避難指示解除区域の地権者)", region:"被災12市町村", gyomu:"用地取得41件(R6・1件平均¥2,224万円)・R5の22件から倍増", amount_oku:9.12},
-      {name:"福島県双葉町・浪江町・富岡町等の自治体", region:"被災12市町村中心", gyomu:"福島原子力災害避難区域等帰還・再生加速事業(R6で双葉町・浪江町¥10.37億・富岡町¥9.74億・双葉町¥7.77億等)", amount_oku:42.0},
-      {name:"福島県(補助金)", region:"R6補助金¥31.85億", gyomu:"被災者支援総合交付金・福島再生加速化交付金等 9件", amount_oku:31.85},
-      {name:"陸奥テックコンサルタント株式会社", region:"福島県", gyomu:"令和6年度 福島国際研究教育機構施設整備に係る用地補償総合技術業務(¥0.16億)", amount_oku:0.16},
-      {name:"株式会社三和技術コンサルタント", region:"F-REI地盤調査", gyomu:"福島国際研究教育機構施設整備に係る用地調査等業務(地盤変動影響調査等)¥0.25億", amount_oku:0.25},
-      {name:"内閣共済組合", region:"国家公務員共済組合負担金", gyomu:"復興庁職員の共済組合負担金 4件¥3.35億", amount_oku:3.35},
-    ],
-    houjin_note:"令和6年度・公共調達221件¥89.29億+補助金300件¥73.34億=¥162.63億(復興庁直接執行分のみ)。R6の主な変化は①F-REI敷地整備の本格化(UR都市機構¥10.05億で随意契約受注)②個人地権者からの用地取得が22件→41件と倍増。出典:復興庁 予算執行等に係る情報の公表",
-    accounts:[
-      {name:"F-REI敷地整備の本格化",amount_oku:10.71,alert:false,
-       note:"R6でUR都市機構が¥10.05億の敷地整備業務を随意契約で受注(R5の技術支援¥449万から本格化、R7の敷地造成¥103.54億への助走)。F-REI関連業務6件¥10.71億の大半がUR都市機構に集中。",
-       contract:"随意契約(公募特定法人のみ)",
-       src_key:"fukko_r7_proc",src_url:"https://www.reconstruction.go.jp/topics/post_39.html"},
-      {name:"用地取得41件(R6が3年中ピーク)",amount_oku:9.12,alert:false,
-       note:"R5の22件¥4.18億から41件¥9.12億と倍増。避難指示解除区域での土地・家屋の買い上げが本格化。1件平均¥2,224万円。R7は1件に減少し、R6が用地取得のピーク。",
-       contract:"随意契約(用地取得)",
-       src_key:"fukko_r7_proc",src_url:"https://www.reconstruction.go.jp/topics/post_39.html"},
-      {name:"広告・PR3社¥9.85億(R5と同水準)",amount_oku:9.85,alert:false,
-       note:"電通PR¥3.87億(海外情報発信)・読売新聞¥3.70億(風評払拭)・大日本印刷¥2.28億(大阪万博復興PR)。全件「企画競争による選定」を理由とする随意契約。",
-       contract:"随意契約(企画競争)",
-       src_key:"fukko_r7_proc",src_url:"https://www.reconstruction.go.jp/topics/post_39.html"},
-      {name:"大阪万博復興PRがR5の7倍に増加",amount_oku:2.28,alert:false,
-       note:"「令和6年度『大阪・関西万博』を契機とした復興に向けた情報発信強化事業」が大日本印刷¥2.28億で受注。R5¥0.32億→R6¥2.28億と7倍に拡大。",
-       contract:"随意契約(企画競争)・3年連続",
-       src_key:"fukko_r7_proc",src_url:"https://www.reconstruction.go.jp/topics/post_39.html"},
-    ]
-  },
 
 ];
 
@@ -2907,7 +2770,7 @@ function renderMinistries(){
   // 「国土交通省 ○○局」のように同じ省の機関が3つ以上あるときは、省の見出しでまとめる
   var cnt={}; MINISTRIES_ACTIVE.forEach(function(m){ var g=m.name.split(" "); if(g.length>1&&m.months) cnt[g[0]]=(cnt[g[0]]||0)+1; });
   if(MINISTRIES_ACTIVE.some(function(m){return m.months;})){
-    var nt=document.createElement("div"); nt.className="min-note"; nt.textContent="金額は、公表された契約のうち金額の分かるものの合計。"+(MINISTRIES_ACTIVE.some(function(m){return m.closed;})?"防衛省の北海道防衛局と、沖縄総合事務局の分は入っていません。国土交通省は、前は税抜きの1兆7,825億円と表示していました。税込みにそろえ、抜けていた九州の工事なども入れて集計し直しました（2026年12月27日）。総務省と農林水産省は、契約の検索より範囲の広い以前の集計です。":"年度の途中の数字です。外務省は本省の分だけで、在外公館の分は入っていません。金融庁、観光庁、気象庁、海上保安庁、中国地方整備局などは、まだ入っていません。"); el.appendChild(nt);
+    var nt=document.createElement("div"); nt.className="min-note"; nt.textContent="金額は、公表された契約のうち金額の分かるものの合計。"+({"2024":"2024年度は、資料がもう公表されていないか、自動では集められない役所があります。法務省、外務省、公正取引委員会、北陸・近畿・中国・四国・九州の地方整備局、九州防衛局などの分は入っていません。東北地方整備局は4か月分だけです。農林水産省、経済産業省、総務省と、「以前の集計」と書いた2つは、前に集計した参考値で、契約の検索には出ません。","2025":"沖縄総合事務局の分は入っていません。総務省と農林水産省は、契約の検索より範囲の広い以前の集計です。"}[document.getElementById("yearSel").value]||"年度の途中の数字です。外務省は本省の分だけで、在外公館の分は入っていません。金融庁、観光庁、気象庁、海上保安庁、中国地方整備局などは、まだ入っていません。"); el.appendChild(nt);
   }
   MINISTRIES_ACTIVE.forEach(function(m){
     var g=m.name.split(" ")[0], child=cnt[g]>=3&&m.name!==g;
@@ -2925,7 +2788,7 @@ function renderMinistries(){
     div.id="min-"+m.id;
     var tot=ministryTotal(m), per=m.months&&tot?(/（(.+?)公表分）/.exec(tot[1])||[])[1]:"";
     div.innerHTML=
-      '<div class="min-name">'+(child?m.name.slice(g.length+1):m.name)+'</div>'+
+      '<div class="min-name">'+(child?m.name.slice(g.length+1):m.label||m.name)+'</div>'+
       '<div class="min-count">'+(per?per+"分":(tot?tot[1]:'項目別に掲載'))+'</div>'+
       (tot?'<div class="min-total">'+fmtAmount(tot[0])+'</div>':'')+
       "";
@@ -3082,6 +2945,7 @@ function renderAccounts(m){
     html+='</div>';
   }
 
+  if(m.months && m.months.length) html+='<div class="primary-box" data-nen="'+m.id+'" style="margin-bottom:14px"><div class="primary-box-title">年度のちがい（'+m.name+'）</div><div class="nt-b" role="group" aria-label="比べる年度"></div><div class="nb"></div><button type="button" class="fc-more" style="margin-top:12px">それぞれの年度で、大きい契約を見る</button><div class="nn" data-big hidden></div><p class="nn"></p></div>';
   // 月ごとの契約（自動更新のデータだけ）
   if(m.months && m.months.length){
     var mx=Math.max.apply(null,m.months.map(function(x){return x.oku;}))||1;
@@ -3211,6 +3075,7 @@ function renderAccounts(m){
   }
 
   area.innerHTML=html;
+  var nenB=area.querySelector("[data-nen]"); if(nenB) FOJ_NEN.office(nenB,nenB.dataset.nen);
 }
 
 // === AI出力サニタイザ：断定的表現を中立化（Llama暴走時の保険）===
@@ -3770,7 +3635,7 @@ document.getElementById("yearSel").addEventListener("change", function(){
 });
 var MINISTRY_TOTALS = {
   2023:{mhlw:[3444,"調達の合計"],mof:[184.2,"本省の随意契約"],daj:[337.5,"随意契約（11か月分）"],mlit:[3529.87,"6地方整備局の契約"],maff_2023:[3574,"調達の合計"],meti:[970.02,"本省の契約"],fukkocho:[75.74,"公共調達"]},
-  2024:{mhlw_2024:[2304,"調達の合計"],mof:[222,"本省の随意契約"],daj:[827.8,"随意契約"],maff_2024:[3146,"調達の合計"],meti:[801.85,"本省の契約"],fukkocho:[89.29,"公共調達"]},
+  2024:{maff_2024:[3146,"調達の合計"],meti:[801.85,"本省の契約"]},
   2025:{mlit_r7_kanto:[17825.33,"地方整備局等の契約"],soumu:[525.22,"本省の契約"],mhlw:[1724.22,"本省の契約"],mof:[655.78,"本省の契約"],maff_2025:[3404,"調達の合計"],meti:[716.98,"本省の契約"],fukkocho:[124.55,"公共調達"]},
   2026:{fukkocho:[88.13,"当初予算の配分"]}
 };
@@ -3795,6 +3660,55 @@ Object.keys(AUTO.years).forEach(function(y){
     var o=document.createElement("option"); o.value=y; o.textContent=y+"年度（令和"+(y-2018)+"年度）"; sel.insertBefore(o,sel.firstChild);
   }
 });
+(function(){ // 2024年度：農林水産省・経済産業省・8つの地方整備局は、以前の集計を残す（自動データにないか、範囲が広い）
+  var A=(AUTO.years["2024"]||[]).filter(function(m){return m.id!=="maff";}); if(!A.length) return;
+  MINISTRIES_2024.forEach(function(m){ if(m.id==="mlit"){ m.label="国土交通省 8つの地方整備局（以前の集計）"; m.tag="2026年春に入札結果から集計した参考値"; } });
+  MINISTRIES_2024=MINISTRIES_2024.concat(A);
+})();
+
+// ---- 年度のちがい。どの年度にも公表がある役所と月だけを足して比べる（トップ・役所・会社の画面で共通）
+var FOJ_NEN=(function(){
+  var KY={2024:"#199e70",2025:"#3987e5",2026:"#d95926"}, MODE=[[2024,2025],[2024,2025,2026],[2025,2026]], BAD={hkd:1,mhon:1};
+  var C=function(n){return Number(n).toLocaleString("ja-JP");}, yen=function(o){var a=Math.abs(o),s=o<0?"−":""; return s+(a>=1e4?Math.floor(Math.round(a)/1e4)+"兆"+C(Math.round(a)%1e4)+"億円":a>=100?C(Math.round(a))+"億円":a>=1?a.toFixed(1).replace(/\.0$/,"")+"億円":a>0?C(Math.round(a*1e4))+"万円":"0円");};
+  var df=function(a,b){ if(!(a>0)||b<0) return "—"; var v=(b-a)/a*100; return Math.abs(v)<.5?"ほぼ同じ":v>=195?"約"+(b/a>=10?Math.round(b/a):(b/a).toFixed(1).replace(/\.0$/,""))+"倍":(v>0?"＋":"−")+Math.round(Math.abs(v))+"%"; };
+  // 役所id → 比べてよい月（1〜12）。H[年度][id]={月:1}
+  function months(H,ys){ var o={}, y6=ys.indexOf(2026)>=0; Object.keys(H[ys[0]]).forEach(function(id){ if(y6&&BAD[id]) return;
+    var last=y6&&H[2026][id]?Math.max.apply(null,Object.keys(H[2026][id]).map(function(m){return (+m+8)%12;})):99;   // 今年度の最後の月は、まだ出そろっていないことがある
+    var k=Object.keys(H[ys[0]][id]).filter(function(m){return (+m+8)%12<last&&ys.every(function(y){return H[y][id]&&H[y][id][m];});}); if(k.length){o[id]={}; k.forEach(function(m){o[id][m]=1;});} }); return o; }
+  var OF=null; function off(){ if(OF) return OF; OF={H:{},R:{},N:{}}; [2024,2025,2026].forEach(function(y){ OF.H[y]={}; OF.R[y]={}; (AUTO.years[y]||[]).forEach(function(m){ if(!m.months) return; OF.N[m.id]=m.name; OF.H[y][m.id]={}; OF.R[y][m.id]={}; m.months.forEach(function(x){ var k=+/年(\d+)月/.exec(x.label)[1]; if(x.n){OF.H[y][m.id][k]=1; OF.R[y][m.id][k]=x;} }); }); }); return OF; }
+  function sums(id,ys,K){ var o=off(), r={}; ys.forEach(function(y){ var v=[0,0,0,0]; Object.keys(K).forEach(function(m){var x=o.R[y][id][m]; v[0]+=x.oku; v[1]+=x.n; v[2]+=x.comp; v[3]+=x.zuii;}); r[y]=v; }); return r; }
+  // 横棒：G=[{t:名前, v:{年度:[億円,件数]}}]
+  function bars(G,ys,mx){ mx=mx||Math.max.apply(null,G.map(function(g){return Math.max.apply(null,ys.map(function(y){return g.v[y][0];}));}))||1;
+    return G.map(function(g){ return '<div><h4>'+g.t+'<i>'+ys.slice(1).map(function(y,i){return ys[i]+"→"+y+"："+df(g.v[ys[i]][0],g.v[y][0]);}).join("　")+'</i></h4>'+ys.map(function(y){var v=g.v[y]; return '<p><span>'+y+'年度</span><u style="background:'+KY[y]+';'+(v[0]>0?'':'min-width:0;')+'width:'+Math.max(v[0],0)/mx*100+'%"></u><b>'+(v[1]===0?'契約なし':yen(v[0]))+(v[1]!=null?'<i>'+C(v[1])+'件</i>':"").replace("<i>0件</i>","")+'</b></p>';}).join("")+'</div>'; }).join(""); }
+  function tabs(box,L,cur,cb){ box.innerHTML=L.map(function(x,i){return '<button type="button" aria-pressed="'+(i===cur)+'">'+x+'</button>';}).join(""); [].forEach.call(box.children,function(b,i){b.onclick=function(){[].forEach.call(box.children,function(e,j){e.setAttribute("aria-pressed",i===j);}); cb(i);};}); }
+  var MN=function(K){ var a=Object.keys(K).map(function(m){return (+m+8)%12;}).sort(function(x,y){return x-y;}), f=function(i){return (i+3)%12+1;}, c=a[a.length-1]-a[0]+1===a.length; return a.length===12?"4月〜翌年3月":c?(a.length===1?f(a[0])+"月":f(a[0])+"月〜"+(a[a.length-1]>8?"翌年":"")+f(a[a.length-1])+"月"):a.map(f).join("・")+"月"; };
+  var NOTE="比べる年度のどれにも公表がある役所と月だけを足しているので、年度の合計とは違うことがあります。何年分かをまとめた大きな契約が1件あるだけで、金額は大きく変わります。増減だけで、良い・悪いは言えません。";
+  // 出せる比べ方：1年分、3年の同じ月。3年が無理なら、2025年度と2026年度
+  function pick(L){ var f=function(i){return L[i]&&Object.keys(L[i]).length>=3;}, o=[0,1].filter(f); return f(1)||!f(2)?o:o.concat(2); }
+  var LB=["2024年度と2025年度","2026年度も入れて、同じ月だけで比べる","2025年度と2026年度を、同じ月だけで比べる"];
+  // 役所の画面
+  function office(box,id){ var H=off().H, L=MODE.map(function(ys){return ys.every(function(y){return H[y][id];})?months(H,ys)[id]:null;}), ok=pick(L); if(!ok.length){box.remove();return;}
+    var q=box.querySelector(".nb"), n=box.querySelector("p.nn"), bb=box.querySelector(".fc-more"), bo=box.querySelector("[data-big]"), go=function(j){ bb.hidden=false; bb.style.display=""; bo.hidden=true; bb.onclick=function(){big(ok[j]);}; var i=ok[j],ys=MODE[i],S=sums(id,ys,L[i]), g=function(t,k){var v={}; ys.forEach(function(y){v[y]=[S[y][k],k?null:S[y][1]];}); return {t:t,v:v};}; q.innerHTML=bars([g("合計",0),g("競争入札",2),g("随意契約",3)],ys); n.textContent="比べた月："+MN(L[i])+"。"+(i?"2026年度のいちばん新しい月は、まだ出そろっていないことがあるので外しています。":"")+NOTE.replace("役所と月","月"); };
+    // 増減のもとになった契約を見つけやすいように、各年度の大きい3件を出す
+    function big(i){ bb.style.display="none"; bo.hidden=false; bo.textContent="読み込んでいます…"; var ys=MODE[i], E=function(s){return String(s).replace(/[&<>"]/g,function(c){return "&#"+c.charCodeAt(0)+";";});};
+      Promise.all(ys.map(FOJ_CARDS.load)).then(function(D){ if(bo.hidden) return; bo.innerHTML=ys.map(function(y,k){var d=D[k],o=-1; d.of.forEach(function(x,j){if(x.id===id) o=j;});
+        var R=d.r.filter(function(r){var m=/-(\d+)$/.exec(r[9]); return r[0]===o&&r[4]>0&&m&&L[i][+m[1]];}).sort(function(a,b){return b[4]-a[4];}).slice(0,3);
+        return '<b>'+y+'年度</b><ul>'+R.map(function(r){return '<li>'+E(r[2])+'　<b>'+yen(r[4]/1e8)+'</b><br>'+E(d.co[r[1]][0])+'・'+(r[5]?"随意契約":"競争入札")+'</li>';}).join("")+'</ul>';}).join(""); }).catch(function(){bo.textContent="契約の一覧を読み込めませんでした。";}); }
+    tabs(box.querySelector(".nt-b"),ok.map(function(i){return LB[i];}),0,go); go(0); }
+  // トップ
+  function top(){ var S=document.getElementById("nen"), H=off().H; if(!Object.keys(H[2024]).length) return; S.hidden=false;
+    var P=[[2024,2025],[2025,2026]], Q=function(s){return S.querySelector(s);}, dl=Q(".dl"), mb=Q(".fc-more"), h3=Q("h3"), all=false;
+    Q(".dx").innerHTML=[[0,"−100%"],[33.33,"0"],[66.67,"＋100%"],[100,"＋200%"]].map(function(x){return '<i style="left:'+x[0]+'%;transform:translateX('+(x[0]===0?0:x[0]===100?-100:-50)+'%)">'+x[1]+'</i>';}).join("");
+    function go(j){ var ys=P[j], K=months(H,ys), R=Object.keys(K).filter(function(id){return Object.keys(K[id]).length>=(j?3:11);}).map(function(id){var s=sums(id,ys,K[id]); return {id:id,a:s[ys[0]],b:s[ys[1]]};}).filter(function(r){return Math.max(r.a[0],r.b[0])>=10;}).sort(function(x,y){return Math.max(y.a[0],y.b[0])-Math.max(x.a[0],x.b[0]);});
+      var T=function(f){var v={}; ys.forEach(function(y,i){var L=R.filter(f).map(function(r){return i?r.b:r.a;}); v[y]=[L.reduce(function(s,x){return s+x[0];},0),L.reduce(function(s,x){return s+x[1];},0)];}); return v;};
+      h3.innerHTML="比べられる"+R.length+"の役所・局の合計"; Q(".nb").innerHTML=bars([{t:"合計",v:T(function(){return true;})},{t:"防衛装備庁（自衛隊の装備品など）",v:T(function(r){return r.id==="atla";})},{t:"それ以外の"+(R.length-1)+"か所",v:T(function(r){return r.id!=="atla";})}],ys);
+      var row=function(r){ var a=r.a[0],b=r.b[0],p=a>0?(b-a)/a*100:0,w=Math.min(Math.abs(p),p<0?100:200)/3; return '<a class="dv" href="#y='+ys[1]+'&o='+r.id+'"><span>'+OF.N[r.id]+'<i>'+yen(a).replace("円","")+' → '+yen(b)+'<b>'+df(a,b)+'</b></i></span><em><u style="background:'+(p<0?"#9887ef;right:66.67%;border-radius:4px 0 0 4px":"#d28e05;left:33.33%;border-radius:0 4px 4px 0")+';width:'+w+'%"></u></em></a>'; };
+      dl.innerHTML=R.slice(0,all?99:8).map(row).join(""); mb.hidden=all||R.length<=8; mb.textContent="残り"+(R.length-8)+"か所も見る"; mb.onclick=function(){all=true;go(j);};
+      Q(".nn").textContent="出しているのは、比べられる月が"+(j?3:11)+"か月以上あり、どちらかの年度に10億円以上の契約がある役所です。"+(j?"2026年度は途中なので、2025年度も同じ月だけを足しています。いちばん新しい月は、まだ出そろっていないことがあるので外しました。月の範囲は役所によって違い、4月から8〜10月までです。北海道開発局と国土交通省本省は、2026年度と資料がそろわないので外しました。":"")+NOTE+"＋200%をこえる棒は、そこで切っています。"; }
+    tabs(Q(".nt-b"),["2024年度 → 2025年度（1年分）","2025年度 → 2026年度（同じ月まで）"],0,go); go(0); }
+  return {KY:KY,MODE:MODE,LB:LB,BAD:BAD,months:months,bars:bars,tabs:tabs,office:office,top:top,df:df,NOTE:NOTE};
+})();
+FOJ_NEN.top();
 var MINISTRIES_ACTIVE = MINISTRIES;
 applyYear(document.getElementById("yearSel").value);
 renderMinistries();
@@ -5485,8 +5399,8 @@ function appendModMinistryItem(){
   div.className = "min-item";
   div.id = "min-mod";
   div.innerHTML =
-    '<div class="min-name">防衛省</div>' +
-    '<div class="min-count">全国地方防衛局</div>' +
+    '<div class="min-name">防衛省'+(__yr==="2024"?" 地方防衛局（以前の集計）":"")+'</div>' +
+    '<div class="min-count">'+(__yr==="2024"?"九州防衛局を含む":"全国地方防衛局")+'</div>' +
     '<div class="min-total">'+(function(){var _y=(document.getElementById('yearSel')||{}).value||'2024';if(_y==='2023')return'5,291.23';if(_y==='2025')return'5,358.32';return'6,831.62';})()+'億円</div>' +
     (((document.getElementById('yearSel')||{}).value==='2026')?'<div class="min-tag">R8未公表・暫定表示</div>':'');
 
@@ -6965,12 +6879,12 @@ document.addEventListener("DOMContentLoaded", function(){
 <!-- 契約を1件ずつ出す四角の並び。検索も、省庁の画面も、これ1つを使う（data/auto/search_fyYYYY.js） -->
 <script>
 window.FOJ_CARDS=(function(){
-var YS=[2026,2025], D={}, W={}, $=function(i){return document.getElementById(i);}, C=function(n){return Number(n).toLocaleString("ja-JP");}, no=0;
+var YS=[2026,2025,2024], AS=[2024,2025,2026], D={}, W={}, $=function(i){return document.getElementById(i);}, C=function(n){return Number(n).toLocaleString("ja-JP");}, no=0;
 var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";";});};
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=68-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=69-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
@@ -6997,7 +6911,7 @@ function cards(box,d,R,ki0){
   S[0].onchange=function(){so=this.value;go();}; S[1].onchange=function(){ki=this.value;go();}; B.onclick=function(){var f=n;n+=20;draw(f);}; S[1].value=ki; if(R.length<6) box.firstChild.className="fc-t few"; go();
 }
 // ---- 会社ごとの1枚（どの役所から・月ごと・再就職の公表）
-var KY={2025:"#3987e5",2026:"#d95926"}, OB;
+var KY=FOJ_NEN.KY, OB;
 function KN(s){return String(s).normalize("NFKC").replace(/\s+/g,"").toLowerCase().replace(/髙/g,"高").replace(/﨑/g,"崎").replace(/\(株\)/g,"株式会社").replace(/\(有\)/g,"有限会社").replace(/\(一財\)/g,"一般財団法人").replace(/\(一社\)/g,"一般社団法人").replace(/\(公財\)/g,"公益財団法人").replace(/\(公社\)/g,"公益社団法人").replace(/[‐‑–—―ー−]/g,"-");}
 // 「読めること」：公表された数字から計算できる事実だけを文にする。良い・悪いの評価や、理由の推測は書かない
 function yomu(y,F,L,jv){
@@ -7009,11 +6923,20 @@ function yomu(y,F,L,jv){
   out.push(B("相手の役所")+"："+(L.length===1?"すべて"+E(on)+"から。":L.length+"か所から受けていて、金額の"+P(t0.a,T)+"が"+E(on)+"。")+(k0[1]>1?E(on)+"から1社で受けた"+C(k0[1])+"の会社・団体の中では、"+C(k0[0])+"番目。":""));
   var m=A.reduce(function(a,b){return b[4]>a[4]?b:a;}); if(A.length>1) out.push(B("いちばん大きい契約")+"：「"+E(m[2])+"」"+yen(m[4])+"。この1件で、この会社の合計の"+P(m[4],T)+"。");
   var Z=sum(A.filter(function(r){return r[5];})), O=d.r.filter(function(r){return r[0]===t0.i&&r[4]!=null;}); out.push(B("契約の方法")+"："+(Z>=T?"すべて随意契約。":Z<=0?"すべて競争入札。":"この会社が受けた契約の合計のうち、金額の"+P(Z,T)+"が随意契約。")+(O.length>=20?E(on)+"がすべての相手と結んだ契約では、金額の"+P(sum(O.filter(function(r){return r[5];})),sum(O))+"が随意契約。":""));
-  // 前の年度との比較：両方の年度で同じ役所・同じ月の公表がある分だけ。資料の種類が違う局（関東・北海道）、更新の時期が局ごとに違う国交省本省、役所ごとの最後の月は、そろっていないので外す
-  var a=D[2025],b=D[2026],H=function(z){var h={}; D[z].r.forEach(function(r){h[D[z].of[r[0]].id+r[9].slice(-3)]=1;}); return h;}, h5=H(2025),h6=H(2026),bad={ktr:1,hkd:1,mhon:1},lastm={}; b.of.forEach(function(x){lastm[x.id]=("0"+/(\d+)月/.exec(x.last)[1]).slice(-2);});
-  var ok=function(z,r){var id=D[z].of[r[0]].id,q=r[9].slice(-3); return !bad[id]&&h5[id+q]&&h6[id+q]&&q!=="-"+lastm[id];}, X=F[2025].filter(function(r){return ok(2025,r);}), Y=F[2026].filter(function(r){return ok(2026,r);}), x=sum(X), w=sum(Y);
-  if(X.length+Y.length>=5&&x>0&&w>0) out.push(B("2つの年度を同じ範囲で比べると")+"：2025年度は"+C(X.length)+"件・"+yen(x)+"、2026年度（途中）は"+C(Y.length)+"件・"+yen(w)+"。"+(Math.round(Math.abs(w-x)/x*100)===0?"金額の差は1%未満。":w>x?(w/x>=1.95?"2026年度の金額は約"+(w/x).toFixed(1)+"倍。":"2026年度のほうが"+P(w-x,x)+"多い。"):"2026年度のほうが"+P(x-w,x)+"少ない。")+(X.length&&Y.length?"この中でいちばん大きい1件は、2025年度が"+yen(Math.max.apply(null,X.map(function(r){return r[4]||0;})))+"、2026年度が"+yen(Math.max.apply(null,Y.map(function(r){return r[4]||0;})))+"。":"")+"両方の年度で公表がそろっている役所と月だけを足したもの。");
   return '<section class="wide" data-yomu><h3>この会社について読めること<small>このサイトに入っている公表資料から計算したもの</small></h3><ul class="ky">'+out.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ul><p class="fc-l">順位は、共同で受けた契約、個人、名前が公表されていない相手を除いて数えたものです。ここからは分からないこと：実際に支払われた額、利益、下請けに出した額、その会社が選ばれた理由の良し悪し。</p></section>';
+}
+// 年度のちがい：どの年度にも公表がある役所と月の契約だけを足して比べる
+function nen(S,F){
+  var H={}; AS.forEach(function(z){H[z]={}; D[z].r.forEach(function(r){var m=/-(\d+)$/.exec(r[9]),id=D[z].of[r[0]].id; if(m) (H[z][id]=H[z][id]||{})[+m[1]]=1;});});
+  var L=FOJ_NEN.MODE.map(function(ys){ var K=FOJ_NEN.months(H,ys), X={}, n=0; ys.forEach(function(z){X[z]=F[z].filter(function(r){var m=/-(\d+)$/.exec(r[9]),k=K[D[z].of[r[0]].id]; return m&&k&&k[+m[1]];}); n+=X[z].length;}); return {ys:ys,X:X,n:n}; });
+  var ok=[0,1].filter(function(i){return L[i].n;}); if(!L[1].n&&L[2].n) ok.push(2); if(!ok.length){S.remove();return;}
+  var Q=S.querySelector(".nb"), N=S.querySelector(".nn"), go=function(j){ var l=L[ok[j]], ys=l.ys, G={}, v=function(R){return [sum(R)/1e8,R.length];}, all={}, mx=0;
+    ys.forEach(function(z){ all[z]=v(l.X[z]); mx=Math.max(mx,all[z][0]); l.X[z].forEach(function(r){var o=D[z].of[r[0]],g=G[o.id]=G[o.id]||{n:o.name,R:{},m:0}; (g.R[z]=g.R[z]||[]).push(r);}); });
+    var A=Object.keys(G).map(function(k){var g=G[k]; g.v={}; ys.forEach(function(z){g.v[z]=v(g.R[z]||[]); g.m=Math.max(g.m,g.v[z][0]);}); return {t:E(g.n),v:g.v,m:g.m};}).sort(function(a,b){return b.m-a.m;});
+    Q.innerHTML=FOJ_NEN.bars([{t:"合計",v:all}].concat(A.length>1?A.slice(0,5):[]),ys,mx||1);
+    var big=ys.map(function(z){var m=l.X[z].filter(function(r){return r[4]>0;}).sort(function(a,b){return b[4]-a[4];})[0]; return m?"<li>"+z+"年度："+E(m[2])+"　<b>"+yen(m[4])+"</b>（"+E(D[z].of[m[0]].name)+"）</li>":"";}).join("");
+    N.innerHTML=(big?'それぞれの年度で、いちばん大きい1件：<ul>'+big+'</ul>':"")+(A.length>5?"役所は、金額の大きい5か所だけを出しています。":A.length===1?"すべて"+A[0].t+"との契約。":"")+(ys[ys.length-1]===2026?"2026年度のいちばん新しい月は、まだ出そろっていないことがあるので外しています。北海道開発局と国土交通省本省は、2026年度と資料がそろわないので入れていません。":"")+FOJ_NEN.NOTE; };
+  FOJ_NEN.tabs(S.querySelector(".nt-b"),ok.map(function(i){return FOJ_NEN.LB[i];}),0,go); go(0);
 }
 function card(box,o,y,F,redo,JV){
   var d=D[y],R=F[y],g={},M={},mx=1,sel=null; box.className="kc";
@@ -7021,11 +6944,12 @@ function card(box,o,y,F,redo,JV){
   var L=Object.keys(g).map(function(k){return g[k];}).sort(function(a,b){return b.a-a.a||b.n-a.n;}), top=Math.max(L[0].a,1), zu=R.filter(function(r){return r[5];});
   YS.forEach(function(z){M[z]=[];for(var i=0;i<12;i++)M[z].push({a:0,n:0}); F[z].forEach(function(r){var m=/-(\d+)$/.exec(r[9]); if(!m) return; var x=M[z][(+m[1]+8)%12]; x.n++; x.a+=r[4]||0; mx=Math.max(mx,x.a);});});
   var last=FOJ_TOP.years[2026].span[1], lm=(+/(\d+)月/.exec(last)[1]+8)%12, row=function(x){return '<button type="button" class="ko" data-i="'+x.i+'" aria-pressed="false"><b>'+E(d.of[x.i].name)+'</b><u style="width:'+Math.max(x.a,0)/top*100+'%"></u><s>'+yen(x.a)+'<i>'+C(x.n)+'件</i></s></button>';};
-  box.innerHTML=yomu(y,F,L,JV)+'<section style="--k:'+KY[y]+'"><h3>どの役所から受けたか<small>'+y+'年度・'+L.length+'か所。押すと、下の一覧をその役所にしぼる</small></h3><div>'+L.slice(0,8).map(row).join("")+'</div>'+(L.length>8?'<div hidden>'+L.slice(8).map(row).join("")+'</div><button type="button" class="fc-more">残り'+(L.length-8)+'か所も見る</button>':"")+'</section>'+
-    '<section><h3>月ごとの契約額<small>契約した月で分けたもの</small></h3><div class="kg">'+YS.slice().reverse().map(function(z){return '<span style="--k:'+KY[z]+'">'+z+'年度</span>';}).join("")+'<span class="kh">いちばん高い棒は'+yen(mx)+'</span></div><div class="km">'+M[2025].map(function(_,i){return '<button type="button" data-m="'+i+'" aria-pressed="false" aria-label="'+((i+3)%12+1)+'月">'+[2025,2026].map(function(z){var a=M[z][i].a;return '<u style="background:'+KY[z]+';height:'+(a>0?Math.max(a/mx*96,1.5):0)+'%"></u>';}).join("")+'</button>';}).join("")+'</div><div class="kx">'+M[2025].map(function(_,i){return '<span>'+((i+3)%12+1)+'</span>';}).join("")+'</div><p class="kv"></p></section>'+
+  box.innerHTML='<section class="wide" data-nenk><h3>年度のちがい<small>1社で受けた契約</small></h3><div class="nt-b" role="group" aria-label="比べる年度"></div><div class="nb"></div><div class="nn"></div></section>'+yomu(y,F,L,JV)+'<section style="--k:'+KY[y]+'"><h3>どの役所から受けたか<small>'+y+'年度・'+L.length+'か所。押すと、下の一覧をその役所にしぼる</small></h3><div>'+L.slice(0,8).map(row).join("")+'</div>'+(L.length>8?'<div hidden>'+L.slice(8).map(row).join("")+'</div><button type="button" class="fc-more">残り'+(L.length-8)+'か所も見る</button>':"")+'</section>'+
+    '<section><h3>月ごとの契約額<small>契約した月で分けたもの</small></h3><div class="kg">'+YS.slice().reverse().map(function(z){return '<span style="--k:'+KY[z]+'">'+z+'年度</span>';}).join("")+'<span class="kh">いちばん高い棒は'+yen(mx)+'</span></div><div class="km">'+M[2025].map(function(_,i){return '<button type="button" data-m="'+i+'" aria-pressed="false" aria-label="'+((i+3)%12+1)+'月">'+AS.map(function(z){var a=M[z][i].a;return '<u style="background:'+KY[z]+';height:'+(a>0?Math.max(a/mx*96,1.5):0)+'%"></u>';}).join("")+'</button>';}).join("")+'</div><div class="kx">'+M[2025].map(function(_,i){return '<span>'+((i+3)%12+1)+'</span>';}).join("")+'</div><p class="kv"></p></section>'+
     '<section class="wide" data-ob><h3>国家公務員だった人の再就職の公表</h3><p class="fc-l">読み込んでいます…</p></section>';
+  nen(box.querySelector("[data-nenk]"),F);
   var kv=box.querySelector(".kv"), base='競争入札 '+C(R.length-zu.length)+'件・'+yen(sum(R.filter(function(r){return !r[5];})))+'、随意契約 '+C(zu.length)+'件・'+yen(sum(zu))+'（'+y+'年度）。随意契約は法律で認められた契約の方法で、多いことだけで問題があるとは言えません。<br><span style="color:#98a4b1">棒を押すと、その月の金額が出ます。2026年度は'+((lm+3)%12+1)+'月分までの途中の数字で、まだ公表していない役所の分は入っていません。何年分かをまとめた契約は、契約した月に全部の額を入れているので、支払った時期とは違います。</span>'; kv.innerHTML=base;
-  function show(i){ kv.innerHTML=[2025,2026].map(function(z){var x=M[z][i];return z+'年度の'+((i+3)%12+1)+'月：'+(z===2026&&i>lm?"まだ公表されていない":x.n?yen(x.a)+'（'+C(x.n)+'件）':"契約なし");}).join("<br>"); }
+  function show(i){ kv.innerHTML=AS.map(function(z){var x=M[z][i];return z+'年度の'+((i+3)%12+1)+'月：'+(z===2026&&i>lm?"まだ公表されていない":x.n?yen(x.a)+'（'+C(x.n)+'件）':"契約なし");}).join("<br>"); }
   [].forEach.call(box.querySelectorAll("[data-m]"),function(b){ b.onmouseenter=b.onfocus=function(){show(+b.dataset.m);}; b.onmouseleave=function(){var p=box.querySelector('[data-m][aria-pressed=true]'); if(p) show(+p.dataset.m); else kv.innerHTML=base;}; b.onclick=function(){var on=b.getAttribute("aria-pressed")!=="true"; [].forEach.call(box.querySelectorAll("[data-m]"),function(e){e.setAttribute("aria-pressed",e===b&&on);}); if(on) show(+b.dataset.m); else kv.innerHTML=base;}; });
   [].forEach.call(box.querySelectorAll(".ko"),function(b){b.onclick=function(){sel=sel===+b.dataset.i?null:+b.dataset.i; [].forEach.call(box.querySelectorAll(".ko"),function(e){e.setAttribute("aria-pressed",+e.dataset.i===sel);}); redo(sel===null?R:R.filter(function(r){return r[0]===sel;}));};});
   var m=box.querySelector(".fc-more"); if(m) m.onclick=function(){m.previousSibling.hidden=false;m.remove();};
@@ -7055,14 +6979,14 @@ function find(d,o){ if(o.c) return d.r.filter(function(r){var c=d.co[r[1]];retur
 function close(){ $("deep").hidden=true; $("deep").innerHTML=""; $("fqi").value=""; history.replaceState(null,"",location.pathname+location.search); }
 function open(o){ var X=$("deep"), my=++no; X.hidden=false; X.innerHTML='<p class="fc-l">探しています…</p>'; if(o.q) $("fqi").value=o.q; X.scrollIntoView({block:"start"});
   Promise.all(YS.map(load)).then(function(){ if(my!==no) return;
-    var F={}; if(o.c) YS.some(function(y){return D[y].co.some(function(c){if(c.key===o.c){o.nm=NM(c[0]);return true;}return false;});}); YS.forEach(function(y){D[y].y=y;F[y]=find(D[y],o);}); var y=YS.indexOf(+o.y)>=0?+o.y:F[2026].length||!F[2025].length?2026:2025, d=D[y], R=F[y];
+    var F={}; if(o.c) YS.some(function(y){return D[y].co.some(function(c){if(c.key===o.c){o.nm=NM(c[0]);return true;}return false;});}); YS.forEach(function(y){D[y].y=y;F[y]=find(D[y],o);}); var y=YS.indexOf(+o.y)>=0?+o.y:YS.filter(function(z){return F[z].length;})[0]||2026, d=D[y], R=F[y];
     var nm=o.q?'「'+E(o.q)+'」の契約':"", c0; if(o.c){YS.some(function(z){c0=F[z][0]&&D[z].co[F[z][0][1]][0];return c0;}); nm=E(c0||"この会社");}
     var J=R.filter(function(r){return d.co[r[1]][2];}), g={}; if(o.q) R.forEach(function(r){var c=d.co[r[1]]; if(c[0].charAt(0)==="（"||c[2]) return; var x=g[c.key]||(g[c.key]={c:c,n:0,a:0}); x.n++; x.a+=r[4]||0;});
     var w=o.q?N(o.q.split(/[\s　]+/)[0]):"", G=Object.keys(g).map(function(k){return g[k];}).filter(function(x){return N(x.c[0]).indexOf(w)>=0;}).sort(function(a,b){return b.a-a.a;});
     X.innerHTML='<button type="button" class="fc-x">× 閉じる</button><h2>'+nm+'</h2><div class="fc-s">'+YS.map(function(z){return '<button type="button" data-y="'+z+'" aria-pressed="'+(z===y)+'">'+z+'年度'+(z===2026?"（途中）":"")+'　'+C(F[z].length)+'件　<i>'+yen(sum(F[z]))+'</i></button>';}).join("")+'</div>'+
       (G.length===1?'<button type="button" class="fc-more" style="margin:12px 0" data-c="'+E(G[0].c.key)+'">📊 '+E(G[0].c[0])+' のまとめを見る<span style="font-weight:400">（役所ごと・月ごと・再就職）</span></button>':G.length>1?'<p class="fc-l">📊 会社を押すと、その会社のまとめ（役所ごと・月ごと・再就職）が出ます</p><div class="fc-c">'+G.slice(0,12).map(function(x){return '<button type="button" data-c="'+E(x.c.key)+'">'+E(x.c[0])+' <i>'+C(x.n)+'件</i></button>';}).join("")+'</div>':"")+
       (o.c&&R.length?'<div id="kc"></div><h2 style="font-size:16px">契約の一覧</h2><div id="kj"></div>':"")+(R.length?'<div id="dl"></div>':'<p class="fc-l">'+y+'年度には見つかりませんでした。会社名の一部だけにするか、「株式会社」を取って試してください。</p>')+
-      '<p class="fc-l">'+(J.length&&!o.c?"このうち"+C(J.length)+"件は共同で受けた契約で、金額は受けた会社全部の合計です。":"")+'探せるのは2025年度と2026年度です。2026年度は毎週更新する途中の数字です。2025年度は、北海道防衛局、沖縄総合事務局、総務省の4〜11月分、農林水産省の特別会計の分などが入っていません。外務省と公正取引委員会は2026年度の分だけです。外務省は、大使館などの在外公館の分も入っていません。どちらの年度も、金融庁、観光庁、気象庁、海上保安庁、自衛隊の部隊が結んだ契約などは、まだ入っていません。</p>';
+      '<p class="fc-l">'+(J.length&&!o.c?"このうち"+C(J.length)+"件は共同で受けた契約で、金額は受けた会社全部の合計です。":"")+'探せるのは2024年度から2026年度です。2026年度は毎週更新する途中の数字です。2025年度は、沖縄総合事務局、総務省の4〜11月分、農林水産省の特別会計の分などが入っていません。2024年度は、資料がもう公表されていない役所が多く、法務省、総務省、経済産業省、北陸・近畿・中国・四国・九州の地方整備局、九州防衛局の分と、東北地方整備局の4〜11月分が入っていません。外務省と公正取引委員会は2026年度の分だけです。外務省は、大使館などの在外公館の分も入っていません。どの年度も、金融庁、観光庁、気象庁、海上保安庁、自衛隊の部隊が結んだ契約などは、まだ入っていません。</p>';
     if(R.length) cards($("dl"),d,R); if(o.c&&R.length) { var red=function(Q){cards($("dl"),d,Q); tab(0);}, KJ=$("kj"), jn=NM(F[y][0]?d.co[F[y][0][1]][0]:""), JV=jn.length<3?[]:d.r.filter(function(r){var c=d.co[r[1]];return c[2]&&NM(c[0]).indexOf(jn)>=0;}), tab=function(n){[].forEach.call(KJ.querySelectorAll("button"),function(b,i){b.setAttribute("aria-pressed",i===n);});};
       // 共同で受けた契約：相手の名前の中に、この会社の名前が出てくるもの。金額は受けた会社全部の合計なので、会社の合計には足さない
       KJ.innerHTML=JV.length?'<div class="fc-s"><button type="button" aria-pressed="true">1社で受けた契約　'+C(R.length)+'件　<i>'+yen(sum(R))+'</i></button><button type="button" aria-pressed="false">共同で受けた契約　'+C(JV.length)+'件　<i>'+yen(sum(JV))+'</i></button></div><p class="fc-l">共同で受けた契約の金額は、受けた会社全部の合計です。この会社の取り分は公表されていないため、上のグラフと合計には入れていません。相手の名前の中に、この会社の名前が書かれているものだけを集めました。</p>':'<p class="fc-l">この会社が1社で受けた契約だけです。ほかの会社と共同で受けた契約は、'+y+'年度には名前で見つかりませんでした。</p>';

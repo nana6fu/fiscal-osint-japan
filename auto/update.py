@@ -114,6 +114,7 @@ def parse_ktr(blob, fname):
                         if not kind: raise ValueError(f"{fname}: 見出しが変わった")
                         kinds.add(kind); continue
                     if not kind: raise ValueError(f"{fname}: 見出しのないページがある")
+                    if not r[0] and not r[7] and not r[8]: continue   # 様式の空の行
                     plan, amt, rate = r[13:16] if kind == "競争入札" else r[12:15]; w = f"{fname}「{r[0][:25]}」"
                     if not r[0] or not r[8]: stop(f"{w}: 契約名か相手方がない")
                     if works != ("工事" in r[3]): stop(f"{w}: 工事と業務の区分が合わない（{r[3]}）")

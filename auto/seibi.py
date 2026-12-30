@@ -138,7 +138,7 @@ def parse(blob, s, fname, hint, stop):
             if not hj and not CORP.search(pt): pt = "（会社かどうか確認できないため省略）"
             if not re.fullmatch(r"\d{4}-\d\d-\d\d", d): stop(f"{w}: 契約日が読めない（{d}）"); continue
             if PAST and rt is not None and a and p and rt < 0.02 < a / p / 5: rt *= 100   # 「0.998」のように割合のまま書かれているファイル
-            if PAST and a is None and p is not None:   # 金額の欄が「####」になっている
+            if PAST and a is None and (p is not None or re.search("#{4,}", H(g("amt")))):   # 金額の欄が「####」になっている
                 out.append(dict(src=s, y=int(d[:4]), m=int(d[5:7]), kind=c["kind"], works=hint == "工事", name=nm, date=d, party=pt, hojin=hj, plan=p, amount=None, raw="公表資料で数字がつぶれている（####）", rate=rt, note="", row=len(out) + 1)); continue
             if a is None or p is None or (rt is None and not re.fullmatch(r"#+", H(g("rate")))): stop(f"{w}: 予定価格・契約金額・落札率のどれかが読めない（{J(g('plan'))}／{J(g('amt'))}／{J(g('rate'))}）"); continue
             unit = "単価契約" in nm or "単契" in J(g("note"))
