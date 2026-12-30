@@ -1,0 +1,19 @@
+name: 公開したことをスマホに知らせる
+on:
+  push:
+    branches: [main]
+    paths: ["articles/index.html", "auto/oshirase.json"]
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          BEFORE: ${{ github.event.before }}
+        run: python3 auto/shirase.py "$BEFORE"
