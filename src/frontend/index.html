@@ -1112,7 +1112,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
         <option value="2005" disabled>2005年度（整備中）</option>
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
-      <span class="nt-ver">v61 / 2026.12.30</span>
+      <span class="nt-ver">v62 / 2026.12.30</span>
     </div>
     <!-- 下段：ナビゲーション -->
     <div class="nav-links" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -1294,6 +1294,83 @@ function closeWelcomeCard(){
     <div class="sum-src"><a href="https://www.mof.go.jp/jgbs/reference/appendix/breakdown.pdf" target="_blank">財務省 国債残高資料 →</a></div>
   </div>
 </div>
+
+<section id="bs" aria-label="国の資産と負債">
+<style>
+#bs{border-bottom:1px solid var(--border);padding:14px 18px 12px;background:rgba(8,12,16,.55)}
+#bs .bg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+#bs h2{font-size:14px;font-weight:900;color:var(--text-bright);margin:0 0 2px}
+#bs .bw{font-size:12px;color:#9aa4b0;margin:0 0 10px;line-height:1.6}
+#bs .br{display:grid;grid-template-columns:3em minmax(0,1fr) 6.6em;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+#bs .br b{font-size:16px;font-weight:900;text-align:right;white-space:nowrap}
+#bs .bt{height:18px;display:flex;background:#10161e;border-radius:2px;overflow:hidden}
+#bs .bt i{display:block;height:100%;transition:width .3s}
+#bs .ga{background:repeating-linear-gradient(135deg,rgba(244,162,97,.55) 0 4px,rgba(244,162,97,.12) 4px 8px)}
+#bs svg{display:block;width:100%;height:158px;touch-action:pan-y;cursor:pointer}
+#bs .bo{margin-top:8px;font:inherit;font-size:12px;color:#c9d1d9;background:#0d1117;border:1px solid #30363d;border-radius:4px;padding:7px 12px;cursor:pointer}
+#bs .bo:hover{border-color:#6e7681}
+#bs .bd{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;margin-top:12px}
+#bs .bd h3{font-size:13px;margin:0 0 4px}
+#bs .bd .r{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;line-height:1.5;padding:5px 0;border-top:1px solid #1e2736}
+#bs .bd .r small{display:block;color:#8b949e;font-size:11px}
+#bs .bd .r span:last-child{white-space:nowrap;font-weight:700}
+#bs .bn{font-size:11.5px;line-height:1.7;color:#9aa4b0;margin:10px 0 0}
+#bs a{color:#6ea8fe}
+@media(max-width:720px){#bs .bg{grid-template-columns:1fr;gap:12px}#bs .bd{grid-template-columns:1fr;gap:16px}}
+</style>
+<div class="bg"><div><h2>国の資産と負債</h2><p class="bw" id="bsW"></p><div id="bsB"></div><button type="button" class="bo" id="bsO" aria-expanded="false" aria-controls="bsD">内訳を見る</button></div>
+<div><svg id="bsC" height="158" role="img" aria-label="2003年度から2025年度までの資産と負債の推移"></svg></div></div>
+<div id="bsD" hidden></div>
+</section>
+<script>
+// 国の資産と負債（一般会計・特別会計の合算、各年度末、兆円）。出典：財務省「国の財務書類」
+var FOJ_BS=(function(){
+  // 年度:[資産,負債,差額]
+  var T={2003:[695.9,941.1,245.2],2004:[700.3,976.9,276.6],2005:[691.4,980.6,289.2],2006:[703.9,981.2,277.3],2007:[694.9,977.8,282.9],2008:[664.8,982.2,317.4],2009:[647.0,1019.0,372.0],2010:[625.1,1042.9,417.8],2011:[628.9,1088.2,459.3],2012:[640.2,1117.2,477.0],2013:[652.7,1143.1,490.4],2014:[679.8,1171.8,492.0],2015:[672.4,1193.2,520.8],2016:[672.7,1221.6,548.9],2017:[670.5,1238.9,568.4],2018:[674.7,1258.0,583.4],2019:[681.3,1273.1,591.8],2020:[720.8,1376.0,655.2],2021:[723.9,1411.0,687.0],2022:[740.7,1442.7,702.0],2023:[778.1,1473.8,695.7],2024:[783.4,1483.3,699.9],2025:[812.8,1506.3,693.5]};
+  // 資産：現金・預金,有価証券,貸付金,運用寄託金,有形固定資産,出資金,その他
+  var A={2003:[42.5,70.6,289.9,54.2,182.2,36.1,20.5],2008:[23.7,99.3,163.0,125.0,182.7,54.5,16.6],2009:[18.8,91.7,155.0,121.4,184.5,58.2,17.4],2010:[15.7,89.3,148.0,115.6,182.7,57.4,16.4],2011:[17.7,97.6,142.9,110.5,180.9,59.3,20.1],2012:[22.0,110.8,139.5,106.7,180.3,62.2,18.5],2013:[18.6,129.3,137.9,104.8,177.7,66.3,18.0],2014:[27.8,139.5,138.3,103.7,179.6,70.0,21.1],2015:[52.3,124.8,116.2,106.6,180.5,71.9,20.2],2016:[55.2,119.9,115.6,109.1,181.6,72.5,19.0],2017:[47.9,118.5,112.8,111.5,182.5,74.8,22.6],2018:[51.3,119.6,108.9,112.7,184.4,75.4,22.4],2019:[46.1,126.5,107.2,113.2,188.7,76.3,23.3],2020:[69.5,119.7,120.1,112.6,191.3,83.4,24.3],2021:[48.3,123.5,123.2,113.7,193.4,93.3,28.6],2022:[53.8,125.6,125.1,114.7,194.6,97.6,29.3],2023:[65.4,142.3,122.3,115.6,196.7,103.7,32.0],2024:[55.2,139.7,132.3,118.1,198.6,104.6,35.0],2025:[54.6,150.3,136.0,121.3,202.3,110.9,37.4]};
+  // 負債：公債,公的年金預り金,政府短期証券,借入金,預託金,その他
+  var L={2003:[508.2,143.1,70.6,20.2,162.6,36.3],2008:[681.3,136.3,88.5,22.2,14.7,39.4],2009:[720.6,130.4,96.8,21.9,8.8,40.6],2010:[758.7,123.9,90.7,23.1,6.1,40.5],2011:[791.0,118.5,107.2,24.5,7.5,39.5],2012:[827.2,114.6,101.7,26.8,7.3,39.5],2013:[855.8,112.2,101.6,28.4,7.0,38.1],2014:[884.9,113.7,99.2,28.9,6.5,38.6],2015:[917.5,115.9,86.4,29.9,5.6,38.0],2016:[943.3,118.8,84.7,30.8,6.5,37.6],2017:[966.9,120.1,77.0,31.4,6.5,36.9],2018:[986.1,120.8,76.1,31.9,6.4,36.8],2019:[998.8,121.2,77.5,32.4,5.9,37.3],2020:[1083.9,121.8,92.8,32.9,7.1,37.5],2021:[1114.0,122.3,88.3,33.6,10.4,42.4],2022:[1143.9,123.0,87.7,33.8,11.6,42.7],2023:[1164.3,125.5,94.8,34.2,10.5,44.6],2024:[1184.6,128.6,82.0,33.9,8.9,45.4],2025:[1205.8,130.5,81.8,33.9,7.4,46.9]};
+  var AN=[["現金・預金",""],["有価証券","大半は外国為替の特別会計が持つ外貨の証券"],["貸付金","自治体や政府系の機関、日銀などへの貸付け"],["運用寄託金","年金の積立金のうち、GPIFに預けた額。時価ではない"],["有形固定資産","道路・河川などの公共用の財産、土地、建物、船や航空機"],["出資金","独立行政法人や政府系の会社などへの出資"],["その他",""]];
+  var LN=[["公債","国債。国の会計どうしで持っている分を除く（日銀や銀行などが持つ分は含む）"],["公的年金預り金","将来の年金にあてる資産に対応する負債"],["政府短期証券","多くは為替介入の資金のために発行した短期の証券"],["借入金",""],["預託金","国の貸付けの元手として預かっているお金"],["その他",""]];
+  var P="https://www.mof.go.jp/policy/budget/report/public_finance_fact_sheet/", SOK=P+"fy2025/advance/fy2025sokuhou.pdf", PT=P+"fy2024/point.pdf", P18=P+"fy2018/point.pdf";
+  var $=function(i){return document.getElementById(i);}, f=function(n){return n.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g,",");}, Y0=2003,Y1=2025, cur=Y1, open=false, wait="";
+  var W=560, X=function(y){return 8+(y-Y0)*((W-16)/(Y1-Y0));}, H=function(v){return 134-v/1600*128;};
+  function chart(){
+    var a=[],l=[],s="",y; W=$("bsC").clientWidth||560;
+    for(y=Y0;y<=Y1;y++){ a.push(X(y).toFixed(1)+","+H(T[y][0]).toFixed(1)); l.push(X(y).toFixed(1)+","+H(T[y][1]).toFixed(1)); }
+    s+='<line x1="8" x2="'+(W-8)+'" y1="134" y2="134" stroke="#30363d"/>';
+    s+='<polygon points="'+l.concat(a.slice().reverse()).join(" ")+'" fill="#f4a261" opacity=".13"/>';
+    s+='<polyline points="'+l.join(" ")+'" fill="none" stroke="#e63946" stroke-width="2.5"/><polyline points="'+a.join(" ")+'" fill="none" stroke="#4895ef" stroke-width="2.5"/>';
+    s+='<text x="12" y="'+(H(T[Y0][1])-9)+'" fill="#ff7b84" font-size="13" font-weight="700">負債</text><text x="12" y="'+(H(T[Y0][0])+19)+'" fill="#7db4f5" font-size="13" font-weight="700">資産</text>';
+    var x=X(cur), an=cur>2020?"end":cur<2006?"start":"middle";
+    s+='<line x1="'+x+'" x2="'+x+'" y1="'+H(T[cur][1])+'" y2="134" stroke="#f0f6fc" stroke-dasharray="3 3" opacity=".6"/><circle cx="'+x+'" cy="'+H(T[cur][1])+'" r="4.5" fill="#e63946" stroke="#fff"/><circle cx="'+x+'" cy="'+H(T[cur][0])+'" r="4.5" fill="#4895ef" stroke="#fff"/>';
+    [2003,2008,2013,2018,2025].forEach(function(y){ if(Math.abs(y-cur)>2||y===cur) s+='<text x="'+X(y)+'" y="153" text-anchor="'+(y===Y0?"start":y===Y1?"end":"middle")+'" fill="'+(y===cur?"#f0f6fc":"#8b949e")+'" font-size="12"'+(y===cur?' font-weight="700"':'')+'>'+y+'</text>'; });
+    if([2003,2008,2013,2018,2025].indexOf(cur)<0) s+='<text x="'+x+'" y="153" text-anchor="'+an+'" fill="#f0f6fc" font-size="12" font-weight="700">'+cur+'</text>';
+    $("bsC").innerHTML=s;
+  }
+  function draw(){
+    var v=T[cur], w=function(n){return (n/1510*100).toFixed(2)+"%";};
+    $("bsW").innerHTML=(wait?wait+"<br>":"")+"<b>"+cur+"年度末</b>（"+(cur+1)+"年3月末）"+(cur===2025?"・速報値":"")+"　グラフを押すと年度が変わります";
+    $("bsB").innerHTML='<div class="br"><span>資産</span><div class="bt"><i style="width:'+w(v[0])+';background:#4895ef"></i><i class="ga" style="width:'+w(v[2])+'"></i></div><b style="color:#7db4f5">'+f(v[0])+'兆円</b></div>'
+      +'<div class="br"><span>負債</span><div class="bt"><i style="width:'+w(v[1])+';background:#e63946"></i></div><b style="color:#ff7b84">'+f(v[1])+'兆円</b></div>'
+      +'<div class="br"><span>差額</span><span style="font-size:12px;color:#9aa4b0">負債が資産を上回る分（斜線）</span><b style="color:#f4a261">−'+f(v[2])+'兆円</b></div>';
+    chart(); if(open) detail();
+  }
+  function rows(h,c,n,v,t){ return '<div><h3 style="color:'+c+'">'+h+'　'+f(t)+'兆円</h3>'+n.map(function(x,i){return '<div class="r"><span>'+x[0]+(x[1]?'<small>'+x[1]+'</small>':'')+'</span><span>'+f(v[i])+'兆円</span></div>';}).join("")+'</div>'; }
+  function detail(){
+    var h=A[cur]?'<div class="bd">'+rows("資産","#7db4f5",AN,A[cur],T[cur][0])+rows("負債","#ff7b84",LN,L[cur],T[cur][1])+'</div>'
+      :'<p class="bn">'+cur+'年度の内訳は、今の財務省サイトの推移の資料に載っていないため、合計だけを出しています。内訳は2003年度と、2008年度からあります。</p>';
+    var s=cur===2025?'<a href="'+SOK+'" target="_blank" rel="noopener">財務省 令和7年度 国の財務書類（速報値）</a>。確定値は2027年1月に公表予定'
+      :'<a href="'+PT+'" target="_blank" rel="noopener">財務省 令和6年度「国の財務書類」のポイント</a>'+(cur>=2008&&cur<=2013?'、<a href="'+P18+'" target="_blank" rel="noopener">平成30年度版</a>（内訳）':'');
+    $("bsD").innerHTML=h+'<p class="bn">国の一般会計と特別会計を合わせた額です。独立行政法人や自治体は含みません。上の歳出は1年間に出ていくお金、こちらは年度末の残高なので、足し引きはできません。<br>道路や河川のように売ることを想定していない資産も、相当含まれています。現金・預金は、年度が明けてからの受け払いも入れた額で、3月末に実際にあった額とは違います。<br>金額は各年度に公表されたもので、のちの計算方法の変更は反映されていません。四捨五入のため、足し引きした額と0.1兆円ほど合わないことがあります。<br>出典：'+s+'<br><a href="articles/japan-balance-sheet.html">記事：日本国のバランスシートを一次資料で解く</a></p>';
+  }
+  $("bsO").addEventListener("click",function(){ open=!open; $("bsD").hidden=!open; this.setAttribute("aria-expanded",open); this.textContent=open?"内訳を閉じる":"内訳を見る"; if(open) detail(); });
+  $("bsC").addEventListener("click",function(e){ var r=this.getBoundingClientRect(), y=Math.round(Y0+(e.clientX-r.left-8)/((W-16)/(Y1-Y0))); cur=Math.max(Y0,Math.min(Y1,y)); wait=""; draw(); });
+  window.addEventListener("resize",chart);
+  return {T:T,A:A,L:L,set:function(y){ y=+y; wait=y>Y1?y+"年度末の額はまだ公表されていないため、公表済みで最も新しい年度を出しています。":""; cur=Math.max(Y0,Math.min(Y1,y)); draw(); }};
+})();
+</script>
 
 <div class="layout">
   <div id="nav-ministries" style="position:relative;top:-60px;"></div>
@@ -3657,6 +3734,7 @@ function applyYear(yr){
   var pos=function(m){ var p=m.name.split(" "), i=OD.indexOf(p[0].replace(/（.*$/,"")), j=-1; if(p[1]&&p[1]!=="本省") BK.some(function(k,n){if(p[1].indexOf(k)===0){j=n;return true;}return false;}); return (i<0?99:i)*100+j; };
   MINISTRIES_ACTIVE = MINISTRIES_ACTIVE.map(function(m,i){return [pos(m),i,m];}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}).map(function(x){return x[2];});
   document.getElementById("headerSrc").textContent = "国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達";
+  FOJ_BS.set(yr);
   var LB=["特別会計 歳出総額","特別会計 歳出純計額","特別会計の数","国債と借入金の残高（年度末）"];
   document.querySelectorAll(".sum-item").forEach(function(e,i){
     var k=(KPI[yr]||[0,0,0,0].map(function(){return ["—","未掲載","",""];}))[i]; if(!k) return;
@@ -6874,7 +6952,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=61-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=62-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
