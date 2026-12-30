@@ -35,4 +35,5 @@ jobs:
         if: failure()
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: test -z "$NTFY_TOPIC" || curl -s -o /dev/null -H "Title: FOJ" -d "記事のCSVが作れませんでした。GitHubの実行の記録を見てください" "https://ntfy.sh/$NTFY_TOPIC"
+        run: |
+          test -z "$NTFY_TOPIC" || curl -s -o /dev/null -H "Title: FOJ" -d "記事のCSVが作れませんでした。GitHubの実行の記録を見てください" "https://ntfy.sh/$NTFY_TOPIC"
