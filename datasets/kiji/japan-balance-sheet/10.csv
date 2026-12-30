@@ -1,0 +1,7 @@
+﻿スコア,意味,換金にかかる時間,例,記事
+🟢 A,即時換金可能,24時間以内,現金・預金,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🟢 B,短期換金可能,数日〜数週間,政府短期証券、外貨証券,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🟡 C,中期換金可能,数ヶ月,政府保有株式、貸付金回収,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🟠 D,長期換金可能,数年,一部の出資金、未収金,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🔴 E,換金困難,事実上不可能だが法的には可能,一部のインフラ、普通財産,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+⚫ F,換金不可,法的・機能的に売却禁止,皇居、国会議事堂、自衛隊基地,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html

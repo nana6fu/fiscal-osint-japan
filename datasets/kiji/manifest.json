@@ -1,0 +1,914 @@
+{
+ "80trillion-progress": {
+  "title": "80兆円の対米投資は、いまいくらまで進んだのか | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/80trillion-progress.html",
+  "L": [
+   [
+    "01.csv",
+    "1. 枠は5,500億ドル、契約は約110億ドル（グラフ）",
+    3
+   ],
+   [
+    "02.csv",
+    "1. 枠は5,500億ドル、契約は約110億ドル",
+    8
+   ],
+   [
+    "03.csv",
+    "4. 5月の記事の答え合わせ",
+    4
+   ]
+  ]
+ },
+ "80trillion": {
+  "title": "80兆円対米投資の財源を、財政投融資特別会計から追跡する | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/80trillion.html",
+  "L": [
+   [
+    "01.csv",
+    "3-4. 利益配分の説明が複数バージョン",
+    4
+   ],
+   [
+    "02.csv",
+    "5. JBICへの資金注入 ── R5→R8で4.2倍",
+    3
+   ],
+   [
+    "03.csv",
+    "6. 投資先決定の構造と21社",
+    25
+   ]
+  ]
+ },
+ "annual-reform-recommendations": {
+  "title": "「年次改革要望書」を一次資料で読み直す — 30年の日米要望文書と日本の制度変更 | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/annual-reform-recommendations.html",
+  "L": [
+   [
+    "01.csv",
+    "4.2 「日米経済調和対話」とは何か",
+    4
+   ],
+   [
+    "02.csv",
+    "6.1 時系列の対応表",
+    8
+   ],
+   [
+    "03.csv",
+    "7.1 過去記事の構造",
+    4
+   ]
+  ]
+ },
+ "bouei-70cho": {
+  "title": "5年で70兆円の防衛契約、いま受けているのは誰か | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/bouei-70cho.html",
+  "L": [
+   [
+    "01.csv",
+    "1. 70兆円と66兆円は、数え方が違う",
+    3
+   ],
+   [
+    "02.csv",
+    "2. 何に使うのか：前の計画と比べる",
+    16
+   ],
+   [
+    "03.csv",
+    "3. いま契約を受けているのは誰か（グラフ）",
+    10
+   ],
+   [
+    "04.csv",
+    "4. 3年分を並べる",
+    5
+   ],
+   [
+    "05.csv",
+    "7. 来年度の大きな事業と、これまでの契約相手",
+    7
+   ],
+   [
+    "keiyaku.csv",
+    "この記事に関わる契約の一覧（2026-12-31時点のデータから）",
+    1095
+   ]
+  ],
+  "spec": "{\"office\": \"防衛装備庁\", \"party\": \"^米[空海陸]軍省|三菱重工業|^三菱電機|川崎重工業|^日本電気|トライサット|^富士通|東芝|日本製鋼所|日立製作所\", \"y\": [2025]}",
+  "n": 1095,
+  "day": "2026-12-31"
+ },
+ "fms-trust-fund-30years": {
+  "title": "武器は届かず、金は米国債で運用される — FMS信託基金 およそ30年の構造を一次資料で解く | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/fms-trust-fund-30years.html",
+  "L": [
+   [
+    "01.csv",
+    "💡 民間取引で例えると：FMSと商取引の対応関係",
+    6
+   ],
+   [
+    "02.csv",
+    "4. 未精算1,000億円の常態化 — 平成25〜29年度の経年データ",
+    6
+   ],
+   [
+    "03.csv",
+    "7. 令和5年度の異常事態 — 1年で為替差損1,239億円（1つ目）",
+    5
+   ],
+   [
+    "04.csv",
+    "7. 令和5年度の異常事態 — 1年で為替差損1,239億円（2つ目）",
+    3
+   ]
+  ]
+ },
+ "fukko-article": {
+  "title": "復興庁¥4,864億 ──「司令塔」が統括できる金は¥856億(17.6%) | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/fukko-article.html",
+  "L": [
+   [
+    "01.csv",
+    "01復興庁¥4,864億の全体像",
+    4
+   ],
+   [
+    "02.csv",
+    "02復興財源¥32.9兆円の構造",
+    5
+   ],
+   [
+    "03.csv",
+    "03「司令塔」の実態 ── 復興庁が統括できるのは17.6%のみ",
+    2
+   ],
+   [
+    "04.csv",
+    "否決されたみんなの党の対案",
+    5
+   ],
+   [
+    "05.csv",
+    "05復興庁の人事構造 ── 各省庁の交代出向",
+    3
+   ],
+   [
+    "06.csv",
+    "06復興庁の公共調達は、件数で80.6%、金額で94.0%が随意契約（1つ目）",
+    3
+   ],
+   [
+    "07.csv",
+    "06復興庁の公共調達は、件数で80.6%、金額で94.0%が随意契約（2つ目）",
+    5
+   ],
+   [
+    "08.csv",
+    "07F-REI関連 ── 3年で¥138億",
+    3
+   ],
+   [
+    "09.csv",
+    "UR都市機構のF-REI関連契約",
+    3
+   ],
+   [
+    "10.csv",
+    "08F-REIの初代役員の経歴",
+    7
+   ],
+   [
+    "11.csv",
+    "09大阪・関西万博「復興PR」3年で¥4.74億（1つ目）",
+    4
+   ],
+   [
+    "12.csv",
+    "09大阪・関西万博「復興PR」3年で¥4.74億（2つ目）",
+    5
+   ],
+   [
+    "13.csv",
+    "11補助金¥218.9億の構造 ── 福島県とF-REIへの集中",
+    7
+   ],
+   [
+    "keiyaku.csv",
+    "この記事に関わる契約の一覧（2026-12-31時点のデータから）",
+    221
+   ]
+  ],
+  "spec": "{\"office\": \"復興庁\", \"y\": [2024]}",
+  "n": 221,
+  "day": "2026-12-31"
+ },
+ "hanahaku-article": {
+  "title": "横浜花博¥953億 ── 他人の金を他人のために使う構造 | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/hanahaku-article.html",
+  "L": [
+   [
+    "01.csv",
+    "正味財産¥1.14億の内訳 — 補助金で延命している運営体",
+    3
+   ]
+  ]
+ },
+ "hoiku-kansa-34oku": {
+  "title": "34億円の監査業務、応札は1者だけ | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/hoiku-kansa-34oku.html",
+  "L": [
+   [
+    "01.csv",
+    "1. 34億円の契約に、応札は1者",
+    5
+   ],
+   [
+    "02.csv",
+    "2. お金は「下に流している」のか（グラフ）",
+    10
+   ],
+   [
+    "03.csv",
+    "3. 配る側と、確かめる側",
+    3
+   ],
+   [
+    "04.csv",
+    "5. 国会では問題にならなかったのか",
+    3
+   ],
+   [
+    "keiyaku.csv",
+    "この記事に関わる契約の一覧（2026-12-31時点のデータから）",
+    3
+   ]
+  ],
+  "spec": "{\"office\": \"こども家庭庁\", \"party\": \"児童育成協会\", \"y\": [2025, 2026]}",
+  "n": 3,
+  "day": "2026-12-31"
+ },
+ "japan-balance-sheet": {
+  "title": "「借金1,300兆円」も「資産あるから大丈夫」も両方ミスリード — 日本国のバランスシートを一次資料で解く | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html",
+  "L": [
+   [
+    "01.csv",
+    "1. 「借金1,300兆円」の出典を確認する",
+    6
+   ],
+   [
+    "02.csv",
+    "2.2 「国の財務書類」の構造",
+    5
+   ],
+   [
+    "03.csv",
+    "3.2 資産の内訳",
+    8
+   ],
+   [
+    "04.csv",
+    "3.3 負債の内訳",
+    7
+   ],
+   [
+    "05.csv",
+    "4.2 何が加わったのか",
+    5
+   ],
+   [
+    "06.csv",
+    "Step 3：日銀当座預金は「実質的な債務ではない」",
+    3
+   ],
+   [
+    "07.csv",
+    "6.3 池田信夫氏の反論：負債は移動するだけ",
+    3
+   ],
+   [
+    "08.csv",
+    "6.5 両論の整理",
+    4
+   ],
+   [
+    "09.csv",
+    "7.1 民間企業に置き換えてみる",
+    6
+   ],
+   [
+    "10.csv",
+    "8.1 換金性スコアの定義",
+    6
+   ],
+   [
+    "11.csv",
+    "8.2 資産項目への適用（推定）",
+    13
+   ],
+   [
+    "12.csv",
+    "8.3 換金性別の集計",
+    6
+   ],
+   [
+    "13.csv",
+    "9.1 3つの軸で並べる",
+    5
+   ],
+   [
+    "14.csv",
+    "証拠3：海外生産比率が高止まり（空洞化）",
+    5
+   ],
+   [
+    "15.csv",
+    "2024年 日本の国際収支構造",
+    4
+   ],
+   [
+    "16.csv",
+    "3軸の比較",
+    3
+   ],
+   [
+    "17.csv",
+    "10.7 他国比較（条件を揃える）",
+    5
+   ],
+   [
+    "18.csv",
+    "11.1 数字の総括",
+    6
+   ],
+   [
+    "19.csv",
+    "📚 参考一次資料一覧",
+    13
+   ]
+  ]
+ },
+ "kinki-single-bid": {
+  "title": "競争入札なのに、応札は1社 — 近畿地方整備局の業務入札787件を数える | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/kinki-single-bid.html",
+  "L": [
+   [
+    "01.csv",
+    "1. 1社か、2社以上か",
+    3
+   ],
+   [
+    "02.csv",
+    "3. 競争がある仕事、ない仕事（1つ目）",
+    6
+   ],
+   [
+    "03.csv",
+    "3. 競争がある仕事、ない仕事（2つ目）",
+    28
+   ],
+   [
+    "04.csv",
+    "5. なぜ1社になるのか",
+    4
+   ]
+  ]
+ },
+ "seasoc": {
+  "title": "遺棄化学兵器の発掘・回収、同じ団体との随意契約が2025年度は83億円に | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/seasoc.html",
+  "L": [
+   [
+    "01.csv",
+    "2. 契約額はどう変わったか（1つ目）",
+    14
+   ],
+   [
+    "02.csv",
+    "2. 契約額はどう変わったか（2つ目）",
+    8
+   ],
+   [
+    "03.csv",
+    "5. 自衛隊との関係",
+    6
+   ],
+   [
+    "keiyaku.csv",
+    "この記事に関わる契約の一覧（2026-12-31時点のデータから）",
+    3
+   ]
+  ],
+  "spec": "{\"hojin\": [\"3010405011200\"]}",
+  "n": 3,
+  "day": "2026-12-31"
+ },
+ "shin-tokkai": {
+  "title": "新しい特別会計2.9兆円は、まず誰に渡るのか | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/shin-tokkai.html",
+  "L": [
+   [
+    "01.csv",
+    "1. お金はどこから来るのか",
+    3
+   ],
+   [
+    "02.csv",
+    "2. どの省の、どんな事業に使うのか（1つ目）",
+    9
+   ],
+   [
+    "03.csv",
+    "2. どの省の、どんな事業に使うのか（2つ目）",
+    11
+   ],
+   [
+    "04.csv",
+    "3. 最初に受け取るのは誰か（グラフ）",
+    5
+   ],
+   [
+    "05.csv",
+    "3. 最初に受け取るのは誰か",
+    12
+   ],
+   [
+    "06.csv",
+    "4. 国の借金の数字には、出る表と出ない表がある",
+    4
+   ]
+  ]
+ },
+ "special-account-defense": {
+  "title": "防衛費財源の単発スキーム — 特会¥1.84兆を抜く特別法と、米海軍の2倍で買うトマホーク | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/special-account-defense.html",
+  "L": [
+   [
+    "01.csv",
+    "3経路の合計",
+    4
+   ],
+   [
+    "02.csv",
+    "4. 時系列 ── 金額が先に決まり、財源が後から特会に求められた",
+    9
+   ],
+   [
+    "03.csv",
+    "5. ¥1.84兆という規模感 ── 文科省予算の3分の1が一発で動いた",
+    5
+   ],
+   [
+    "04.csv",
+    "防衛費はその後も拡大を続けている",
+    4
+   ],
+   [
+    "05.csv",
+    "R5 FMS爆買いの主要購入リスト",
+    5
+   ],
+   [
+    "06.csv",
+    "日米豪の3者比較",
+    3
+   ]
+  ]
+ },
+ "special-accounts-2006-vs-now": {
+  "title": "特別会計を可視化するという宿題 — 2006年で止まっていた数字を、令和の財政に追いつかせる | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html",
+  "L": [
+   [
+    "01.csv",
+    "2.3 2号に共通する方法論",
+    4
+   ],
+   [
+    "02.csv",
+    "3.1 出典キーの集計結果",
+    9
+   ],
+   [
+    "03.csv",
+    "3.2 38箇所のH18データとは何か",
+    9
+   ],
+   [
+    "04.csv",
+    "4.2 31会計から14会計へ：主な統廃合",
+    10
+   ],
+   [
+    "05.csv",
+    "4.3 サイト上にある「もう存在しない勘定」",
+    11
+   ],
+   [
+    "06.csv",
+    "5.1 14会計の一覧",
+    14
+   ],
+   [
+    "07.csv",
+    "7.1 「データが取りやすい順」に進んできた",
+    6
+   ],
+   [
+    "08.csv",
+    "8.2 第一フェーズ：規模上位3会計",
+    3
+   ],
+   [
+    "09.csv",
+    "9.3 シリーズの中で本記事が持つ位置づけ",
+    4
+   ]
+  ]
+ },
+ "80trillion-progress-en": {
+  "title": "Japan's $550 Billion US Investment Pledge: How Far Has It Actually Gone? | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/80trillion-progress.html",
+  "L": [
+   [
+    "01.csv",
+    "1. A $550 billion framework, about $11 billion in contracts (chart)",
+    3
+   ],
+   [
+    "02.csv",
+    "1. A $550 billion framework, about $11 billion in contracts",
+    8
+   ],
+   [
+    "03.csv",
+    "4. Checking our May article",
+    4
+   ]
+  ]
+ },
+ "80trillion-en": {
+  "title": "Tracing the ¥80 Trillion US Investment Pledge Through Japan's FILP Special Account | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/80trillion.html",
+  "L": [
+   [
+    "01.csv",
+    "3-4. Multiple Versions of the Profit-Sharing Explanation",
+    4
+   ],
+   [
+    "02.csv",
+    "5. Capital Injections into JBIC — 4.2× from FY2023 to FY2026",
+    3
+   ],
+   [
+    "03.csv",
+    "6. Investment Decision Structure and the 21 Companies",
+    25
+   ]
+  ]
+ },
+ "bouei-70cho-en": {
+  "title": "Japan Plans ¥70 Trillion in Defense Contracts. Who Gets Them Now? | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/bouei-70cho.html",
+  "L": [
+   [
+    "01.csv",
+    "1. ¥70 trillion and ¥66 trillion count different things",
+    3
+   ],
+   [
+    "02.csv",
+    "2. What the money is for: comparing the two plans",
+    16
+   ],
+   [
+    "03.csv",
+    "3. Who holds the contracts now (chart)",
+    10
+   ],
+   [
+    "04.csv",
+    "4. Three years side by side",
+    5
+   ],
+   [
+    "05.csv",
+    "7. Next year's big programs and who held past contracts",
+    7
+   ],
+   [
+    "../bouei-70cho/keiyaku.csv",
+    "Contracts behind this article (in Japanese, as of 2026-12-31)",
+    1095
+   ]
+  ]
+ },
+ "fms-trust-fund-30years-en": {
+  "title": "Weapons Don't Arrive, but the Money Funds U.S. Treasury Securities — Decoding Roughly 30 Years of Japan's FMS Trust Fund Through Primary Sources | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/fms-trust-fund-30years.html",
+  "L": [
+   [
+    "01.csv",
+    "💡 Private-Sector Analogy: FMS vs. Standard Commercial Practice",
+    6
+   ],
+   [
+    "02.csv",
+    "4. ¥100 Billion Per Year as the New Normal — FY2013–FY2017 Data",
+    6
+   ],
+   [
+    "03.csv",
+    "7. FY2023 — A Single Year of ¥123.9 Billion in Foreign Exchange Losses [1]",
+    5
+   ],
+   [
+    "04.csv",
+    "7. FY2023 — A Single Year of ¥123.9 Billion in Foreign Exchange Losses [2]",
+    3
+   ]
+  ]
+ },
+ "fukko-article-en": {
+  "title": "Reconstruction Agency ¥486.4B — Only ¥85.6B (17.6%) Under the \"Command Center\"'s Direct Control | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/fukko-article.html",
+  "L": [
+   [
+    "01.csv",
+    "01The ¥486.4B Reconstruction Agency Budget at a Glance",
+    4
+   ],
+   [
+    "02.csv",
+    "02The ¥32.9T Reconstruction Financing Structure",
+    5
+   ],
+   [
+    "03.csv",
+    "03The \"Command Center\" Reality: Only 17.6% Under Direct Control",
+    2
+   ],
+   [
+    "04.csv",
+    "The Rejected Your Party Counter-Proposal",
+    5
+   ],
+   [
+    "05.csv",
+    "05The Personnel Structure: Rotating Secondments from Other Ministries",
+    3
+   ],
+   [
+    "06.csv",
+    "0680.6% of Reconstruction Agency Contracts (94.0% by Value) Are No-Bid [1]",
+    3
+   ],
+   [
+    "07.csv",
+    "0680.6% of Reconstruction Agency Contracts (94.0% by Value) Are No-Bid [2]",
+    5
+   ],
+   [
+    "08.csv",
+    "07F-REI-Related Contracts and Subsidies: ¥13.8B in Three Years",
+    3
+   ],
+   [
+    "09.csv",
+    "UR's F-REI-Related Contracts",
+    3
+   ],
+   [
+    "10.csv",
+    "08Backgrounds of F-REI's First Executives",
+    7
+   ],
+   [
+    "11.csv",
+    "09Osaka-Kansai Expo \"Reconstruction PR\": ¥474M over Three Years [1]",
+    4
+   ],
+   [
+    "12.csv",
+    "09Osaka-Kansai Expo \"Reconstruction PR\": ¥474M over Three Years [2]",
+    5
+   ],
+   [
+    "13.csv",
+    "11The ¥21.9B Subsidies Structure: Concentration on Fukushima and F-REI",
+    7
+   ],
+   [
+    "../fukko-article/keiyaku.csv",
+    "Contracts behind this article (in Japanese, as of 2026-12-31)",
+    221
+   ]
+  ]
+ },
+ "hanahaku-article-en": {
+  "title": "Yokohama Flower Expo ¥95.3B ── Spending Other People's Money on Other People | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/hanahaku-article.html",
+  "L": [
+   [
+    "01.csv",
+    "Inside the ¥114 Million Net Assets — An Entity Sustained by Subsidies",
+    3
+   ]
+  ]
+ },
+ "hoiku-kansa-34oku-en": {
+  "title": "A ¥3.4 Billion Audit Contract, and Only One Bidder | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/hoiku-kansa-34oku.html",
+  "L": [
+   [
+    "01.csv",
+    "1. One bidder for a ¥3.4 billion contract",
+    5
+   ],
+   [
+    "02.csv",
+    "2. Is the money simply passed down the line? (chart)",
+    10
+   ],
+   [
+    "03.csv",
+    "3. Paying out and checking up",
+    3
+   ],
+   [
+    "04.csv",
+    "5. Did the Diet raise it?",
+    3
+   ],
+   [
+    "../hoiku-kansa-34oku/keiyaku.csv",
+    "Contracts behind this article (in Japanese, as of 2026-12-31)",
+    3
+   ]
+  ]
+ },
+ "japan-balance-sheet-en": {
+  "title": "Both \"¥1,300 Trillion Debt\" and \"Assets Exist, No Problem\" Are Misleading — Decoding Japan's National Balance Sheet Through Primary Sources | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html",
+  "L": [
+   [
+    "01.csv",
+    "1. The origin of \"¥1,300 trillion debt\"",
+    6
+   ],
+   [
+    "02.csv",
+    "3.1 Layer 1: General + Special Accounts",
+    3
+   ],
+   [
+    "03.csv",
+    "3.2 Asset breakdown",
+    8
+   ],
+   [
+    "04.csv",
+    "Layer 2: Consolidated Financial Statements",
+    3
+   ],
+   [
+    "05.csv",
+    "8.1 Score definitions",
+    5
+   ],
+   [
+    "06.csv",
+    "8.2 Liquidity summary",
+    6
+   ],
+   [
+    "07.csv",
+    "Summary table",
+    5
+   ],
+   [
+    "08.csv",
+    "10.6 What is the appropriate exchange rate?",
+    3
+   ],
+   [
+    "09.csv",
+    "10.7 International comparison",
+    5
+   ],
+   [
+    "10.csv",
+    "11.1 Summary of numbers",
+    6
+   ],
+   [
+    "11.csv",
+    "📚 Key primary sources",
+    13
+   ]
+  ]
+ },
+ "seasoc-en": {
+  "title": "Japan's Contract to Recover Old Chemical Weapons in China Reached ¥8.3 Billion in Fiscal 2025 | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/seasoc.html",
+  "L": [
+   [
+    "01.csv",
+    "2. How the contract amount changed [1]",
+    14
+   ],
+   [
+    "02.csv",
+    "2. How the contract amount changed [2]",
+    8
+   ],
+   [
+    "03.csv",
+    "5. Links to the Self-Defense Forces",
+    6
+   ],
+   [
+    "../seasoc/keiyaku.csv",
+    "Contracts behind this article (in Japanese, as of 2026-12-31)",
+    3
+   ]
+  ]
+ },
+ "shin-tokkai-en": {
+  "title": "Japan's New ¥2.9 Trillion Special Account: Who Gets the Money First? | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/shin-tokkai.html",
+  "L": [
+   [
+    "01.csv",
+    "1. Where the money comes from",
+    3
+   ],
+   [
+    "02.csv",
+    "2. Which ministries, which programs [1]",
+    9
+   ],
+   [
+    "03.csv",
+    "2. Which ministries, which programs [2]",
+    11
+   ],
+   [
+    "04.csv",
+    "3. Who receives it first (chart)",
+    5
+   ],
+   [
+    "05.csv",
+    "3. Who receives it first",
+    12
+   ],
+   [
+    "06.csv",
+    "4. Some debt figures include the new bonds. Others do not",
+    4
+   ]
+  ]
+ },
+ "special-account-defense-en": {
+  "title": "Japan's One-Time Defense Funding Scheme: The Special Law That Extracted ¥1.84 Trillion from Special Accounts, and the Tomahawks Bought at Twice the US Navy Price | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/special-account-defense.html",
+  "L": [
+   [
+    "01.csv",
+    "Three Pathways: Total",
+    4
+   ],
+   [
+    "02.csv",
+    "4. Timeline — Amount Was Decided First, Funding Source Was Sought Later from Special Accounts",
+    8
+   ],
+   [
+    "03.csv",
+    "5. The Scale of ¥1.84 Trillion — A Third of MEXT's Budget Moved in One Stroke",
+    4
+   ],
+   [
+    "04.csv",
+    "Defense Spending Has Continued to Expand",
+    4
+   ],
+   [
+    "05.csv",
+    "Major FY2023 FMS Procurement Items",
+    8
+   ],
+   [
+    "06.csv",
+    "Three-Way Comparison: Japan vs. US Navy vs. Australia",
+    3
+   ]
+  ]
+ }
+}

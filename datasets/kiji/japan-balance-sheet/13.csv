@@ -1,0 +1,6 @@
+﻿視点,資産,負債,差額,資産（円に直した数字）,負債（円に直した数字）,記事
+① 財務省「国の財務書類」（Layer 1）,778兆円,"1,474兆円",▲696兆円,778000000000000,1474000000000000,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+② 財務省「連結財務書類」（Layer 2）,"1,049兆円","1,577兆円",▲528兆円,1049000000000000,1577000000000000,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+③ 高橋洋一「統合政府」（推定）,資産膨らむ,国債500兆相殺,ほぼゼロ〜資産超過,,,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+④ 池田信夫「統合政府＋当座預金」,"1,121兆円","1,661兆円",▲540兆円,1121000000000000,1661000000000000,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+⑤ 編集部試算「返済能力ベース」（Layer 1基準）,約400〜450兆円,"1,474兆円","▲1,000兆円超",,1474000000000000,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html

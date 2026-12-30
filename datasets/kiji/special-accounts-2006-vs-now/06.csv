@@ -1,0 +1,15 @@
+﻿#,会計名,主な勘定,所管,主な内容,記事
+1,交付税及び譲与税配付金,交付税勘定／交通安全対策勘定,総務省・財務省,地方交付税・地方譲与税の配付,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+2,地震再保険,—,財務省,地震保険の政府再保険,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+3,国債整理基金,—,財務省,国債の償還・利払い,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+4,外国為替資金,—,財務省,外貨資産の運用・為替介入原資,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+5,財政投融資,財政融資資金／投資勘定／特別会計勘定,財務省,FILP債発行・政府系金融機関への融資,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+6,エネルギー対策,エネルギー需給／電源開発促進／原子力損害賠償支援,経産省・環境省・文科省,石油備蓄・原発・再エネ・原賠支援,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+7,労働保険,労災勘定／雇用勘定／徴収勘定,厚労省,労災保険・雇用保険の給付・徴収,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+8,年金,基礎年金／国民年金／厚生年金／健康／子ども子育て支援／業務,厚労省・内閣府,年金給付・健康保険・子育て支援,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+9,食料安定供給,農業経営安定／食糧管理／農業再保険／漁船再保険／業務,農水省,米麦管理・農業共済,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+10,国有林野事業債務管理,—,農水省・財務省,旧国有林野特会の累積債務管理,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+11,特許,—,経産省,特許庁の手数料収入による自立会計,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+12,自動車安全,保障・自動車検査登録・空港整備,国交省,自賠責保険・自動車検査・空港整備,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+13,東日本大震災復興,—,復興庁,復興事業の予算管理,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+14,—（再掲なし）,—,—,※財務省資料の最新版で確認,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html

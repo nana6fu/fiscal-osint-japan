@@ -1,0 +1,14 @@
+﻿区分,主な項目,推定金額（兆円）,換金性,記事
+🟢 A〜B 即時〜短期,現金・預金,約53,A,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🟢 A〜B 即時〜短期,外貨証券（外為特会等）,約100〜130,B,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🟢 A〜B 即時〜短期,政府短期証券,約30,B,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🟡 C 中期可能,政府保有株式（NTT、JT、日本郵政等）,約30〜50,C,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🟡 C 中期可能,貸付金（学資、政策金融等）,約120,C,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🟡 C 中期可能,出資金（IMF、世銀等）,約30,C,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🟡 C 中期可能,未収金,約20,C,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🔴 E 換金困難,有形固定資産（インフラ）,約180,E,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🔴 E 換金困難,公共用財産,約30,E,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+⚫ F 換金不可,皇室用財産、国会議事堂、自衛隊施設等,約30,F,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+本表合計（分類対象）,本表合計（分類対象）,約623〜663,—,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+分類対象外（運用寄託金、引当金、その他）,分類対象外（運用寄託金、引当金、その他）,約115〜155,本記事の換金性スコア対象外,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+財務省公表 資産総額（参考）,財務省公表 資産総額（参考）,778.1,—,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html

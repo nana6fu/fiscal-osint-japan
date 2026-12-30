@@ -1,0 +1,10 @@
+﻿出典キー,出現回数,該当データ,年度,記事
+kaikei_h18,38,各特別会計の歳出データ（厚生年金・国民年金・食糧管理・国営土地改良ほか）,平成18年（2006年）,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+mof_zuii_r6,8,財務省随意契約データ,令和6年（2024）,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+mhlw_nenkin_r5,8,厚労省年金特会データ,令和5年（2023）,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+ktr_nyusatsu,6,関東地整局入札データ,令和5〜7年,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+soumu_r7_proc,5,総務省本省調達データ,令和7年（2025）,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+mof_zuii_r7,5,財務省随意契約データ,令和7年（2025）,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+daj_r7_proc,4,デジタル庁調達データ,令和7年（2025）,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+meti_r5 / meti_r6 / meti_r7,各3,経済産業省本省調達データ,令和5〜7年,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html
+その他（mhlw_r7各種・daj_zuii・nta等）,計約10,各省庁の最新調達・特会データ,令和5〜7年,https://nana6fu.github.io/fiscal-osint-japan/articles/special-accounts-2006-vs-now.html

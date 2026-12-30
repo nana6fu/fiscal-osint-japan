@@ -1,0 +1,5 @@
+﻿経路,勘定/特会,金額,根拠条文,金額（円に直した数字）,記事
+① 外為特会,外国為替資金特別会計,"¥1兆2,004億",防衛財源確保法 第3条,1200400000000,https://nana6fu.github.io/fiscal-osint-japan/articles/special-account-defense.html
+② 財投投資,財政投融資特別会計 投資勘定,"¥4,367億",R5当初予算（計上のみ）,436700000000,https://nana6fu.github.io/fiscal-osint-japan/articles/special-account-defense.html
+③ 財投融資,財政投融資特別会計 財政融資資金勘定,"¥2,000億",防衛財源確保法 第2条,200000000000,https://nana6fu.github.io/fiscal-osint-japan/articles/special-account-defense.html
+合計,合計,"¥1兆8,371億 ≒ ¥1.84兆",—,,https://nana6fu.github.io/fiscal-osint-japan/articles/special-account-defense.html

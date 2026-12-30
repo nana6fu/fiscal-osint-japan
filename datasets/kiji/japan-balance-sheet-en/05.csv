@@ -1,0 +1,6 @@
+﻿Score,Meaning,Liquidation time,Examples,article
+🟢 A,Immediately liquid,Within 24 hours,"Cash, deposits",https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html
+🟢 B,Short-term liquid,Days to weeks,"Short-term gov securities, forex",https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html
+🟡 C,Mid-term liquid,Months,"Government equity holdings, loans",https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html
+🟠 E,Difficult to liquidate,Effectively impossible,"Some infrastructure, ordinary property",https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html
+⚫ F,Non-liquid,Legally/functionally prohibited,"Imperial Palace, Diet building, SDF bases",https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html

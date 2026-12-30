@@ -1,0 +1,7 @@
+﻿Category,Amount (¥T),Nature,article
+🟢 A–B (immediate/short-term),~180–230,True repayment resources,https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html
+🟡 C (mid-term),~220,Conditionally available,https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html
+"Subtotal: ""Realistic repayment assets""",~400–450,—,https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html
+🟠 E (difficult to liquidate),~210,Effectively unavailable,https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html
+⚫ F (non-liquid),~30,Legally unavailable,https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html
+"Subtotal: ""Non-realistic for repayment""",~240,—,https://nana6fu.github.io/fiscal-osint-japan/articles/en/japan-balance-sheet.html

@@ -1,0 +1,7 @@
+﻿換金性,金額（兆円）,性質,記事
+🟢 A〜B（即時〜短期）,約180〜230,実質的な返済原資（含・外貨証券）,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🟡 C（中期可能）,約220,条件付き返済原資（時間と影響あり）,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+小計：「返済原資になり得る資産」,約400〜450,—,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+🔴 E（換金困難）,約210,事実上、返済原資にならない,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+⚫ F（換金不可）,約30,法的に返済原資にできない,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+小計：「返済原資にならない資産」,約240,—,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html

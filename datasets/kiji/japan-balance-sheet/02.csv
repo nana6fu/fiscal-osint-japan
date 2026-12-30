@@ -1,0 +1,6 @@
+﻿名称,対象範囲,性質,記事
+一般会計財務書類,一般会計のみ,主要会計,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+特別会計財務書類,各特別会計,各省庁が作成,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+国の財務書類,一般会計＋特別会計,本記事で「Layer 1」と呼ぶ,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+連結財務書類,上記＋独立行政法人等,本記事で「Layer 2」と呼ぶ,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
+省庁別財務書類,各省庁単位,省庁ごとに作成,https://nana6fu.github.io/fiscal-osint-japan/articles/japan-balance-sheet.html
