@@ -1,0 +1,5 @@
+﻿予定価格の内訳,新しい線に入れる割合,表の出典,記事
+直接人件費（現場で働く人の費用）,全額,https://www.mhlw.go.jp/content/11130500/001655983.pdf,https://nana6fu.github.io/fiscal-osint-japan/articles/100yen-seisou.html
+直接物品費（洗剤や道具など）,全額,https://www.mhlw.go.jp/content/11130500/001655983.pdf,https://nana6fu.github.io/fiscal-osint-japan/articles/100yen-seisou.html
+業務管理費（現場を管理する費用）,3割,https://www.mhlw.go.jp/content/11130500/001655983.pdf,https://nana6fu.github.io/fiscal-osint-japan/articles/100yen-seisou.html
+一般管理費等（会社の経費と利益など）,3割,https://www.mhlw.go.jp/content/11130500/001655983.pdf,https://nana6fu.github.io/fiscal-osint-japan/articles/100yen-seisou.html

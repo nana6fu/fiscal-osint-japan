@@ -1,4 +1,53 @@
 {
+ "100yen-seisou": {
+  "title": "国の庁舎の毎日の清掃、費用は1人1日9,295円だった | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/100yen-seisou.html",
+  "L": [
+   [
+    "01.csv",
+    "1. 12人の1日を、割り算してみる",
+    3
+   ],
+   [
+    "02.csv",
+    "2. 国の物差しでは、いくらの仕事か",
+    3
+   ],
+   [
+    "03.csv",
+    "3. 安くならないと、「課題」になる",
+    4
+   ],
+   [
+    "04.csv",
+    "4. 国が100円と見積もり、66円で決まった契約",
+    4
+   ],
+   [
+    "05.csv",
+    "7. 国には、自動で失格にする線がない",
+    3
+   ],
+   [
+    "06.csv",
+    "8. 調べる線は、2026年に見直しが始まった",
+    4
+   ],
+   [
+    "07.csv",
+    "9. 約7割は、1,000万円の線より小さい",
+    3
+   ],
+   [
+    "keiyaku.csv",
+    "この記事に関わる契約の一覧（2027-01-01時点のデータから）",
+    304
+   ]
+  ],
+  "spec": "{\"name\": \"清掃\", \"office\": \"法務省\", \"y\": [2025, 2026]}",
+  "n": 304,
+  "day": "2027-01-01"
+ },
  "80trillion-progress": {
   "title": "80兆円の対米投資は、いまいくらまで進んだのか | Fiscal OSINT Japan",
   "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/80trillion-progress.html",
@@ -527,6 +576,52 @@
     "09.csv",
     "9.3 シリーズの中で本記事が持つ位置づけ",
     4
+   ]
+  ]
+ },
+ "100yen-seisou-en": {
+  "title": "Cleaning This Yokohama Government Building Costs ¥9,295 per Worker per Day | Fiscal OSINT Japan",
+  "page": "https://nana6fu.github.io/fiscal-osint-japan/articles/en/100yen-seisou.html",
+  "L": [
+   [
+    "01.csv",
+    "1. Dividing up a day of 12 workers",
+    3
+   ],
+   [
+    "02.csv",
+    "2. What the government’s own yardstick says",
+    3
+   ],
+   [
+    "03.csv",
+    "3. When costs do not fall, it is an “issue”",
+    4
+   ],
+   [
+    "04.csv",
+    "4. Estimated at ¥100, won at ¥66",
+    4
+   ],
+   [
+    "05.csv",
+    "7. The national government has no automatic cut-off",
+    3
+   ],
+   [
+    "06.csv",
+    "8. The checking line began to change in 2026",
+    4
+   ],
+   [
+    "07.csv",
+    "9. About 70% have estimates of ¥10 million or less",
+    3
+   ],
+   [
+    "../100yen-seisou/keiyaku.csv",
+    "Contracts behind this article (in Japanese, as of 2027-01-01)",
+    304
    ]
   ]
  },

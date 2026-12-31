@@ -6,6 +6,17 @@
 - `keiyaku.csv` は、記事に関わる役所・会社の契約の一覧です。1件ごとに、役所の公表ページのURLが付いています。記事の時点のデータで、あとから増えた契約は入りません。
 - 表のもとの資料は、「行の中の出典」「表の出典」の列か、記事を見てください。
 
+## [国の庁舎の毎日の清掃、費用は1人1日9,295円だった | Fiscal OSINT Japan](https://nana6fu.github.io/fiscal-osint-japan/articles/100yen-seisou.html)
+
+- [1. 12人の1日を、割り算してみる](100yen-seisou/01.csv) — 3行
+- [2. 国の物差しでは、いくらの仕事か](100yen-seisou/02.csv) — 3行
+- [3. 安くならないと、「課題」になる](100yen-seisou/03.csv) — 4行
+- [4. 国が100円と見積もり、66円で決まった契約](100yen-seisou/04.csv) — 4行
+- [7. 国には、自動で失格にする線がない](100yen-seisou/05.csv) — 3行
+- [8. 調べる線は、2026年に見直しが始まった](100yen-seisou/06.csv) — 4行
+- [9. 約7割は、1,000万円の線より小さい](100yen-seisou/07.csv) — 3行
+- [この記事に関わる契約の一覧（2027-01-01時点のデータから）](100yen-seisou/keiyaku.csv) — 304行
+
 ## [80兆円の対米投資は、いまいくらまで進んだのか | Fiscal OSINT Japan](https://nana6fu.github.io/fiscal-osint-japan/articles/80trillion-progress.html)
 
 - [1. 枠は5,500億ドル、契約は約110億ドル（グラフ）](80trillion-progress/01.csv) — 3行
@@ -134,6 +145,17 @@
 - [7.1 「データが取りやすい順」に進んできた](special-accounts-2006-vs-now/07.csv) — 6行
 - [8.2 第一フェーズ：規模上位3会計](special-accounts-2006-vs-now/08.csv) — 3行
 - [9.3 シリーズの中で本記事が持つ位置づけ](special-accounts-2006-vs-now/09.csv) — 4行
+
+## [Cleaning This Yokohama Government Building Costs ¥9,295 per Worker per Day | Fiscal OSINT Japan](https://nana6fu.github.io/fiscal-osint-japan/articles/en/100yen-seisou.html)
+
+- [1. Dividing up a day of 12 workers](100yen-seisou-en/01.csv) — 3行
+- [2. What the government’s own yardstick says](100yen-seisou-en/02.csv) — 3行
+- [3. When costs do not fall, it is an “issue”](100yen-seisou-en/03.csv) — 4行
+- [4. Estimated at ¥100, won at ¥66](100yen-seisou-en/04.csv) — 4行
+- [7. The national government has no automatic cut-off](100yen-seisou-en/05.csv) — 3行
+- [8. The checking line began to change in 2026](100yen-seisou-en/06.csv) — 4行
+- [9. About 70% have estimates of ¥10 million or less](100yen-seisou-en/07.csv) — 3行
+- [Contracts behind this article (in Japanese, as of 2027-01-01)](100yen-seisou/keiyaku.csv) — 304行
 
 ## [Japan's $550 Billion US Investment Pledge: How Far Has It Actually Gone? | Fiscal OSINT Japan](https://nana6fu.github.io/fiscal-osint-japan/articles/en/80trillion-progress.html)
 
