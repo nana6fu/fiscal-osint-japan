@@ -1107,7 +1107,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
     <div id="nav-top">
       <div class="nt-name">
       <img class="nt-em" src="assets/emblem.webp" width="38" height="38" alt=""><div class="nt-tx">
-      <a href="./" title="入口のページへ" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a><span class="nt-ver" title="2026.12.31 更新">v77</span>
+      <a href="./" title="入口のページへ" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a><span class="nt-ver" title="2026.12.31 更新">v78</span>
       <div style="color:#8b949e;font-size:11px;margin-top:2px;line-height:1.4;">国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達</div>
       </div></div>
       <select id="yearSel" style="background:#0d1117;color:#c9d1d9;border:1px solid #30363d;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">
@@ -6895,7 +6895,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=77-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=78-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
@@ -6944,7 +6944,11 @@ function nen(S,F){
   var Q=S.querySelector(".nb"), N=S.querySelector(".nn"), go=function(j){ var l=L[ok[j]], ys=l.ys, G={}, v=function(R){return [sum(R)/1e8,R.length];}, all={}, mx=0;
     ys.forEach(function(z){ all[z]=v(l.X[z]); mx=Math.max(mx,all[z][0]); l.X[z].forEach(function(r){var o=D[z].of[r[0]],g=G[o.id]=G[o.id]||{n:o.name,R:{},m:0}; (g.R[z]=g.R[z]||[]).push(r);}); });
     var A=Object.keys(G).map(function(k){var g=G[k]; g.v={}; ys.forEach(function(z){g.v[z]=v(g.R[z]||[]); g.m=Math.max(g.m,g.v[z][0]);}); return {t:E(g.n),v:g.v,m:g.m};}).sort(function(a,b){return b.m-a.m;});
-    Q.innerHTML=FOJ_NEN.bars([{t:"合計",v:all}].concat(A.length>1?A.slice(0,5):[]),ys,mx||1);
+    var X0={}; ys.forEach(function(z){F[z].forEach(function(r){ if(l.X[z].indexOf(r)>=0) return; var o=D[z].of[r[0]],x=X0[o.id]=X0[o.id]||{n:o.name,a:0,v:{}}, w=x.v[z]=x.v[z]||[0,0]; w[0]+=r[4]||0; w[1]++; x.a+=r[4]||0; });});
+    var XL=Object.keys(X0).map(function(k){return X0[k];}).sort(function(p,q){return q.a-p.a;});
+    var XH=XL.length?'<div style="border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);border-radius:8px;padding:10px 12px;margin:0 0 14px;font-size:13px;line-height:1.75;color:#e6d9b0"><strong>この比較に入っていない契約があります</strong><br>'+XL.slice(0,4).map(function(x){return E(x.n)+"："+ys.filter(function(z){return x.v[z];}).map(function(z){return z+"年度 "+yen(x.v[z][0])+"（"+C(x.v[z][1])+"件）";}).join("、");}).join("<br>")+(XL.length>4?"<br>ほか"+(XL.length-4)+"か所":"")+'<br><span style="color:#b9b08f">比べる年度のどれかに、同じ役所・同じ月の資料がないためです。'+(ys[ys.length-1]===2026?'途中の2026年度は、いちばん新しい月なども外しています。':'')+'</span> <br><button type="button" data-zen style="background:none;border:0;padding:6px 0 0;color:#7dd3fc;text-decoration:underline;font:inherit;cursor:pointer;text-align:left">全部の額を役所ごとに見る ↓</button></div>':"";
+    Q.innerHTML=XH+FOJ_NEN.bars([{t:XL.length?"比べられる分の合計":"合計",v:all}].concat(A.length>1?A.slice(0,5):[]),ys,mx||1);
+    var zb=Q.querySelector("[data-zen]"); if(zb) zb.onclick=function(){var t=S.parentNode.querySelector(".ko"); if(t) window.scrollTo({top:t.closest("section").getBoundingClientRect().top+window.pageYOffset-200,behavior:"smooth"});};
     var big=ys.map(function(z){var m=l.X[z].filter(function(r){return r[4]>0;}).sort(function(a,b){return b[4]-a[4];})[0]; return m?"<li>"+z+"年度："+E(m[2])+"　<b>"+yen(m[4])+"</b>（"+E(D[z].of[m[0]].name)+"）</li>":"";}).join("");
     N.innerHTML=(big?'それぞれの年度で、いちばん大きい1件：<ul>'+big+'</ul>':"")+(A.length>5?"役所は、金額の大きい5か所だけを出しています。":A.length===1?"すべて"+A[0].t+"との契約。":"")+(ys[ys.length-1]===2026?"2026年度のいちばん新しい月は、まだ出そろっていないことがあるので外しています。北海道開発局と国土交通省本省は、2026年度と資料がそろわないので入れていません。":"")+FOJ_NEN.NOTE; };
   FOJ_NEN.tabs(S.querySelector(".nt-b"),ok.map(function(i){return FOJ_NEN.LB[i];}),0,go); go(0);
