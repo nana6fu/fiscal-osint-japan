@@ -1120,7 +1120,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
       <button id="ml-b" type="button" aria-expanded="false" aria-controls="ml">✉ 新着</button>
-      <span class="nt-ver">v74 / 2026.12.31</span>
+      <span class="nt-ver">v75 / 2026.12.31</span>
     </div>
     <form id="ml" hidden action="https://buttondown.com/api/emails/embed-subscribe/fiscal-osint-japan" method="post" target="_blank">
       <label for="ml-e">新着をメールで受け取る</label>
@@ -1174,37 +1174,20 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
 
 <nav id="iri" aria-label="入口">
 <a href="#fq" onclick="FOJ_CARDS.focus();return false"><b>🔍 会社や役所の名前で調べる</b><span>だれが、どの役所から、いくらで受けたか</span></a>
-<a href="#nen" onclick="document.getElementById('nen').scrollIntoView({behavior:'smooth'});return false"><b>📊 1年でどう変わった？</b><span>警察庁の契約額は約3.2倍。役所ごとの増減を図で</span></a>
+<a href="#nen" onclick="document.getElementById('nen').scrollIntoView({behavior:'smooth'});return false"><b>📊 1年でどう変わった？</b><span>役所ごとの契約額の増減を、図で</span></a>
 <a href="articles/"><b>📝 記事を読む</b><span>国の公表資料から分かったこと</span></a>
 </nav>
 <style>#iri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}#iri a{display:block;padding:12px 14px;border:1px solid #30435f;border-radius:8px;background:#0d1729;color:#e6edf3;text-decoration:none;line-height:1.5}#iri a:hover{border-color:#7dd3fc;background:#10243a}#iri a:focus-visible{outline:2px solid #4ade80;outline-offset:2px}#iri b{display:block;font-size:15px}#iri span{display:block;font-size:12.5px;color:#a9b4c0}@media(max-width:720px){#iri{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 18px}#iri a{padding:10px 14px}}</style>
+<aside id="mdm" aria-label="いまの目玉" hidden></aside>
+<style>#mdm{margin:12px 18px 14px;padding:14px 16px;border:2px solid #ffd700;border-radius:8px;background:#1c1a0c;color:#e6edf3}#mdm[hidden]{display:none}#mdm i{font-style:normal;font-size:12.5px;font-weight:700;color:#ffd700}#mdm b{display:block;font-size:19px;line-height:1.45;margin:2px 0 4px;color:#fff}#mdm p{margin:0 0 8px;font-size:13.5px;line-height:1.7;color:#d5dbe1}#mdm a{display:inline-block;padding:8px 14px;border-radius:6px;background:#ffd700;color:#14120a;font-size:14px;font-weight:700;text-decoration:none}#mdm a:focus-visible{outline:2px solid #4ade80;outline-offset:2px}</style>
+<script src="../../data/medama.js?v=75"></script>
+<script>(function(){var m=window.FOJ_MEDAMA,b=document.getElementById("mdm");if(!m||new Date()>new Date(m.until+"T23:59:59+09:00"))return;b.innerHTML="<i>⭐️ いまの目玉</i><b></b><p></p><a></a>";b.children[1].textContent=m.title;b.children[2].textContent=m.text;b.children[3].textContent=m.label+" →";b.children[3].href=m.link;b.hidden=false;})();</script>
 
 <dialog id="fd" aria-labelledby="fdt"><div class="fh"><h2 id="fdt">国の契約を調べる</h2><button type="button" class="fc-x">× 閉じる</button></div>
 <form id="fq" role="search"><input id="fqi" type="search" maxlength="60" autocomplete="off" enterkeyhint="search" aria-label="会社名・工事の名前・地名" placeholder="会社名・工事の名前・地名"><button>調べる</button></form>
 <p class="fc-l">どの役所から、いくらで受けたかが出ます。試す：</p><div class="hx"><button type="button">五洋建設</button><button type="button">沖縄 工事</button><button type="button">横浜</button></div></dialog>
 <section id="deep" hidden></section>
-<section id="kz" aria-labelledby="kzt" hidden></section>
-<script src="../../data/auto/kizuki.js?v=52"></script>
-<script>
-(function(){ var K=window.FOJ_KZ, S=document.getElementById("kz"); if(!K||!S) return;
-  var E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}, C=function(n){return Number(n).toLocaleString("ja-JP");};
-  var Y=function(a){ if(a==null) return "金額なし"; var o=a/1e8; return o>=100?C(Math.round(o))+"億円":o>=1?o.toFixed(1)+"億円":C(Math.round(a/1e4))+"万円";}, D=function(d){var p=String(d).split("-"); return p.length===3?+p[1]+"月"+ +p[2]+"日":d;};
-  var co=function(n,h,y){return h?'<a href="#c='+h+'&y='+(y||2026)+'">'+E(n)+'</a>':E(n);}, how=function(z){return z?"随意契約":"競争入札";};
-  var N=K.new, V=K.over, G=K.chg, O=K.one, T=[
-   ["新しく公表", N.rows.length?"最近の更新で新しく入った契約は、<strong>"+C(N.n)+"件・"+Y(N.a)+"</strong>（"+N.days.map(D).join("・")+"の更新）。金額の大きい順。":"最近の更新で、新しく入った契約はありません。", N.rows.map(function(r){return [E(r.t),co(r.c,r.h)+"<br>"+E(r.o)+"・"+D(r.d)+"の契約・"+how(r.z),Y(r.a)];}), "契約した日ではなく、役所が公表した時期で数えています。新しくこのサイトに加えた役所の分は入れていません。"],
-   ["もう前の年度を超えた会社", "2026年度は途中なのに、受けた契約の合計が、もう<strong>2025年度1年分より2割以上多い</strong>会社（2025年度に3件以上・合計5億円以上あり、10億円以上増えたもの）。増えた額の大きい順。", V.rows.map(function(r){return [co(r.c,r.h),"2025年度1年分 "+Y(r.a0)+"（"+C(r.n0)+"件）<br>2026年度のいちばん大きい契約："+E(r.m.t)+"（"+Y(r.m.a)+"）",Y(r.a)+"<small>2026年度（途中）<br>"+C(r.n)+"件</small>"];}), "何年分かをまとめた契約は、契約した年に全部の額が入るので、1件で大きく増えることがあります。両方の年度がそろっている役所の、1社で受けた契約だけを足しました（総務省・農林水産省・関東地方整備局などは、2つの年度を同じ条件で比べられないため入れていません）。増えたことは、問題があることを意味しません。"],
-   ["相手が変わった契約", "契約名の中の年度や回数の違いを除くと同じ名前になる契約で、2025年度と2026年度の<strong>相手の会社が違う</strong>もの（工事と、共同で受けた契約は除く）。2026年度の金額の大きい順。", G.rows.map(function(r){return [E(r.t),"2025年度 "+co(r.c0,r.h0,2025)+"（"+Y(r.a0)+"・"+how(r.z0)+"）<br>→ 2026年度 "+co(r.c,r.h)+"（"+how(r.z)+"）<br>"+E(r.o),Y(r.a)+"<small>2026年度</small>"];}), "名前が同じでも、契約の中身や期間は違うことがあります。合併や分社など、会社の側の事情で変わった場合もあります。相手が変わったことは、問題があることを意味しません。"],
-   ["応札が1者だけ", "環境省と農林水産省の競争入札のうち、入札に参加したのが<strong>1者だけ</strong>だったもの。"+O.off.map(function(x){return E(x.o)+"は、参加した数が分かる"+C(x.n)+"件のうち"+C(x.n1)+"件（"+Math.round(x.n1/x.n*100)+"%）";}).join("、")+"。金額の大きい順。", O.rows.map(function(r){return [E(r.t),co(r.c,r.h)+"<br>"+E(r.o)+"・"+D(r.d)+"の契約"+(r.rate?"・落札率"+r.rate+"%":""),Y(r.a)];}), "参加した数をほぼすべての入札で公表している"+O.off.map(function(x){return E(x.o);}).join("と")+"だけの集計です（2026年度の途中まで）。ほかの役所が少ないという意味ではありません。専門の設備や経験が必要な仕事では1者になることもあり、1者だけでも不正を意味しません。何年分かをまとめた契約は、全部の年の額が入っています。"]];
-  // 最初はボタンだけ。押すと下に開き、同じボタンをもう一度押すと閉じる
-  var i=-1, all=false, still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  S.innerHTML='<div class="kzf"><div class="kzh"><h2 id="kzt">今週の気づき</h2><div class="kzb" role="group" aria-label="気づきの種類">'+T.map(function(x,j){return '<button type="button" data-j="'+j+'" aria-expanded="false" aria-controls="kzp">'+x[0]+'</button>';}).join("")+'</div></div><div id="kzp" hidden><div class="kzi"></div></div></div>'; S.hidden=false;
-  var P=S.querySelector("#kzp"), B=P.firstChild, tm=0;
-  function slide(from,to,end){ clearTimeout(tm); P.hidden=false; if(still){P.style.height="";if(end) end();return;} P.style.transition="none"; P.style.height=from+"px"; P.offsetHeight; P.style.transition=""; P.style.height=to+"px"; tm=setTimeout(function(){P.style.height="";if(end) end();},380); }
-  function draw(){ var t=T[i], R=t[2], h=P.hidden?0:P.offsetHeight; B.innerHTML='<p class="kzl">'+t[1]+'</p><ol>'+R.slice(0,all?10:3).map(function(r,n){return '<li style="--n:'+n+'"><div><b>'+r[0]+'</b><p>'+r[1]+'</p></div><strong>'+r[2]+'</strong></li>';}).join("")+'</ol>'+(!all&&R.length>3?'<button type="button" class="kzm">上位'+R.length+'件まで見る</button>':"")+'<p class="kzn">'+t[3]+'</p><p class="kzn">'+D(K.day)+'に作成。月曜と木曜の自動更新で作り直します。<button type="button" class="kzc">▲ 閉じる</button></p>'; P.hidden=false; P.style.height=""; slide(h,B.offsetHeight); }
-  function mark(){ [].forEach.call(S.querySelectorAll("[data-j]"),function(b){b.setAttribute("aria-expanded",+b.dataset.j===i);}); }
-  function close(){ var h=P.offsetHeight; i=-1; mark(); slide(h,0,function(){P.hidden=true;}); }
-  S.addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return; if(b.classList.contains("kzm")){all=true;draw();return;} if(b.classList.contains("kzc")){var o=S.querySelector('[data-j="'+i+'"]');close();o.focus();return;} var j=+b.dataset.j; if(j===i) return close(); i=j; all=false; mark(); draw();}); })();
-</script>
+
 <style>
 #kz{padding:10px 24px;color:#c9d1d9}#kz .kzf{border:1px solid #2c6b48;border-radius:10px;background:#0a1210;padding:0 16px}#kz .kzh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 0}#kz h2{margin:0;font-size:15px;color:#f0f6fc}#kz .kzb{display:flex;flex-wrap:wrap;gap:8px}#kz .kzb button{padding:6px 12px;border:1px solid #30363d;border-radius:6px;background:#0d1117;color:#c9d1d9;font:inherit;font-size:13px;cursor:pointer;transition:background .2s,border-color .2s}#kz .kzb button::after{content:"▾";display:inline-block;margin-left:6px;color:#8b949e;transition:transform .3s}#kz .kzb button:hover{border-color:#4ade80}#kz .kzb button[aria-expanded=true]{border-color:#4ade80;background:#12291e;color:#8ff0b4}#kz .kzb button[aria-expanded=true]::after{transform:rotate(180deg);color:#4ade80}#kzp{overflow:hidden;transition:height .36s cubic-bezier(.2,.7,.2,1)}#kz .kzi{padding:2px 0 14px;border-top:1px solid #1e3a2b}@keyframes kzin{from{opacity:0;transform:translateY(-8px)}}#kz li,#kz .kzl{animation:kzin .32s both;animation-delay:calc(var(--n,0)*45ms)}#kz .kzl{margin:12px 0 6px;font-size:13.5px;line-height:1.8}#kz ol{list-style:none;margin:0;padding:0}#kz li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #1e2736}#kz li div{min-width:0}#kz li b{font-size:14px;font-weight:600;color:#f0f6fc;line-height:1.6;overflow-wrap:anywhere}#kz li p{margin:2px 0 0;font-size:12.5px;line-height:1.7;color:#9aa4af}#kz li>strong{flex:0 0 auto;font-size:16px;color:#ffa657;text-align:right;white-space:nowrap}#kz li small{display:block;font-size:12px;font-weight:400;color:#8b949e}#kz a{color:#7dd3fc}#kz .kzm{margin:4px 0 0;padding:7px 14px;border:1px solid #2c6b48;border-radius:6px;background:#12291e;color:#8ff0b4;font:inherit;font-size:13px;cursor:pointer}#kz .kzn{margin:8px 0 0;font-size:12px;line-height:1.8;color:#8b949e}#kz .kzc{margin-left:10px;padding:0;border:0;background:none;color:#8ff0b4;font:inherit;text-decoration:underline;cursor:pointer}#kz button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}@media(max-width:600px){#kz{padding:8px 12px}#kz .kzf{padding:0 12px}#kz .kzb{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}#kz .kzb button{padding:7px 4px;font-size:12px}#kz li{gap:10px}#kz li>strong{font-size:15px}}@media(prefers-reduced-motion:reduce){#kz li,#kz .kzl{animation:none}#kzp,#kz .kzb button::after{transition:none}}
 #howto{margin:0;padding:7px 24px;border-bottom:1px solid #1e2736;background:#0a1712;color:#c9d1d9;font-size:13px;line-height:1.7}#howto b{color:#4ade80}#howto button{padding:0;border:0;background:none;color:#8ff0b4;font:inherit;text-decoration:underline;cursor:pointer}
@@ -1396,6 +1379,28 @@ var FOJ_BS=(function(){
 })();
 </script>
 <section id="nen" aria-labelledby="nent" hidden><h2 id="nent">契約の年度のちがい</h2><div class="nt-b" role="group" aria-label="比べる年度"></div><div class="g2"><div><h3></h3><div class="nb"></div></div><div><h3>役所ごとの増減<small>押すと、その役所の画面へ</small></h3><div class="dx" aria-hidden="true"></div><div class="dl"></div><button type="button" class="fc-more" hidden></button></div></div><p class="nn"></p><p class="csvl">CSV：<a href="../../datasets/contracts_yoy.csv" download>役所ごとの増減</a>、<a href="../../datasets/contracts_monthly.csv" download>役所ごと・月ごとの契約額</a></p></section>
+<section id="kz" aria-labelledby="kzt" hidden></section>
+<script src="../../data/auto/kizuki.js?v=52"></script>
+<script>
+(function(){ var K=window.FOJ_KZ, S=document.getElementById("kz"); if(!K||!S) return;
+  var E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}, C=function(n){return Number(n).toLocaleString("ja-JP");};
+  var Y=function(a){ if(a==null) return "金額なし"; var o=a/1e8; return o>=100?C(Math.round(o))+"億円":o>=1?o.toFixed(1)+"億円":C(Math.round(a/1e4))+"万円";}, D=function(d){var p=String(d).split("-"); return p.length===3?+p[1]+"月"+ +p[2]+"日":d;};
+  var co=function(n,h,y){return h?'<a href="#c='+h+'&y='+(y||2026)+'">'+E(n)+'</a>':E(n);}, how=function(z){return z?"随意契約":"競争入札";};
+  var N=K.new, V=K.over, G=K.chg, O=K.one, T=[
+   ["新しく公表", N.rows.length?"最近の更新で新しく入った契約は、<strong>"+C(N.n)+"件・"+Y(N.a)+"</strong>（"+N.days.map(D).join("・")+"の更新）。金額の大きい順。":"最近の更新で、新しく入った契約はありません。", N.rows.map(function(r){return [E(r.t),co(r.c,r.h)+"<br>"+E(r.o)+"・"+D(r.d)+"の契約・"+how(r.z),Y(r.a)];}), "契約した日ではなく、役所が公表した時期で数えています。新しくこのサイトに加えた役所の分は入れていません。"],
+   ["もう前の年度を超えた会社", "2026年度は途中なのに、受けた契約の合計が、もう<strong>2025年度1年分より2割以上多い</strong>会社（2025年度に3件以上・合計5億円以上あり、10億円以上増えたもの）。増えた額の大きい順。", V.rows.map(function(r){return [co(r.c,r.h),"2025年度1年分 "+Y(r.a0)+"（"+C(r.n0)+"件）<br>2026年度のいちばん大きい契約："+E(r.m.t)+"（"+Y(r.m.a)+"）",Y(r.a)+"<small>2026年度（途中）<br>"+C(r.n)+"件</small>"];}), "何年分かをまとめた契約は、契約した年に全部の額が入るので、1件で大きく増えることがあります。両方の年度がそろっている役所の、1社で受けた契約だけを足しました（総務省・農林水産省・関東地方整備局などは、2つの年度を同じ条件で比べられないため入れていません）。増えたことは、問題があることを意味しません。"],
+   ["相手が変わった契約", "契約名の中の年度や回数の違いを除くと同じ名前になる契約で、2025年度と2026年度の<strong>相手の会社が違う</strong>もの（工事と、共同で受けた契約は除く）。2026年度の金額の大きい順。", G.rows.map(function(r){return [E(r.t),"2025年度 "+co(r.c0,r.h0,2025)+"（"+Y(r.a0)+"・"+how(r.z0)+"）<br>→ 2026年度 "+co(r.c,r.h)+"（"+how(r.z)+"）<br>"+E(r.o),Y(r.a)+"<small>2026年度</small>"];}), "名前が同じでも、契約の中身や期間は違うことがあります。合併や分社など、会社の側の事情で変わった場合もあります。相手が変わったことは、問題があることを意味しません。"],
+   ["応札が1者だけ", "環境省と農林水産省の競争入札のうち、入札に参加したのが<strong>1者だけ</strong>だったもの。"+O.off.map(function(x){return E(x.o)+"は、参加した数が分かる"+C(x.n)+"件のうち"+C(x.n1)+"件（"+Math.round(x.n1/x.n*100)+"%）";}).join("、")+"。金額の大きい順。", O.rows.map(function(r){return [E(r.t),co(r.c,r.h)+"<br>"+E(r.o)+"・"+D(r.d)+"の契約"+(r.rate?"・落札率"+r.rate+"%":""),Y(r.a)];}), "参加した数をほぼすべての入札で公表している"+O.off.map(function(x){return E(x.o);}).join("と")+"だけの集計です（2026年度の途中まで）。ほかの役所が少ないという意味ではありません。専門の設備や経験が必要な仕事では1者になることもあり、1者だけでも不正を意味しません。何年分かをまとめた契約は、全部の年の額が入っています。"]];
+  // 最初はボタンだけ。押すと下に開き、同じボタンをもう一度押すと閉じる
+  var i=-1, all=false, still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  S.innerHTML='<div class="kzf"><div class="kzh"><h2 id="kzt">今週の気づき</h2><div class="kzb" role="group" aria-label="気づきの種類">'+T.map(function(x,j){return '<button type="button" data-j="'+j+'" aria-expanded="false" aria-controls="kzp">'+x[0]+'</button>';}).join("")+'</div></div><div id="kzp" hidden><div class="kzi"></div></div></div>'; S.hidden=false;
+  var P=S.querySelector("#kzp"), B=P.firstChild, tm=0;
+  function slide(from,to,end){ clearTimeout(tm); P.hidden=false; if(still){P.style.height="";if(end) end();return;} P.style.transition="none"; P.style.height=from+"px"; P.offsetHeight; P.style.transition=""; P.style.height=to+"px"; tm=setTimeout(function(){P.style.height="";if(end) end();},380); }
+  function draw(){ var t=T[i], R=t[2], h=P.hidden?0:P.offsetHeight; B.innerHTML='<p class="kzl">'+t[1]+'</p><ol>'+R.slice(0,all?10:3).map(function(r,n){return '<li style="--n:'+n+'"><div><b>'+r[0]+'</b><p>'+r[1]+'</p></div><strong>'+r[2]+'</strong></li>';}).join("")+'</ol>'+(!all&&R.length>3?'<button type="button" class="kzm">上位'+R.length+'件まで見る</button>':"")+'<p class="kzn">'+t[3]+'</p><p class="kzn">'+D(K.day)+'に作成。月曜と木曜の自動更新で作り直します。<button type="button" class="kzc">▲ 閉じる</button></p>'; P.hidden=false; P.style.height=""; slide(h,B.offsetHeight); }
+  function mark(){ [].forEach.call(S.querySelectorAll("[data-j]"),function(b){b.setAttribute("aria-expanded",+b.dataset.j===i);}); }
+  function close(){ var h=P.offsetHeight; i=-1; mark(); slide(h,0,function(){P.hidden=true;}); }
+  S.addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return; if(b.classList.contains("kzm")){all=true;draw();return;} if(b.classList.contains("kzc")){var o=S.querySelector('[data-j="'+i+'"]');close();o.focus();return;} var j=+b.dataset.j; if(j===i) return close(); i=j; all=false; mark(); draw();}); })();
+</script>
 <style>
 .csvl{font-size:12.5px;line-height:1.9;color:#98a4b1;margin:10px 0 0}.csvl a{color:#7dd3fc;display:inline-block;padding:3px 0}.nb{display:grid;gap:14px}.nb h4{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin:0 0 4px;font-size:13.5px;font-weight:700;color:#e6edf3;line-height:1.5}.nb h4 i{font-style:normal;font-weight:400;font-size:12.5px;color:#c9d1d9}
 .nb p{display:grid;grid-template-columns:4.6em minmax(0,1fr) 12em;gap:8px;align-items:center;margin:0;padding:2px 0;font-size:12.5px;color:#98a4b1;line-height:1.4}.nb p u{display:block;height:14px;border-radius:0 4px 4px 0;min-width:2px}.nb p b{font-weight:700;color:#e6edf3;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.nb p b i{font-style:normal;font-weight:400;color:#98a4b1;font-size:12px;margin-left:6px}
@@ -1638,7 +1643,7 @@ var FOJ_BS=(function(){
 
 <div id="nav-defense" style="position:relative;top:-60px;"></div>
 <!-- ===== 再就職データセクション（自動生成・独立ブロック） ===== -->
-<script src="data/reemployment_data.js"></script>
+<script src="../../data/reemployment_data.js"></script>
 <style>
 .reemp-card{background:#161b22;border:1px solid #30363d;border-radius:6px;margin-bottom:10px;overflow:hidden;transition:border-color .15s}
 .reemp-card:hover{border-color:#58a6ff}
@@ -6891,7 +6896,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=74-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=75-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
