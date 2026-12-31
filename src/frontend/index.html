@@ -1036,7 +1036,7 @@ footer{font-size:10px;color:#30363d;padding:5px 24px;border-top:1px solid #0d111
 #page-nav{padding:8px 0 !important}
 #nav-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 #nav-top .nt-name{flex:1;min-width:230px}
-#nav-top .nt-ver{color:#8b949e;font-size:11px;white-space:nowrap}
+#nav-top .nt-ver{color:#a9b4c0;font-size:11px;white-space:nowrap;margin-left:7px}
 #cross-fab{background:#1a3a2a;border:1px solid #4ade80;color:#4ade80;font-size:12px;font-weight:600;padding:6px 12px;border-radius:4px;cursor:pointer;white-space:nowrap;font-family:inherit}
 #cross-fab:hover{background:#235239;color:#fff}
 #ml-b{background:#0d1117;border:1px solid #30363d;color:#c9d1d9;font-size:12px;font-weight:600;padding:6px 12px;border-radius:4px;cursor:pointer;white-space:nowrap;font-family:inherit}
@@ -1050,7 +1050,7 @@ footer{font-size:10px;color:#30363d;padding:5px 24px;border-top:1px solid #0d111
 @media(max-width:768px){
   #nav-top{gap:6px;margin-bottom:6px}
   #nav-top .nt-name{flex-basis:100%;min-width:0}
-  #nav-top .nt-name div,#nav-top .nt-ver{display:none}
+  #nav-top .nt-name div{display:none}
   #page-nav a[href]{padding:4px 8px !important}
   #page-nav .nav-links{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none}
   #page-nav .nav-links::-webkit-scrollbar{display:none}
@@ -1107,7 +1107,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
     <div id="nav-top">
       <div class="nt-name">
       <img class="nt-em" src="../../assets/emblem.webp" width="38" height="38" alt=""><div class="nt-tx">
-      <a href="./" title="入口のページへ" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a>
+      <a href="./" title="入口のページへ" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a><span class="nt-ver" title="2026.12.31 更新">v76</span>
       <div style="color:#8b949e;font-size:11px;margin-top:2px;line-height:1.4;">国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達</div>
       </div></div>
       <select id="yearSel" style="background:#0d1117;color:#c9d1d9;border:1px solid #30363d;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">
@@ -1120,7 +1120,6 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
       <button id="ml-b" type="button" aria-expanded="false" aria-controls="ml">✉ 新着</button>
-      <span class="nt-ver">v75 / 2026.12.31</span>
     </div>
     <form id="ml" hidden action="https://buttondown.com/api/emails/embed-subscribe/fiscal-osint-japan" method="post" target="_blank">
       <label for="ml-e">新着をメールで受け取る</label>
@@ -1180,7 +1179,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
 <style>#iri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}#iri a{display:block;padding:12px 14px;border:1px solid #30435f;border-radius:8px;background:#0d1729;color:#e6edf3;text-decoration:none;line-height:1.5}#iri a:hover{border-color:#7dd3fc;background:#10243a}#iri a:focus-visible{outline:2px solid #4ade80;outline-offset:2px}#iri b{display:block;font-size:15px}#iri span{display:block;font-size:12.5px;color:#a9b4c0}@media(max-width:720px){#iri{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 18px}#iri a{padding:10px 14px}}</style>
 <aside id="mdm" aria-label="いまの目玉" hidden></aside>
 <style>#mdm{margin:12px 18px 14px;padding:14px 16px;border:2px solid #ffd700;border-radius:8px;background:#1c1a0c;color:#e6edf3}#mdm[hidden]{display:none}#mdm i{font-style:normal;font-size:12.5px;font-weight:700;color:#ffd700}#mdm b{display:block;font-size:19px;line-height:1.45;margin:2px 0 4px;color:#fff}#mdm p{margin:0 0 8px;font-size:13.5px;line-height:1.7;color:#d5dbe1}#mdm a{display:inline-block;padding:8px 14px;border-radius:6px;background:#ffd700;color:#14120a;font-size:14px;font-weight:700;text-decoration:none}#mdm a:focus-visible{outline:2px solid #4ade80;outline-offset:2px}</style>
-<script src="../../data/medama.js?v=75"></script>
+<script src="../../data/medama.js?v=76"></script>
 <script>(function(){var m=window.FOJ_MEDAMA,b=document.getElementById("mdm");if(!m||new Date()>new Date(m.until+"T23:59:59+09:00"))return;b.innerHTML="<i>⭐️ いまの目玉</i><b></b><p></p><a></a>";b.children[1].textContent=m.title;b.children[2].textContent=m.text;b.children[3].textContent=m.label+" →";b.children[3].href=m.link;b.hidden=false;})();</script>
 
 <dialog id="fd" aria-labelledby="fdt"><div class="fh"><h2 id="fdt">国の契約を調べる</h2><button type="button" class="fc-x">× 閉じる</button></div>
@@ -6896,7 +6895,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=75-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=76-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
