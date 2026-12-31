@@ -2,7 +2,7 @@ name: 記事と画面のデータ（CSV）を作る
 on:
   push:
     branches: [main]
-    paths: ["articles/*.html", "articles/en/*.html", "auto/kiji_csv.py", "auto/site_csv.py", "index.html", "data/reemployment_data.js"]
+    paths: ["articles/*.html", "articles/en/*.html", "auto/kiji_csv.py", "auto/site_csv.py", "auto/seo.py", "index.html", "data/reemployment_data.js"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - name: 作って、作り直しても変わらないことを確かめる
         id: make
         run: |
@@ -24,11 +26,13 @@ jobs:
         run: |
           pip install -q openpyxl==3.1.5
           python3 auto/site_csv.py || { git checkout -- datasets; python3 auto/kiji_csv.py; echo "bad=1" >> "$GITHUB_OUTPUT"; }
+      - name: 検索エンジン向けの目印とサイトマップ
+        run: python3 auto/seo.py || echo "前回のまま"
       - name: 公開
         run: |
           git config user.name "foj-auto"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add articles datasets
+          git add articles datasets sitemap.xml
           git diff --cached --quiet && exit 0
           git commit -m "CSVを自動で更新"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
