@@ -1107,7 +1107,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
     <div id="nav-top">
       <div class="nt-name">
       <img class="nt-em" src="assets/emblem.webp" width="38" height="38" alt=""><div class="nt-tx">
-      <a href="./" title="入口のページへ" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a><span class="nt-ver" title="2026.12.31 更新">v76</span>
+      <a href="./" title="入口のページへ" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a><span class="nt-ver" title="2026.12.31 更新">v77</span>
       <div style="color:#8b949e;font-size:11px;margin-top:2px;line-height:1.4;">国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達</div>
       </div></div>
       <select id="yearSel" style="background:#0d1117;color:#c9d1d9;border:1px solid #30363d;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">
@@ -1360,7 +1360,7 @@ var FOJ_BS=(function(){
     $("bsW").innerHTML=(wait?wait+"<br>":"")+"<b>"+cur+"年度末</b>（"+(cur+1)+"年3月末）"+(cur===2025?"・速報値":"")+"　グラフを押すと年度が変わります";
     $("bsB").innerHTML='<div class="bt"><div><p style="color:#7db4f5"><span>資産</span><b>'+f(v[0])+'兆円</b></p><p class="to"><span>合計</span><b>'+f(v[0])+'兆円</b></p></div>'
       +'<div><p style="color:#ff7b84"><span>負債</span><b>'+f(v[1])+'兆円</b></p><p style="color:#f4a261"><span>純資産</span><b>−'+f(v[2])+'兆円</b></p><p class="to"><span>負債＋純資産</span><b>'+f(v[0])+'兆円</b></p></div></div>'
-      +'<p class="bw" style="margin:8px 0 0">純資産は、財務省の表では「資産・負債差額」と呼ばれています。負債が資産より多いため、マイナスです。負債の'+f(v[1])+'兆円に、純資産の−'+f(v[2])+'兆円を足すと、左の資産と同じ'+f(v[0])+'兆円になります'+(Math.abs(+(f(v[1]).replace(/,/g,""))-f(v[2]).replace(/,/g,"")-f(v[0]).replace(/,/g,""))>.05?'（四捨五入のため、0.1兆円ずれて見えます）':'')+'。</p>';
+      +'<p class="bw" style="margin:8px 0 0">左と右は、いちばん下の合計で一致します（負債の'+f(v[1])+'兆円に、純資産の−'+f(v[2])+'兆円を足すと'+f(v[0])+'兆円'+(Math.abs(+(f(v[1]).replace(/,/g,""))-f(v[2]).replace(/,/g,"")-f(v[0]).replace(/,/g,""))>.05?'。四捨五入のため、0.1兆円ずれて見えます':'')+'）。</p><p class="bw" style="margin:6px 0 0">負債だけを見ると、資産より'+f(v[2])+'兆円多くなっています。年金や医療など形に残らない支出を、税金などの収入でまかなえず、国債で補ってきた分が、主に積み重なったものです。いわゆる赤字国債の残高は、2024年度末で745.0兆円あります。財務省の表では、この差を「資産・負債差額」と呼びます。</p>';
     chart(); if(open) detail();
   }
   function rows(h,c,n,v,t,e){ return '<div><h3 style="color:'+c+'">'+h+'　'+f(t)+'兆円</h3>'+n.map(function(x,i){return '<div class="r"><span>'+x[0]+(x[1]?'<small>'+x[1]+'</small>':'')+'</span><span>'+f(v[i])+'兆円</span></div>';}).join("")+(e||"")+'<div class="r" style="border-top-color:#6e7681;color:#f0f6fc"><span>'+(e?"負債＋純資産":"資産の合計")+'</span><span>'+f(T[cur][0])+'兆円</span></div></div>'; }
@@ -6895,7 +6895,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=76-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=77-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
