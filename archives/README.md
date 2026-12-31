@@ -5,13 +5,11 @@
 
 ## 内容
 
-### ob_pdfs/
-防衛省/内閣官房 自衛隊員再就職届出PDF（自衛隊法第65条の11第6項関連）
-- 040401-050331.pdf : R4年度
-- 050401-060331.pdf : R5年度 (個人名10名カードの一次資料)
-- 060401-070331.pdf : R6年度
+国家公務員と自衛隊員の再就職の公表資料は、氏名が入っているため、2026年12月31日にこの公開の場所から外しました。原本は、公表元で見られます。
 
-オリジナルURL: https://www.mod.go.jp/j/presiding/saishushoku/
+- 内閣人事局 国家公務員の再就職状況の公表: https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/nendokouhyo.html
+- 防衛省 再就職等の状況: https://www.mod.go.jp/j/presiding/saishushoku/
+- 氏名を外したCSV: [datasets/reemployment.csv](../datasets/reemployment.csv)
 
 ## 著作権・利用条件
 

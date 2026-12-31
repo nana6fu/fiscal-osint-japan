@@ -2,7 +2,7 @@ name: 記事と画面のデータ（CSV）を作る
 on:
   push:
     branches: [main]
-    paths: ["articles/*.html", "articles/en/*.html", "auto/kiji_csv.py", "auto/site_csv.py", "index.html", "data/reemployment_data.js", "data/saishu/**"]
+    paths: ["articles/*.html", "articles/en/*.html", "auto/kiji_csv.py", "auto/site_csv.py", "index.html", "data/reemployment_data.js"]
   workflow_dispatch:
 permissions:
   contents: write

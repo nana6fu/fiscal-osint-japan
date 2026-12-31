@@ -1,8 +1,9 @@
 """内閣人事局の「国家公務員の再就職状況の公表」（年度ごと）を読み、data/reemployment_data.js を作る。
-使い方: python3 auto/saishu.py      （元のExcelは data/saishu/ に置いてある）
+使い方: python3 auto/saishu.py      （元のExcelは氏名が入っているので、非公開の foj-council の raw/saishu/ に置いてある。隣に foj-council があるときだけ動く）
 検算に合わないときは書き出さずに止まる。"""
 import collections, json, pathlib, re, unicodedata, openpyxl
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+RAW = ROOT.parent / "foj-council/raw/saishu"
 B = "https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/106-25-2/"
 YEARS = [("r07", 7, B + "r08/kouhyou_1002.html"), ("r06", 6, B + "r07/kouhyou_0926.html"), ("r05", 5, B + "r06/kouhyou_0924.html"),
          ("r04", 4, B + "r05/kouhyou_0331.html"), ("r03", 3, B + "index.html")]
@@ -11,7 +12,7 @@ KUBUN = ["国・地方公共団体の機関", "独立行政法人", "国立大�
 def s(v): return "" if v is None else str(v).strip()
 def n(x): return re.sub(r"[\s・･]+", "", unicodedata.normalize("NFKC", s(x)))
 def rows(y, name):
-    return [list(r) for r in openpyxl.load_workbook(ROOT / f"data/saishu/{y}_{name}.xlsx", data_only=True).worksheets[0].iter_rows(values_only=True)]
+    return [list(r) for r in openpyxl.load_workbook(RAW / f"{y}_{name}.xlsx", data_only=True).worksheets[0].iter_rows(values_only=True)]
 def table(y, name):
     """名前 → 数字の並び（合計行まで）"""
     out = []

@@ -4,7 +4,7 @@
 使い方: python3 auto/site_csv.py"""
 import collections, csv, io, json, re, sys
 import dantai, saishu_kaisha as SK
-from saishu import ROOT, YEARS, rows, s
+from saishu import RAW, ROOT, YEARS, rows, s
 from saishu_kaisha import key, day
 OUT = ROOT / "datasets"; H = (ROOT / "index.html").read_text(encoding="utf-8"); URL = "https://nana6fu.github.io/fiscal-osint-japan/"
 def js(name, a="{", src=None):
@@ -64,7 +64,12 @@ def zaidan():
     return out
 GOV = r"(省|庁|都|道|府|県|市|区|町|村|局|所|院|会|校|署|園|館)$"
 def ob():
-    CO = SK.contractors(); out = [["公表の年度", "公表の番号", "離職した時の官職", "再就職日", "再就職先", "再就職先での地位", "国の契約の一覧に同じ名前の相手がある", "出典"]]; hide = 0; names = []
+    CO = SK.contractors()
+    if not RAW.exists():   # 公開側の自動更新：前に作ったCSVの「同じ名前の相手がある」の列だけを直す
+        with open(OUT / "reemployment.csv", encoding="utf-8-sig") as f: R = list(csv.reader(f))
+        for r in R[1:]: r[6] = "はい" if "載せていません" not in r[4] and key(r[4]) in CO else ""
+        assert len(R) > 7000; return R
+    out = [["公表の年度", "公表の番号", "離職した時の官職", "再就職日", "再就職先", "再就職先での地位", "国の契約の一覧に同じ名前の相手がある", "出典"]]; hide = 0; names = []
     for y, k, u in YEARS:
         for r in rows(y, "siryou3-1"):
             if not re.fullmatch(r"\d+", s(r[0])): continue

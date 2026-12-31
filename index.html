@@ -1120,7 +1120,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
       <button id="ml-b" type="button" aria-expanded="false" aria-controls="ml">✉ 新着</button>
-      <span class="nt-ver">v72 / 2026.12.31</span>
+      <span class="nt-ver">v73 / 2026.12.31</span>
     </div>
     <form id="ml" hidden action="https://buttondown.com/api/emails/embed-subscribe/fiscal-osint-japan" method="post" target="_blank">
       <label for="ml-e">新着をメールで受け取る</label>
@@ -6885,7 +6885,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=72-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=73-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
@@ -6962,7 +6962,7 @@ function card(box,o,y,F,redo,JV){
     var head='<p class="fc-l" style="color:#c9d1d9">契約と並べていますが、<strong>再就職と契約に関係があることを示すものではありません</strong>。再就職の届出と公表は、法律で決められた手続きです。</p>', note='<p class="fc-l">出典：<a href="https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/nendokouhyo.html" target="_blank" rel="noopener" style="color:#7dd3fc">内閣人事局 国家公務員の再就職状況の公表</a>。管理職だった人などが、再就職した後に出した届出です。法人番号が書かれていないため、会社名がまったく同じものだけを結びつけました。自衛隊員だった人の分は、別の制度なので入っていません。氏名の下の番号は、公表資料の年度と番号です。氏名と離職日が同じ、または氏名・元の役職・離職時の年齢が同じ届出を、同じ人とみなしてまとめました。個人を見分ける番号は公表されていないため、別の人が混ざる可能性はゼロではありません。</p>';
     if(Object.keys(id).length>1) return put('<p class="fc-l">同じ名前の会社が2つ以上あり、どちらか決められないため、載せていません。</p>');
     if(!A.length) return put('<p class="fc-l">この名前の会社への届出は、見つかりませんでした。</p>'+note);
-    var tr=function(a){return '<tr><td>'+E(a[0].replace(/^(\d{4})-0?(\d+)-.*$/,"$1年$2月"))+'</td><td>'+(a[5]?'<button type="button" class="nm" data-p="'+a[6]+'" aria-expanded="false">'+E(a[3])+'<b>再就職先 '+a[5]+'か所 ▾</b></button>':E(a[3]))+'<br><small>'+E(a[4])+'</small></td><td>'+E(a[1])+'</td><td>'+E(a[2])+pay(a[4])+'</td></tr>';}, pay=function(k){var x=(window.FOJ_PAY||{})[k]; return x?'<span class="pay">公表された報酬<br>'+x.v.map(function(v,i){return E(v[0])+' <strong>'+E(v[1])+'</strong> <button type="button" class="gb" data-gp="'+E(k)+'|'+i+'">原本の場所</button>';}).join("<br>")+'</span>':"";};
+    var tr=function(a){return '<tr><td>'+E(a[0].replace(/^(\d{4})-0?(\d+)-.*$/,"$1年$2月"))+'</td><td>'+(a[5]?'<button type="button" class="nm" data-p="'+a[6]+'" aria-expanded="false">'+E(a[3])+'<b>再就職先 '+a[5]+'か所 ▾</b></button>':E(a[3]||"（氏名は公表資料で確認できます）"))+'<br><small>'+E(a[4])+'</small></td><td>'+E(a[1])+'</td><td>'+E(a[2])+pay(a[4])+'</td></tr>';}, pay=function(k){var x=(window.FOJ_PAY||{})[k]; return x?'<span class="pay">公表された報酬<br>'+x.v.map(function(v,i){return E(v[0])+' <strong>'+E(v[1])+'</strong> <button type="button" class="gb" data-gp="'+E(k)+'|'+i+'">原本の場所</button>';}).join("<br>")+'</span>':"";};
     put(head+'<table class="kt"><thead><tr><th>再就職した月</th><th>氏名</th><th>元の役職</th><th>この会社での地位</th></tr></thead><tbody>'+A.slice(0,6).map(tr).join("")+'</tbody></table>'+(A.length>6?'<button type="button" class="fc-more">残り'+(A.length-6)+'件も見る</button>':"")+note);
     // 氏名を押すと、その人の再就職先を全部出す。国の契約を受けた会社なら、その会社のまとめへ行ける
     var K2={}; YS.forEach(function(z){D[z].co.forEach(function(c){if(!c[2]&&/^\d{13}$/.test(c[1])){var k=KN(c[0]); K2[k]=K2[k]&&K2[k]!==c[1]?"x":c[1];}});});

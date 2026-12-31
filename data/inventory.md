@@ -63,7 +63,7 @@
 | **財務省 R6 本省** | `data/mof_r6/` | 全12ヶ月×4様式=48ファイル | https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm |
 | **Phase 2 OB×受注** | `data/stage2/phase2_obs_complete.json` | 17社29人 + R7 4省庁内訳 | — |
 | **R6 RV集計** | `data/stage2/mhlw_r6_targets.json + mof_r6_targets.json` | 主要IT 14社R6集計 | — |
-| **内閣官房 OB公表 R5** | `archives/cabinet_obs/r06/siryou3-1.xlsx` | 1,742人 / うち営利法人642人 | https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/106-25-2/r06/kouhyou_0924.html |
+| **内閣官房 OB公表 R5** | （公開の場所から外した。公表元を参照） | 1,742人 / うち営利法人642人 | https://www.cas.go.jp/jp/gaiyou/jimu/jinjikyoku/106-25-2/r06/kouhyou_0924.html |
 | **防衛省9局 (R5/R6/R7)** | `src/frontend/index.html 内 MOD_*_ALL_CASES (要分離)` | 9局×3年=27パッケージ中22個 (5個欠) | 各地方防衛局HP |
 | **MLIT 8整備局 R6** | `src/frontend/index.html 内 (要分離)` | 8局R6全件 (R604除外) | 各地方整備局HP |
 | **入札Excel原典** | `入札エクセル/` | 防衛省・MLITの一次Excel | — |
