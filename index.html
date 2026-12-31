@@ -1120,7 +1120,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
       </select>
       <button id="cross-fab" type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button>
       <button id="ml-b" type="button" aria-expanded="false" aria-controls="ml">✉ 新着</button>
-      <span class="nt-ver">v73 / 2026.12.31</span>
+      <span class="nt-ver">v74 / 2026.12.31</span>
     </div>
     <form id="ml" hidden action="https://buttondown.com/api/emails/embed-subscribe/fiscal-osint-japan" method="post" target="_blank">
       <label for="ml-e">新着をメールで受け取る</label>
@@ -1172,7 +1172,13 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
 </header>
 
 
-<p id="howto"><b>使い方</b>　<button type="button" onclick="FOJ_CARDS.focus()">🔍 契約を検索</button> を押し、会社名や地名を入れる</p>
+<nav id="iri" aria-label="入口">
+<a href="#fq" onclick="FOJ_CARDS.focus();return false"><b>🔍 会社や役所の名前で調べる</b><span>だれが、どの役所から、いくらで受けたか</span></a>
+<a href="#nen" onclick="document.getElementById('nen').scrollIntoView({behavior:'smooth'});return false"><b>📊 1年でどう変わった？</b><span>警察庁の契約額は約3.2倍。役所ごとの増減を図で</span></a>
+<a href="articles/"><b>📝 記事を読む</b><span>国の公表資料から分かったこと</span></a>
+</nav>
+<style>#iri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}#iri a{display:block;padding:12px 14px;border:1px solid #30435f;border-radius:8px;background:#0d1729;color:#e6edf3;text-decoration:none;line-height:1.5}#iri a:hover{border-color:#7dd3fc;background:#10243a}#iri a:focus-visible{outline:2px solid #4ade80;outline-offset:2px}#iri b{display:block;font-size:15px}#iri span{display:block;font-size:12.5px;color:#a9b4c0}@media(max-width:720px){#iri{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 18px}#iri a{padding:10px 14px}}</style>
+
 <dialog id="fd" aria-labelledby="fdt"><div class="fh"><h2 id="fdt">国の契約を調べる</h2><button type="button" class="fc-x">× 閉じる</button></div>
 <form id="fq" role="search"><input id="fqi" type="search" maxlength="60" autocomplete="off" enterkeyhint="search" aria-label="会社名・工事の名前・地名" placeholder="会社名・工事の名前・地名"><button>調べる</button></form>
 <p class="fc-l">どの役所から、いくらで受けたかが出ます。試す：</p><div class="hx"><button type="button">五洋建設</button><button type="button">沖縄 工事</button><button type="button">横浜</button></div></dialog>
@@ -6885,7 +6891,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=73-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=74-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
