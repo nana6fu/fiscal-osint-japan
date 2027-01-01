@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fiscal OSINT Japan | 国の契約を調べる</title>
+<link rel="icon" type="image/png" href="/fiscal-osint-japan/assets/icon.png">
 <meta name="description" content="国の役所が公表した契約を、会社名・工事の名前・地名で検索できます。だれが、どの役所から、いくらで受けたか。毎週自動で更新。">
 <link rel="canonical" href="https://nana6fu.github.io/fiscal-osint-japan/">
 <meta property="og:type" content="website">
@@ -1107,7 +1108,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
     <div id="nav-top">
       <div class="nt-name">
       <img class="nt-em" src="../../assets/emblem.webp" width="38" height="38" alt=""><div class="nt-tx">
-      <a href="./" title="入口のページへ" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a><span class="nt-ver" title="2026.12.31 更新">v78</span>
+      <a href="./" title="入口のページへ" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a><span class="nt-ver" title="2026.12.31 更新">v79</span>
       <div style="color:#8b949e;font-size:11px;margin-top:2px;line-height:1.4;">国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達</div>
       </div></div>
       <select id="yearSel" style="background:#0d1117;color:#c9d1d9;border:1px solid #30363d;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">
@@ -6895,7 +6896,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=78-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=79-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};

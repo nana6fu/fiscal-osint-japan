@@ -86,7 +86,7 @@ def head(title, desc, path, extra=""):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{E(title)} | Fiscal OSINT Japan</title>
+<title>{E(title)} | Fiscal OSINT Japan</title><link rel="icon" type="image/png" href="/fiscal-osint-japan/assets/icon.png">
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{BASE}{path}">
 <meta property="og:type" content="website">
@@ -120,7 +120,7 @@ def articles(g):
     for p in sorted((ROOT / "articles").glob("*.html")):
         if p.name in ("index.html", "_template.html"): continue
         t = p.read_text(encoding="utf-8")
-        if re.search(r"(?<![一-龥])" + re.escape(g["core"]) + r"(?![一-龥])", re.sub(r"(公益|一般)(財団|社団)法人", " ", re.sub(r"<[^>]+>", " ", t))): out.append(("../articles/" + p.name, html.unescape(re.split(r"\s*[|｜]\s*", re.search(r"<title>(.*?)</title>", t, re.S)[1].strip())[0])))
+        if re.search(r"(?<![一-龥])" + re.escape(g["core"]) + r"(?![一-龥])", re.sub(r"(公益|一般)(財団|社団)法人", " ", re.sub(r"<[^>]+>", " ", t))): out.append(("../articles/" + p.name, html.unescape(re.split(r"\s*[|｜]\s*", re.search(r"<title>(.*?)</title><link rel="icon" type="image/png" href="/fiscal-osint-japan/assets/icon.png">", t, re.S)[1].strip())[0])))
     return out
 def page(g, rank, total, Y, span):
     R = g["R"]; T = g["sum"]; ys = sorted(Y); of = collections.defaultdict(lambda: [0, 0])
