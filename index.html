@@ -1108,7 +1108,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:580px;z-in
     <div id="nav-top">
       <div class="nt-name">
       <img class="nt-em" src="assets/emblem.webp" width="38" height="38" alt=""><div class="nt-tx">
-      <a href="./" title="入口のページへ" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a><span class="nt-ver" title="2026.12.31 更新">v79</span>
+      <a href="./" title="入口のページへ" style="display:inline-block;color:#fff;font-weight:900;font-size:18px;letter-spacing:.3px;text-decoration:none;cursor:pointer;line-height:1.2;">Fiscal OSINT <span style="color:#ff6b6b;">Japan</span></a><span class="nt-ver" title="2026.12.31 更新">v80</span>
       <div style="color:#8b949e;font-size:11px;margin-top:2px;line-height:1.4;">国のお金の流れを、公表資料から集計する ｜ 特別会計・公共調達</div>
       </div></div>
       <select id="yearSel" style="background:#0d1117;color:#c9d1d9;border:1px solid #30363d;border-radius:4px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">
@@ -2203,11 +2203,11 @@ var MINISTRIES_2023 = [
       {text:"<strong>日立製作所：受注総額393億円　うち随意230億円（59%）</strong>。電子計算組織用装置賃貸借171億円は「著作権・排他的権利」を理由に随意契約。落札率100%。年金業務システム統計サブシステム更改（624億・競争入札）は応札2者。", src:"mhlw_nenkin_r5"},
       {text:"<strong>応札1者の競争入札：</strong>労基行政システムクラウド（NTTデータ263億・落札率99%・1者）、同HW導入（87.8億・99%・1者）、年金Phase2区分6（富士通87.8億・84%・1者）等。", src:"mhlw_nenkin_r5"},
       {text:`📋 <strong>情報公開請求状況（令和8年5月8日・簡易書留郵送済）</strong><br>
-<div style="margin:8px 0 4px;display:flex;gap:12px;align-items:flex-start">
+<div style="margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start">
 <img src="assets/evidence/jouhou_kokai_20260508_kakitome.jpg"
   style="width:120px;border:1px solid #444;border-radius:4px;flex-shrink:0"
   alt="簡易書留受領証">
-<div style="font-size:12px;line-height:1.7;color:#ccc">
+<div style="flex:1 1 260px;min-width:0;font-size:13px;line-height:1.7;color:#ccc">
   <div>📮 受領No. <strong style="color:#fff">260508A8390</strong></div>
   <div>① MHLW-2025-01　随意契約理由書</div>
   <div>② MHLW-2025-02　再委託（下請）関連文書</div>
@@ -2226,6 +2226,20 @@ var MINISTRIES_2023 = [
 </div>
 <div style="color:#ccc">📄 日立製作所：公金受取口座登録法改正（既裁定者）に係るシステム開発【年金給付システム】／契約予定金額 102,940,992円<br>随意契約理由：対象ソフトウェアの著作権が日立製作所に帰属し、第三者への利用許諾等が認められていないため、契約相手方が同社に特定されると説明。　<a href="assets/evidence/mhlw_kaiji269_hitachi.jpeg" target="_blank" style="color:#66b3ff">原文を見る</a></div>
 <div style="color:#ccc">📄 NTTデータ：広域災害・救急医療情報システム<br>随意契約理由：NTTデータが開発した同システムについて、同社が保有する機能を利用する必要があるため、契約相手方が同社に特定されると説明。　<a href="assets/evidence/mhlw_kaiji269_nttdata.jpeg" target="_blank" style="color:#66b3ff">原文を見る</a></div>
+
+<div style="margin-top:10px;color:#ffbb44">✅ MHLW-2025-01　追加の開示資料受領（開第269号の6）　2027-01-01掲載</div>
+<div id="mhlw-269-6" style="margin:8px 0 10px;padding:8px;border:1px solid #555;border-radius:5px;background:#161616">
+<div style="font-weight:bold;color:#fff;margin-bottom:7px">📂 オンライン失業認定システム・随意契約理由書（全3ページ・黒塗りなし）</div>
+<div style="color:#ccc;line-height:1.7">
+📄 失業の認定をオンラインで受けるための、申請・審査システムの設計・導入・運用・保守。契約の相手は株式会社NTTデータ。<br>
+📄 急ぐ理由：令和5年7月からの試行に間に合わせるため。ハローワークシステムに機能を足すには「数年単位の時間を要する」と説明。<br>
+📄 この会社を選んだ理由：①ハローワークシステム（雇用保険受付機能）の関連事業者で、制度とシステムに知見がある　②コロナの休業支援金・給付金の申請・審査システムを短期間で作った実績がある　③電子申請の「e-TUMO」を、最低限の機能追加だけで使える。<br>
+📄 根拠：会計法第29条の3第4項、予算決算及び会計令第102条の4第3号。「競争を許さない」ことと、e-TUMOを提供するNTTデータ関西との「独占的な役務提供」を挙げている。<br>
+契約の金額と、ほかの会社のサービスと比べたかどうかは、この資料には書かれていない。<br>
+<strong style="color:#fff">その後の契約（公表資料）：</strong>2024年4月1日に、運用・保守の延長を同社と随意契約（1億7,692万9,500円）。同じ日に「ハローワークの業務のオンライン化に伴う環境の整備」を一般競争入札で同社と契約（22億8,173万円、落札率66.3%、応札は1者。<a href="https://www.mhlw.go.jp/sinsei/chotatu/koukyoukansi/dl/251211-2b.pdf" target="_blank" style="color:#66b3ff">厚生労働省の公共調達中央監視委員会の審議概要</a>）。先の随意契約が、応札が1者だったことに関係したかどうかは、確認できない。<br>
+<a href="assets/evidence/mhlw_kaiji269_6_online_shitsugyo_nintei.pdf" target="_blank" style="color:#66b3ff">PDF原文を見る（3ページ）</a>
+</div>
+</div>
 
 <div style="margin-top:10px;color:#ffbb44">✅ MHLW-2025-02　開示資料受領（開第262号の3）</div>
 <div id="mhlw-2025-02" style="margin:8px 0 10px;padding:8px;border:1px solid #555;border-radius:5px;background:#161616">
@@ -6896,7 +6910,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 function N(s){return String(s).normalize("NFKC").toLowerCase().replace(/[‐‑–—―ー−-]/g,"-").replace(/\s+/g,"");}
 function yen(v){return v>=1e12?Math.floor(v/1e12)+"兆"+C(Math.round(v%1e12/1e8))+"億円":v>=1e10?C(Math.round(v/1e8))+"億円":v>=1e8?(v/1e8).toFixed(2).replace(/\.?0+$/,"")+"億円":v>=1e4?C(Math.round(v/1e4))+"万円":C(v)+"円";}
 var AL={"nec":"日本電気","マイクロソフト":"microsoft|マイクロソフト","microsoft":"microsoft|マイクロソフト","グーグル":"google|グーグル","アマゾン":"amazon|アマゾン"};
-function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=79-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
+function add(src){return new Promise(function(ok,ng){var s=document.createElement("script");s.src=src+"?v=80-"+new Date().toISOString().slice(0,10);s.onload=ok;s.onerror=function(){s.remove();ng();};document.body.appendChild(s);});}
 function load(y){ if(!W[y]) W[y]=Promise.all([add("data/auto/search_fy"+y+".js"),add("data/auto/top_fy"+y+".js")]).then(function(){
   var d=FOJ_S[y]; d.of=FOJ_TOP.years[y].offices; d.co.forEach(function(c){c.key=c[1]||c[0];}); d.r.forEach(function(r){r.k=N(r[2]+"|"+d.co[r[1]][0]+"|"+d.of[r[0]].name+"|"+r[3]);}); return D[y]=d;}).catch(function(e){delete W[y];throw e;}); return W[y]; }
 var sum=function(R){return R.reduce(function(a,r){return a+(r[4]||0);},0);}, day=function(s){return s.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日");};
