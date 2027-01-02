@@ -46,10 +46,13 @@ def stop(msg): (soft if ONLY and SOFT.search(msg) else problems).append(msg)   #
 N = lambda s: unicodedata.normalize("NFKC", str(s if s is not None else "")).strip()
 one = lambda s: re.sub(r"\s+", " ", N(s))
 
+LM = {}   # 役所のサーバーが返した、ファイルの更新日時
 def get(url):
     url = urllib.parse.quote(url, safe=":/?&=%#+,;@()~")
     for i in range(4):
-        try: return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as q: b = q.read(); LM[url] = q.headers.get("Last-Modified") or ""
+            return b
         except Exception as e: err = e; time.sleep(8 * (i + 1))
     raise RuntimeError(f"{url} を取得できない: {err}")
 
@@ -428,5 +431,10 @@ def main():
     for r in R: v = mon[f"{r['src']}:{r['y']}{r['m']:02d}"]; v[0] += 1; v[1] += r["amount"] or 0
     if ONLY: (W / "soft.txt").write_text("\n".join(soft), encoding="utf-8")
     STATE.write_text(json.dumps(dict(checked=now.isoformat(timespec="seconds"), sources=checked, months={k: [a, round(b)] for k, (a, b) in sorted(mon.items())}, log=log[-50:]), ensure_ascii=False, indent=1) + "\n")
+    if not ONLY and LM:   # 資料のファイルごとの更新日時を控える（公表日を知る手がかり。同じファイルの日時が変わったら書き足す）
+        p = ROOT / "data/auto/file_dates.json"; D = json.loads(p.read_text()) if p.exists() else {}
+        for u, t in LM.items():
+            if t and re.search(r"\.(xlsx?|pdf|csv|zip)($|\?)", u, re.I) and (not D.get(u) or D[u][-1][0] != t): D.setdefault(u, []).append([t, now.strftime("%Y-%m-%d")])
+        p.write_text(json.dumps(D, ensure_ascii=False, indent=0, sort_keys=True) + "\n")
     print("完了", len(R), "件", oku(sum(r["amount"] or 0 for r in R)), "億円")
 if __name__ == "__main__": main()

@@ -23,6 +23,7 @@ Recommended (but not required) citation:
 | 契約の検索・役所別・会社のまとめ | [2026年度](contracts_fy2026.csv)、[2025年度](contracts_fy2025.csv)、[2024年度](contracts_fy2024.csv) | 2026年度は毎週月曜と木曜 |
 | 国の資産と負債（2003〜2025年度末） | [national_balance_sheet.csv](national_balance_sheet.csv) | 画面と同時 |
 | 特別会計の規模、国債と借入金の残高 | [special_accounts_total.csv](special_accounts_total.csv) | 画面と同時 |
+| 契約を初めて見つけた日（2026年12月31日より後の分） | [first_seen.csv](first_seen.csv) | 毎週月曜と木曜 |
 | 契約の年度のちがい（役所ごとの増減） | [contracts_yoy.csv](contracts_yoy.csv) | 毎週月曜と木曜 |
 | 役所ごと・月ごとの契約の件数と金額 | [contracts_monthly.csv](contracts_monthly.csv) | 毎週月曜と木曜 |
 | 国の契約を受けた財団・社団 | [foundations.csv](foundations.csv) | 毎週月曜と木曜 |
@@ -48,6 +49,9 @@ Recommended (but not required) citation:
 - 複数年の契約は、全期間の金額が書かれていることがあります。
 - 「法人番号」は公表資料のままです。「相手方」の名前は、番号や会社名をもとに表記をそろえたものです。個人が相手の契約は、名前を載せていません。
 - 出典: [内閣府](https://www.cao.go.jp/chotatsu/kohyo/kohyo.html)、[警察庁](https://www.npa.go.jp/news/procurement/npa/chotatsu_kouhyo.html)、[こども家庭庁](https://www.cfa.go.jp/procurement/proper-public-procurement/)、[文部科学省](https://www.mext.go.jp/b_menu/choutatsu/1354367_00002.html)、[環境省](https://www.env.go.jp/kanbo/chotatsu/tekisei/index.html)、[防衛省の本省](https://www.mod.go.jp/j/budget/chotatsu/naikyoku/keiyaku/index.html)、[防衛装備庁](https://www.mod.go.jp/atla/souhon/supply/jisseki/rakusatu/index.html)、[裁判所](https://www.courts.go.jp/about/tyotatu/kozi_kohyo/koukyouchoutatsu_kouhyou/index.html)、[厚生労働省](https://www.mhlw.go.jp/sinsei/chotatu/zuii/26honsyo.html)、[総務省](https://www.soumu.go.jp/menu_sinsei/cyoutatsu/koukyouchoutatsu.html)、[農林水産省](https://www.maff.go.jp/j/supply/kouhyo/keiyaku/ippan/index.html)、[経済産業省](https://www.meti.go.jp/information_2/publicoffer/R_00_bid_news_list.html)、[デジタル庁](https://www.digital.go.jp/procurement/proper-public-procurement)、[財務省](https://www.mof.go.jp/application-contact/procurement/approach/tekiseika/index.htm)、国土交通省 [北海道開発局](https://www.hkd.mlit.go.jp/ky/jg/koujikanri/jtfkjs0000009dk3.html)・[東北](https://www.thr.mlit.go.jp/Bumon/B00013/k00730/nyusatu/keiyakukohyo/top_koujikonsaru.html)・[関東](https://www.ktr.mlit.go.jp/nyuusatu/nyuusatu00002242.html)・[北陸](https://www.hrr.mlit.go.jp/keiyaku/kekka.html)・[中部](https://www.cbr.mlit.go.jp/contract/nyusatsu_result/index.htm)・[近畿](https://www.kkr.mlit.go.jp/n_info/kekka/tekiseika/kensetu/index.html)・[四国](https://www.skr.mlit.go.jp/send/kouhyou/index.html)・[九州](https://www.qsr.mlit.go.jp/nyusatu_joho/keiyaku/kokyochotatsu/youshiki_01.html)の各地方整備局、[防衛省の各地方防衛局](https://www.mod.go.jp/rdb/)（局ごとのページは、csvの「出典ページ」の列にあります）
+
+#### [first_seen.csv](first_seen.csv) — 契約を、このサイトが初めて見つけた日
+役所の一覧には、いつ公表したかが書かれていないことが多いため、自動更新のたびに新しく見つけた契約を書き足しています。実際に公表されたのは、「その前に確かめた日」から「初めて見つけた日」までのあいだと考えられます。記録を始める前（2026年12月31日まで）に見つけていた契約は入っていません。「内容が変わった契約」は、同じ役所・契約名・契約日で、相手や金額などの書き方が変わったものです。役所の訂正のほか、このサイトの読み取り方を直した場合も含みます。
 
 #### [contracts_fy2025.csv](contracts_fy2025.csv) — 令和7年度の契約（2026年12月27〜28日に1回だけ集めたもの）
 列は contracts_fy2026.csv と同じです（48,485件）。沖縄総合事務局は入っていません。総務省は12〜3月分だけです。中国地方整備局・北海道開発局は、2026年春に集めた「入札結果」の一覧から作りました。関東地方整備局は毎月の「契約の公表」から作り、そこに載っていない62件だけを「入札結果」から足しました（備考に「入札結果の一覧から」と書いています）。「入札結果」は元の金額が税抜きなので1.1倍して税込みにそろえ、「プロポーザル方式」は随意契約に入れています（ほかの局で、同じ契約の公表資料と照らして確かめた方法です）。作成: [auto/legacy2025.py](../auto/legacy2025.py)

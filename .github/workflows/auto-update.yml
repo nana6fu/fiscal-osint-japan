@@ -33,6 +33,8 @@ jobs:
         run: python auto/kizuki.py || echo "前回のまま"
       - name: 画面のデータのCSVを作る
         run: python auto/site_csv.py || { git checkout -- datasets/foundations.csv datasets/contracts_yoy.csv datasets/contracts_monthly.csv; echo "前回のまま"; }
+      - name: 契約を初めて見つけた日を記録する
+        run: python auto/hajimete.py || { git checkout -- datasets/first_seen.csv data/auto/first_seen_keys.txt data/auto/first_seen.json; echo "前回のまま"; }
       - name: 公開
         run: |
           git config user.name "foj-auto"
